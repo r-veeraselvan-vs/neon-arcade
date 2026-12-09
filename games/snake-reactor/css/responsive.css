@@ -1,0 +1,109 @@
+/* ==========================================================================
+   SNAKE REACTOR — Responsive Rules (Desktop, Tablet, Mobile)
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .snake-reactor-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .snake-reactor-side-panel {
+    display: none;
+  }
+
+  .snake-reactor-stage {
+    max-width: 720px;
+  }
+}
+
+@media (max-width: 768px) {
+  .snake-reactor-hud {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .snake-reactor-dpad-wrap {
+    display: flex;
+  }
+
+  .snake-reactor-header {
+    padding: 8px 12px;
+  }
+
+  .snake-reactor-logo {
+    font-size: 0.98rem;
+  }
+
+  .snake-reactor-subtitle {
+    display: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .snake-reactor-app {
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
+  .snake-reactor-header {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .snake-reactor-brand-group {
+    gap: 8px;
+  }
+
+  .snake-reactor-back-btn {
+    padding: 5px 8px;
+    font-size: 0.72rem;
+  }
+
+  .snake-reactor-logo {
+    font-size: 0.86rem;
+    letter-spacing: 0.06em;
+  }
+
+  .snake-reactor-icon-btn {
+    height: 32px;
+    padding: 0 9px;
+    font-size: 0.82rem;
+  }
+
+  .snake-reactor-icon-btn span.snake-reactor-btn-label {
+    display: none;
+  }
+
+  .snake-reactor-stat-card {
+    padding: 5px 8px;
+  }
+
+  .snake-reactor-stat-value {
+    font-size: 0.92rem;
+  }
+
+  .snake-reactor-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    padding: 16px;
+  }
+
+  .snake-reactor-modal {
+    padding: 18px 16px;
+  }
+
+  .snake-reactor-modal-title {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-height: 620px) and (orientation: landscape) {
+  .snake-reactor-dpad-wrap {
+    display: none;
+  }
+
+  .snake-reactor-stage {
+    max-height: 62vh;
+    width: auto;
+  }
+}

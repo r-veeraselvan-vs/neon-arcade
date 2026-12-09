@@ -9,5 +9,93 @@
     "path": "games/neon-drop/index.html",
     "featured": true,
     "status": "available"
+  },
+  {
+    "id": "snake-reactor",
+    "title": "Snake Reactor",
+    "description": "Pilot an energy snake inside a cyberpunk reactor, collect orbs, and survive escalating hazards.",
+    "category": "Arcade",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/snake-reactor.png",
+    "path": "games/snake-reactor/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-rush",
+    "title": "Neon Rush",
+    "description": "Dodge incoming laser beams, rotating hazards, and falling blocks while grabbing energy coins.",
+    "category": "Action",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-rush.png",
+    "path": "games/neon-rush/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "meteor-blaster",
+    "title": "Meteor Blaster",
+    "description": "Pilot a neon starfighter, blast incoming meteors, upgrade weapons, and defeat cosmic bosses.",
+    "category": "Action",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/meteor-blaster.png",
+    "path": "games/meteor-blaster/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "color-reactor",
+    "title": "Color Reactor",
+    "description": "Rotate the 4-color neon reactor to absorb matching energy orbs, build combos, and survive.",
+    "category": "Puzzle",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/color-reactor.png",
+    "path": "games/color-reactor/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "pulse-breaker",
+    "title": "Pulse Breaker",
+    "description": "Smash neon brick formations with multi-ball chaos, laser paddles, and 10+ levels.",
+    "category": "Arcade",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/pulse-breaker.png",
+    "path": "games/pulse-breaker/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-circuit",
+    "title": "Neon Circuit",
+    "description": "Rotate glowing circuit tiles to route energy from sources to targets across 50+ levels.",
+    "category": "Puzzle",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-circuit.png",
+    "path": "games/neon-circuit/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-merge",
+    "title": "Neon Merge",
+    "description": "Slide and fuse numbered energy cores across 4x4, 5x5, and 6x6 grids to forge 2048+.",
+    "category": "Puzzle",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-merge.png",
+    "path": "games/neon-merge/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-sequence",
+    "title": "Neon Sequence",
+    "description": "Memorize and repeat glowing light & audio sequences across Classic, Survival, and Daily modes.",
+    "category": "Puzzle",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-sequence.png",
+    "path": "games/neon-sequence/index.html",
+    "featured": true,
+    "status": "available"
   }
 ]
