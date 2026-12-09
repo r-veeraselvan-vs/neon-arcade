@@ -1,0 +1,13 @@
+[
+  {
+    "id": "neon-drop",
+    "title": "Neon Drop",
+    "description": "Survive the neon world, dodge laser barriers, collect gems, and beat your highest score.",
+    "category": "Arcade",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-drop.png",
+    "path": "games/neon-drop/index.html",
+    "featured": true,
+    "status": "available"
+  }
+]

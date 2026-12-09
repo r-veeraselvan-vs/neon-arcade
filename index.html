@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#050816">
+  <title>NEON ARCADE — Play. Compete. Repeat.</title>
+  <meta name="description" content="NEON ARCADE is a futuristic HTML5 browser gaming portal. Discover addictive mini-games, play instantly on desktop or mobile, and beat your best scores.">
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:title" content="NEON ARCADE — Enter the Arcade">
+  <meta property="og:description" content="Discover addictive HTML5 browser games. Play instantly on desktop and mobile. Beat your best scores.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NEON ARCADE">
+  <meta property="og:image" content="assets/images/neon-drop.png">
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--cyan" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--purple" aria-hidden="true"></div>
+
+  <!-- HEADER -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="NEON ARCADE Home">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-text">
+          <span class="brand-name">NEON <span class="accent-cyan">ARCADE</span></span>
+          <span class="brand-tagline">PLAY. COMPETE. REPEAT.</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#all-games" class="nav-link">All Games</a>
+        <a href="#categories" class="nav-link">Categories</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <form class="header-search" role="search" id="header-search-form">
+          <label for="header-search-input" class="sr-only">Search games</label>
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+            <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            id="header-search-input"
+            class="header-search-input"
+            placeholder="Search games..."
+            autocomplete="off"
+          >
+        </form>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav-inner">
+        <form class="mobile-search" role="search" id="mobile-search-form">
+          <label for="mobile-search-input" class="sr-only">Search games</label>
+          <input
+            type="search"
+            id="mobile-search-input"
+            class="mobile-search-input"
+            placeholder="Search games by name..."
+            autocomplete="off"
+          >
+        </form>
+        <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+          <a href="#home" class="mobile-nav-link">Home</a>
+          <a href="#all-games" class="mobile-nav-link">All Games</a>
+          <a href="#categories" class="mobile-nav-link">Categories</a>
+          <a href="#about" class="mobile-nav-link">About</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="home" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>PLAY. COMPETE. REPEAT.</span>
+          </div>
+          <h1 id="hero-title" class="hero-title">
+            ENTER THE <span class="gradient-text">ARCADE</span>
+          </h1>
+          <p class="hero-subtitle">
+            Discover addictive games. Beat your best scores. Instant HTML5 action engineered for desktop and mobile — zero downloads, pure neon adrenaline.
+          </p>
+          <div class="hero-cta">
+            <a href="games/neon-drop/index.html" id="hero-play-btn" class="btn btn-primary">
+              <span>Play Now</span>
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <polygon points="6,4 20,12 6,20" fill="currentColor"/>
+              </svg>
+            </a>
+            <a href="#all-games" class="btn btn-secondary">Explore Library</a>
+          </div>
+          <div class="hero-metrics" aria-label="Arcade Statistics">
+            <div class="metric-item">
+              <span class="metric-value" id="hero-total-games">0</span>
+              <span class="metric-label">Total Games</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span class="metric-value" id="hero-available-games">0</span>
+              <span class="metric-label">Playable Now</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span class="metric-value">100%</span>
+              <span class="metric-label">Browser Native</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Hero Showcase (Populated dynamically from games.json) -->
+        <aside class="hero-showcase" id="hero-showcase" aria-label="Featured Game Spotlight">
+          <div class="showcase-skeleton">Loading featured game...</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FEATURED GAMES SECTION -->
+    <section class="section" id="featured-games" aria-labelledby="featured-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">SPOTLIGHT</p>
+            <h2 id="featured-heading" class="section-title">Featured Games</h2>
+          </div>
+          <a href="#all-games" class="section-link">View All &rarr;</a>
+        </div>
+        <div class="featured-grid" id="featured-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ALL GAMES SECTION -->
+    <section class="section" id="all-games" aria-labelledby="all-games-heading">
+      <div class="container">
+        <div class="section-header section-header--wrap">
+          <div>
+            <p class="section-eyebrow">ARCADE LIBRARY</p>
+            <h2 id="all-games-heading" class="section-title">
+              All Games
+              <span class="count-pill" id="games-count-pill">0 games</span>
+            </h2>
+          </div>
+
+          <div class="library-controls">
+            <div class="control-search">
+              <label for="library-search-input" class="sr-only">Filter games by name</label>
+              <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+                <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <input
+                type="search"
+                id="library-search-input"
+                class="control-input"
+                placeholder="Filter by game name..."
+                autocomplete="off"
+              >
+            </div>
+
+            <div class="control-sort">
+              <label for="sort-select" class="sr-only">Sort games</label>
+              <select id="sort-select" class="control-select">
+                <option value="featured">Sort: Featured</option>
+                <option value="az">Name: A &rarr; Z</option>
+                <option value="za">Name: Z &rarr; A</option>
+                <option value="diff-asc">Difficulty: Easy &rarr; Hard</option>
+                <option value="diff-desc">Difficulty: Hard &rarr; Easy</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter games by category"></div>
+
+        <!-- Games Grid -->
+        <div class="games-grid" id="games-grid" aria-live="polite"></div>
+
+        <!-- Empty Search / Filter State -->
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">🎮</div>
+          <h3 class="empty-title">No matching games found</h3>
+          <p class="empty-text" id="empty-text">Try adjusting your search query or switching to another category.</p>
+          <button type="button" class="btn btn-secondary" id="reset-filters-btn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES SECTION -->
+    <section class="section" id="categories" aria-labelledby="categories-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">BROWSE BY GENRE</p>
+            <h2 id="categories-heading" class="section-title">Game Categories</h2>
+          </div>
+        </div>
+        <div class="categories-grid" id="categories-grid"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section section--about" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about-card">
+          <div class="about-content">
+            <p class="section-eyebrow">ABOUT THE PLATFORM</p>
+            <h2 id="about-heading" class="section-title">Built for Instant Browser Play</h2>
+            <p class="about-text">
+              <strong>NEON ARCADE</strong> is a modular HTML5 mini-game portal crafted with pure web standards. Every game runs locally in your browser with crisp visuals, synthesized audio, and responsive desktop &amp; mobile controls.
+            </p>
+          </div>
+          <div class="about-pillars">
+            <div class="pillar">
+              <span class="pillar-title">Zero Installs</span>
+              <span class="pillar-desc">Click Play Now and jump straight into action.</span>
+            </div>
+            <div class="pillar">
+              <span class="pillar-title">Cross-Device</span>
+              <span class="pillar-desc">Tuned for keyboard, mouse, and touch screens.</span>
+            </div>
+            <div class="pillar">
+              <span class="pillar-title">Modular Registry</span>
+              <span class="pillar-desc">New games plug in effortlessly via games.json.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span class="brand-text">
+            <span class="brand-name">NEON <span class="accent-cyan">ARCADE</span></span>
+            <span class="brand-tagline">PLAY. COMPETE. REPEAT.</span>
+          </span>
+        </a>
+        <p class="footer-about">
+          A modern HTML5 browser arcade bringing fast-paced mini-games together in one futuristic portal.
+        </p>
+      </div>
+
+      <div class="footer-links-group">
+        <h3 class="footer-heading">Navigation</h3>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#featured-games">Featured</a></li>
+          <li><a href="#all-games">All Games</a></li>
+          <li><a href="#categories">Categories</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-group">
+        <h3 class="footer-heading">Info</h3>
+        <ul class="footer-links">
+          <li><a href="#about">About</a></li>
+          <li><button type="button" class="footer-link-btn" data-modal="contact">Contact</button></li>
+          <li><button type="button" class="footer-link-btn" data-modal="privacy">Privacy Policy</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="footer-year">2026</span> NEON ARCADE. All rights reserved.</p>
+      <p class="footer-note">Powered by HTML5, CSS3 &amp; Vanilla JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- INFO MODAL (Contact & Privacy Policy) -->
+  <div class="modal-backdrop" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">Info</h2>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script defer src="app.js"></script>
+</body>
+</html>

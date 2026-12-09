@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#050816">
+  <meta name="description" content="NEON DROP – Fast-paced futuristic HTML5 Canvas vertical survival arcade game.">
+  <title>NEON DROP — Futuristic Arcade Survival</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP HUD BAR -->
+    <header class="top-bar" aria-label="Game Header">
+      <div class="brand">
+        <a href="../../index.html" class="back-arcade-link" aria-label="Back to NEON ARCADE" title="Back to NEON ARCADE">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Arcade</span>
+        </a>
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1 class="logo-text">NEON<span class="logo-accent">DROP</span></h1>
+      </div>
+
+      <div class="score-cluster">
+        <div class="stat-pill" aria-live="polite">
+          <span class="stat-label">SCORE</span>
+          <span id="hud-score" class="stat-value">0</span>
+        </div>
+        <div class="stat-pill stat-pill--best">
+          <span class="stat-label">BEST</span>
+          <span id="hud-best" class="stat-value">0</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause game" title="Pause (Space)" disabled>
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="6" y="5" width="4" height="14" rx="1.5"/>
+            <rect x="14" y="5" width="4" height="14" rx="1.5"/>
+          </svg>
+        </button>
+        <button id="btn-sound" class="icon-btn" type="button" aria-label="Toggle sound" aria-pressed="true" title="Toggle Sound">
+          <svg id="icon-sound-on" class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <svg id="icon-sound-off" class="icon-svg hidden" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <line x1="23" y1="9" x2="17" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <line x1="17" y1="9" x2="23" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- CENTER GAMEPLAY STAGE -->
+    <main class="stage-wrapper" id="stage-wrapper">
+      <canvas id="game-canvas" aria-label="Neon Drop gameplay canvas"></canvas>
+
+      <!-- SUB-HUD OVERLAY (Gameplay stats & active power-ups) -->
+      <div id="gameplay-subhud" class="gameplay-subhud hidden" aria-hidden="true">
+        <div class="subhud-row">
+          <div class="mini-stat">
+            <span class="mini-label">GEMS</span>
+            <span id="hud-gems" class="mini-val cyan">0</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-label">MULTI</span>
+            <span id="hud-multi" class="mini-val pink">1x</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-label">TIME</span>
+            <span id="hud-time" class="mini-val purple">0.0s</span>
+          </div>
+        </div>
+        <div id="powerup-hud" class="powerup-hud"></div>
+      </div>
+
+      <!-- READY STATE PROMPT -->
+      <div id="overlay-ready" class="overlay overlay--transparent hidden" role="status" aria-live="polite">
+        <div class="ready-card">
+          <p class="ready-badge">SYSTEM ONLINE</p>
+          <h2 class="ready-title">GET READY</h2>
+          <p class="ready-hint desktop-only">Press <kbd>A</kbd> / <kbd>D</kbd> or <kbd>←</kbd> / <kbd>→</kbd> to drop</p>
+          <p class="ready-hint mobile-only">Tap Left or Right side to drop</p>
+        </div>
+      </div>
+
+      <!-- MAIN MENU OVERLAY -->
+      <section id="overlay-menu" class="overlay" aria-label="Main Menu">
+        <div class="panel menu-panel">
+          <div class="menu-emblem" aria-hidden="true">
+            <div class="emblem-ring"></div>
+            <div class="emblem-core"></div>
+          </div>
+          <h2 class="menu-title">NEON<span>DROP</span></h2>
+          <p class="menu-subtitle">HOW LONG CAN YOU SURVIVE?</p>
+
+          <div class="best-banner">
+            <span class="best-banner-label">BEST SCORE</span>
+            <span id="menu-best" class="best-banner-value">0</span>
+          </div>
+
+          <div class="menu-buttons">
+            <button id="btn-play" class="btn btn-primary" type="button">
+              <span>PLAY</span>
+            </button>
+            <button id="btn-menu-sound" class="btn btn-secondary" type="button">
+              <span id="menu-sound-label">SOUND: ON</span>
+            </button>
+          </div>
+
+          <div class="menu-legend">
+            <div class="legend-item">
+              <span class="legend-swatch swatch-gem"></span>
+              <span>Gems = +10 &amp; Combo</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-swatch swatch-shield"></span>
+              <span>Shield / Slow / Magnet</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-swatch swatch-hazard"></span>
+              <span>Avoid Neon Barriers</span>
+            </div>
+          </div>
+
+          <div class="menu-controls-box">
+            <p class="desktop-only"><strong>Controls:</strong> <kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd> to steer &bull; <kbd>Space</kbd> Pause</p>
+            <p class="mobile-only"><strong>Controls:</strong> Hold left or right half of screen to steer</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAUSE OVERLAY -->
+      <section id="overlay-pause" class="overlay hidden" aria-label="Pause Menu">
+        <div class="panel">
+          <p class="panel-tag">SIMULATION HALTED</p>
+          <h2 class="panel-title">PAUSED</h2>
+          <div class="menu-buttons">
+            <button id="btn-resume" class="btn btn-primary" type="button">RESUME</button>
+            <button id="btn-pause-restart" class="btn btn-secondary" type="button">RESTART</button>
+            <button id="btn-pause-menu" class="btn btn-ghost" type="button">MAIN MENU</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- GAME OVER OVERLAY -->
+      <section id="overlay-gameover" class="overlay hidden" aria-label="Game Over">
+        <div class="panel gameover-panel">
+          <div id="new-record-badge" class="new-record hidden" aria-live="polite">
+            ★ NEW RECORD ★
+          </div>
+          <p class="panel-tag danger">SIGNAL LOST</p>
+          <h2 class="panel-title gameover-title">GAME OVER</h2>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span class="stat-box-label">FINAL SCORE</span>
+              <span id="go-score" class="stat-box-val cyan">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-box-label">BEST SCORE</span>
+              <span id="go-best" class="stat-box-val purple">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-box-label">SURVIVED</span>
+              <span id="go-time" class="stat-box-val">0.0s</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-box-label">GEMS</span>
+              <span id="go-gems" class="stat-box-val pink">0</span>
+            </div>
+          </div>
+
+          <div class="menu-buttons">
+            <button id="btn-restart" class="btn btn-primary" type="button">RESTART</button>
+            <button id="btn-gameover-menu" class="btn btn-ghost" type="button">MAIN MENU</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM CONTROL INSTRUCTIONS -->
+    <footer class="bottom-bar" aria-label="Controls">
+      <div class="controls-hint desktop-only">
+        <span><kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd> Move</span>
+        <span class="sep">&bull;</span>
+        <span><kbd>Space</kbd> Pause</span>
+        <span class="sep">&bull;</span>
+        <span><kbd>Enter</kbd> Start / Restart</span>
+      </div>
+      <div class="controls-hint mobile-only">
+        <span>Touch &amp; hold <strong>Left</strong> or <strong>Right</strong> half to steer</span>
+      </div>
+    </footer>
+  </div>
+
+  <script defer src="audio.js"></script>
+  <script defer src="game.js"></script>
+</body>
+</html>
