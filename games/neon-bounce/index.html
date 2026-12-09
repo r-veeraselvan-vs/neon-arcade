@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Neon Bounce – Sky Jumper | NEON ARCADE</title>
+  <meta name="description" content="Climb endlessly across glowing neon platforms, dodge hazards, collect energy crystals, and unlock 6 sky jumpers in Neon Bounce." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="neon-bounce-mount" class="neon-bounce-root"></div>
+  <script src="game.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const mount = document.getElementById('neon-bounce-mount');
+      if (mount && typeof window.createNeonBounceGame === 'function') {
+        window.neonBounceInstance = window.createNeonBounceGame(mount, {
+          onExit: () => {
+            window.location.href = '../../index.html';
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

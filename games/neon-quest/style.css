@@ -1,0 +1,666 @@
+/* ==========================================================================
+   NEON QUEST – CYBER RUNNER — Namespaced Stylesheet (.neon-quest-*)
+   ========================================================================== */
+
+.neon-quest-body {
+  margin: 0;
+  padding: 0;
+  background: #040712;
+  color: #f1f5f9;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.neon-quest-root {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.neon-quest-app {
+  --nq-bg: #040712;
+  --nq-panel: rgba(9, 16, 40, 0.9);
+  --nq-card: rgba(13, 22, 54, 0.95);
+  --nq-border: rgba(0, 243, 255, 0.24);
+  --nq-border-strong: rgba(0, 243, 255, 0.56);
+  --nq-cyan: #00f3ff;
+  --nq-purple: #b026ff;
+  --nq-pink: #ff2a85;
+  --nq-amber: #fbbf24;
+  --nq-green: #00ff88;
+  --nq-text: #f1f5f9;
+  --nq-muted: #94a3b8;
+  --nq-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background:
+    radial-gradient(circle at 18% 12%, rgba(0, 243, 255, 0.1), transparent 42%),
+    radial-gradient(circle at 82% 88%, rgba(176, 38, 255, 0.11), transparent 45%),
+    var(--nq-bg);
+  color: var(--nq-text);
+  position: relative;
+  user-select: none;
+}
+
+.neon-quest-app *,
+.neon-quest-app *::before,
+.neon-quest-app *::after {
+  box-sizing: border-box;
+}
+
+/* Header */
+.neon-quest-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px;
+  background: var(--nq-panel);
+  border: 1px solid var(--nq-border);
+  border-radius: 14px;
+  backdrop-filter: blur(12px);
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.neon-quest-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.neon-quest-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(0, 243, 255, 0.3);
+  background: rgba(0, 243, 255, 0.08);
+  color: var(--nq-cyan);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.18s ease;
+}
+
+.neon-quest-back-btn:hover {
+  background: rgba(0, 243, 255, 0.2);
+  border-color: var(--nq-cyan);
+}
+
+.neon-quest-logo-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.neon-quest-logo {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.neon-quest-logo-accent {
+  color: var(--nq-cyan);
+  text-shadow: 0 0 12px rgba(0, 243, 255, 0.55);
+}
+
+.neon-quest-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--nq-pink);
+}
+
+.neon-quest-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.neon-quest-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid var(--nq-border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--nq-text);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.neon-quest-icon-btn:hover:not(:disabled) {
+  border-color: var(--nq-cyan);
+  color: var(--nq-cyan);
+  background: rgba(0, 243, 255, 0.1);
+}
+
+.neon-quest-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.neon-quest-icon-btn.is-muted {
+  color: var(--nq-pink);
+  border-color: rgba(255, 42, 133, 0.35);
+}
+
+/* HUD */
+.neon-quest-hud {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 7px;
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.neon-quest-stat {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--nq-panel);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.neon-quest-stat-label {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--nq-muted);
+}
+
+.neon-quest-stat-val {
+  font-family: var(--nq-mono);
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--nq-cyan);
+  line-height: 1.2;
+}
+
+.neon-quest-stat-val--purple { color: #d884ff; }
+.neon-quest-stat-val--amber { color: var(--nq-amber); }
+.neon-quest-stat-val--green { color: var(--nq-green); }
+.neon-quest-stat-val--pink { color: var(--nq-pink); }
+
+/* Stage */
+.neon-quest-stage-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  gap: 8px;
+}
+
+.neon-quest-stage {
+  position: relative;
+  width: 100%;
+  max-width: 820px;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid var(--nq-border-strong);
+  background: #040817;
+  box-shadow: 0 0 40px rgba(0, 243, 255, 0.14), inset 0 0 32px rgba(0, 0, 0, 0.75);
+  touch-action: none;
+}
+
+.neon-quest-stage.is-shaking {
+  animation: neonQuestShake 0.28s ease-out;
+}
+
+@keyframes neonQuestShake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-5px, 3px); }
+  40% { transform: translate(5px, -3px); }
+  60% { transform: translate(-4px, -2px); }
+  80% { transform: translate(4px, 2px); }
+}
+
+.neon-quest-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.neon-quest-boss-hud {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(84%, 420px);
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(4, 7, 18, 0.88);
+  border: 1px solid rgba(255, 42, 133, 0.55);
+  z-index: 12;
+  pointer-events: none;
+}
+
+.neon-quest-boss-name {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #fda4af;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.neon-quest-boss-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.neon-quest-boss-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #ff2a85, #fbbf24);
+  transition: width 0.1s linear;
+}
+
+.neon-quest-hidden {
+  display: none !important;
+}
+
+/* Overlays */
+.neon-quest-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(4, 7, 18, 0.88);
+  backdrop-filter: blur(8px);
+}
+
+.neon-quest-overlay[hidden] {
+  display: none;
+}
+
+.neon-quest-modal {
+  width: 100%;
+  max-width: 470px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--nq-card);
+  border: 1px solid var(--nq-border-strong);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(0, 243, 255, 0.16);
+  text-align: center;
+}
+
+.neon-quest-tag {
+  margin: 0 0 6px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--nq-cyan);
+  text-transform: uppercase;
+}
+
+.neon-quest-tag--danger {
+  color: var(--nq-pink);
+}
+
+.neon-quest-title {
+  margin: 0 0 8px;
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+
+.neon-quest-desc {
+  margin: 0 0 12px;
+  font-size: 0.84rem;
+  color: var(--nq-muted);
+  line-height: 1.45;
+}
+
+.neon-quest-modes,
+.neon-quest-worlds {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.neon-quest-mode-btn,
+.neon-quest-world-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 9px 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--nq-muted);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.neon-quest-mode-btn.is-active,
+.neon-quest-world-btn:hover:not(:disabled) {
+  background: rgba(0, 243, 255, 0.14);
+  border-color: var(--nq-cyan);
+  color: var(--nq-cyan);
+}
+
+.neon-quest-mode-name {
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.neon-quest-mode-sub {
+  font-size: 0.62rem;
+  opacity: 0.85;
+}
+
+.neon-quest-level-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.neon-quest-lvl-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 4px;
+  border-radius: 9px;
+  border: 1px solid rgba(0, 243, 255, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--nq-text);
+  font-family: var(--nq-mono);
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.neon-quest-lvl-stars {
+  font-size: 0.64rem;
+  color: var(--nq-amber);
+  margin-top: 2px;
+}
+
+.neon-quest-upgrade-list {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.neon-quest-upgrade-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(5, 8, 22, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+  font-size: 0.78rem;
+}
+
+.neon-quest-btn-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.neon-quest-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.neon-quest-btn-row > * {
+  flex: 1 1 90px;
+}
+
+.neon-quest-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.neon-quest-btn--primary {
+  background: linear-gradient(135deg, var(--nq-cyan), var(--nq-purple));
+  color: #030712;
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.35);
+}
+
+.neon-quest-btn--secondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--nq-text);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.neon-quest-btn--ghost {
+  background: transparent;
+  color: var(--nq-muted);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.neon-quest-volume-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(5, 8, 22, 0.55);
+  font-size: 0.76rem;
+  color: var(--nq-muted);
+}
+
+.neon-quest-volume-row input[type="range"] {
+  flex: 1;
+  accent-color: var(--nq-cyan);
+}
+
+.neon-quest-go-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.neon-quest-go-box {
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(5, 8, 22, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.neon-quest-go-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--nq-muted);
+  text-transform: uppercase;
+}
+
+.neon-quest-go-val {
+  font-family: var(--nq-mono);
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--nq-cyan);
+}
+
+/* Mobile / Touch Controls Bar */
+.neon-quest-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  max-width: 820px;
+}
+
+.neon-quest-move-pad,
+.neon-quest-act-pad {
+  display: flex;
+  gap: 8px;
+}
+
+.neon-quest-touch-btn {
+  min-width: 56px;
+  height: 46px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 243, 255, 0.35);
+  background: rgba(10, 17, 40, 0.9);
+  color: var(--nq-cyan);
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.neon-quest-touch-btn:active {
+  background: rgba(0, 243, 255, 0.25);
+}
+
+/* Responsive */
+@media (max-width: 820px) {
+  .neon-quest-hud {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .neon-quest-subtitle {
+    display: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .neon-quest-app {
+    gap: 7px;
+    padding: 8px 10px;
+  }
+
+  .neon-quest-header {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .neon-quest-brand-group {
+    gap: 7px;
+  }
+
+  .neon-quest-back-btn {
+    padding: 5px 8px;
+    font-size: 0.72rem;
+  }
+
+  .neon-quest-logo {
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+  }
+
+  .neon-quest-icon-btn {
+    height: 32px;
+    padding: 0 8px;
+    font-size: 0.82rem;
+  }
+
+  .neon-quest-btn-label {
+    display: none;
+  }
+
+  .neon-quest-hud {
+    gap: 5px;
+  }
+
+  .neon-quest-stat {
+    padding: 5px 7px;
+  }
+
+  .neon-quest-stat-val {
+    font-size: 0.86rem;
+  }
+
+  .neon-quest-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    padding: 16px;
+  }
+
+  .neon-quest-modal {
+    padding: 18px 14px;
+  }
+
+  .neon-quest-btn {
+    padding: 9px 10px;
+    font-size: 0.76rem;
+  }
+
+  .neon-quest-title {
+    font-size: 1.4rem;
+  }
+
+  .neon-quest-touch-btn {
+    min-width: 48px;
+    height: 44px;
+    padding: 0 10px;
+    font-size: 0.74rem;
+  }
+}

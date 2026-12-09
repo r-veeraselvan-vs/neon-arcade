@@ -97,5 +97,71 @@
     "path": "games/neon-sequence/index.html",
     "featured": true,
     "status": "available"
+  },
+  {
+    "id": "neon-grid",
+    "title": "Neon Grid",
+    "description": "Redirect laser beams with mirrors, splitters, and prisms to activate all targets across 50+ levels.",
+    "category": "Puzzle",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-grid.png",
+    "path": "games/neon-grid/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-collapse",
+    "title": "Neon Collapse",
+    "description": "Blast connected neon block groups, trigger chain-reaction bombs, and conquer 50+ levels.",
+    "category": "Puzzle",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-collapse.png",
+    "path": "games/neon-collapse/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-quest",
+    "title": "Neon Quest",
+    "description": "Run, double-jump, dash, and battle bosses across 4 cyberpunk worlds in this 2D platformer.",
+    "category": "Adventure",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-quest.png",
+    "path": "games/neon-quest/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-drift",
+    "title": "Neon Drift",
+    "description": "Tear down cyber highways, thread near-miss combos, upgrade 8 cars, and escape police.",
+    "category": "Racing",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-drift.png",
+    "path": "games/neon-drift/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-defense",
+    "title": "Neon Defense",
+    "description": "Deploy 6 neon towers, unleash tactical abilities, and defend the core across 10 maps.",
+    "category": "Strategy",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-defense.png",
+    "path": "games/neon-defense/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-bounce",
+    "title": "Neon Bounce",
+    "description": "Bounce skyward across 7 neon platform types, collect crystals, unlock 6 characters, and climb forever.",
+    "category": "Casual",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-bounce.png",
+    "path": "games/neon-bounce/index.html",
+    "featured": true,
+    "status": "available"
   }
 ]

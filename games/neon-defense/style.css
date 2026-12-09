@@ -1,0 +1,613 @@
+/* ==========================================================================
+   NEON DEFENSE – TOWER WARS — Namespaced Stylesheet (.neon-defense-*)
+   ========================================================================== */
+
+.neon-defense-body {
+  margin: 0;
+  padding: 0;
+  background: #040712;
+  color: #f1f5f9;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.neon-defense-root {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.neon-defense-app {
+  --ndf-bg: #040712;
+  --ndf-panel: rgba(9, 16, 40, 0.9);
+  --ndf-card: rgba(13, 22, 54, 0.95);
+  --ndf-border: rgba(0, 243, 255, 0.24);
+  --ndf-border-strong: rgba(0, 243, 255, 0.56);
+  --ndf-cyan: #00f3ff;
+  --ndf-purple: #b026ff;
+  --ndf-pink: #ff2a85;
+  --ndf-amber: #fbbf24;
+  --ndf-green: #00ff88;
+  --ndf-text: #f1f5f9;
+  --ndf-muted: #94a3b8;
+  --ndf-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background:
+    radial-gradient(circle at 18% 12%, rgba(0, 243, 255, 0.1), transparent 42%),
+    radial-gradient(circle at 82% 88%, rgba(176, 38, 255, 0.11), transparent 45%),
+    var(--ndf-bg);
+  color: var(--ndf-text);
+  position: relative;
+  user-select: none;
+}
+
+.neon-defense-app *,
+.neon-defense-app *::before,
+.neon-defense-app *::after {
+  box-sizing: border-box;
+}
+
+/* Header */
+.neon-defense-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px;
+  background: var(--ndf-panel);
+  border: 1px solid var(--ndf-border);
+  border-radius: 14px;
+  backdrop-filter: blur(12px);
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.neon-defense-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.neon-defense-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(0, 243, 255, 0.3);
+  background: rgba(0, 243, 255, 0.08);
+  color: var(--ndf-cyan);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.18s ease;
+}
+
+.neon-defense-back-btn:hover {
+  background: rgba(0, 243, 255, 0.2);
+  border-color: var(--ndf-cyan);
+}
+
+.neon-defense-logo-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.neon-defense-logo {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.neon-defense-logo-accent {
+  color: var(--ndf-purple);
+  text-shadow: 0 0 12px rgba(176, 38, 255, 0.6);
+}
+
+.neon-defense-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ndf-cyan);
+}
+
+.neon-defense-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.neon-defense-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid var(--ndf-border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ndf-text);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.neon-defense-icon-btn:hover:not(:disabled) {
+  border-color: var(--ndf-cyan);
+  color: var(--ndf-cyan);
+  background: rgba(0, 243, 255, 0.1);
+}
+
+.neon-defense-icon-btn.is-active {
+  border-color: var(--ndf-amber);
+  color: var(--ndf-amber);
+  background: rgba(251, 191, 36, 0.14);
+}
+
+.neon-defense-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.neon-defense-icon-btn.is-muted {
+  color: var(--ndf-pink);
+  border-color: rgba(255, 42, 133, 0.35);
+}
+
+/* HUD */
+.neon-defense-hud {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 7px;
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.neon-defense-stat {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--ndf-panel);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.neon-defense-stat-label {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ndf-muted);
+}
+
+.neon-defense-stat-val {
+  font-family: var(--ndf-mono);
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--ndf-cyan);
+  line-height: 1.2;
+}
+
+.neon-defense-stat-val--purple { color: #d884ff; }
+.neon-defense-stat-val--amber { color: var(--ndf-amber); }
+.neon-defense-stat-val--green { color: var(--ndf-green); }
+.neon-defense-stat-val--pink { color: var(--ndf-pink); }
+
+/* Stage */
+.neon-defense-stage-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  gap: 8px;
+}
+
+.neon-defense-stage {
+  position: relative;
+  width: 100%;
+  max-width: 840px;
+  aspect-ratio: 14 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid var(--ndf-border-strong);
+  background: #040817;
+  box-shadow: 0 0 40px rgba(0, 243, 255, 0.14), inset 0 0 32px rgba(0, 0, 0, 0.75);
+  touch-action: none;
+}
+
+.neon-defense-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* Selected Tower Inspector */
+.neon-defense-inspector {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: rgba(8, 14, 38, 0.94);
+  border: 1px solid var(--ndf-cyan);
+  z-index: 15;
+  white-space: nowrap;
+  font-size: 0.76rem;
+}
+
+.neon-defense-inspector[hidden] {
+  display: none;
+}
+
+/* Overlays */
+.neon-defense-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(4, 7, 18, 0.88);
+  backdrop-filter: blur(8px);
+}
+
+.neon-defense-overlay[hidden] {
+  display: none;
+}
+
+.neon-defense-modal {
+  width: 100%;
+  max-width: 480px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--ndf-card);
+  border: 1px solid var(--ndf-border-strong);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(0, 243, 255, 0.16);
+  text-align: center;
+}
+
+.neon-defense-tag {
+  margin: 0 0 6px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--ndf-cyan);
+  text-transform: uppercase;
+}
+
+.neon-defense-tag--danger {
+  color: var(--ndf-pink);
+}
+
+.neon-defense-title {
+  margin: 0 0 8px;
+  font-size: 1.55rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+
+.neon-defense-desc {
+  margin: 0 0 12px;
+  font-size: 0.84rem;
+  color: var(--ndf-muted);
+  line-height: 1.45;
+}
+
+.neon-defense-modes,
+.neon-defense-maps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.neon-defense-maps-grid {
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.neon-defense-mode-btn,
+.neon-defense-map-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ndf-muted);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.neon-defense-mode-btn.is-active,
+.neon-defense-map-btn:hover {
+  background: rgba(0, 243, 255, 0.14);
+  border-color: var(--ndf-cyan);
+  color: var(--ndf-cyan);
+}
+
+.neon-defense-mode-name {
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.neon-defense-mode-sub {
+  font-size: 0.6rem;
+  opacity: 0.85;
+}
+
+.neon-defense-btn-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.neon-defense-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.neon-defense-btn-row > * {
+  flex: 1 1 100px;
+}
+
+.neon-defense-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.neon-defense-btn--primary {
+  background: linear-gradient(135deg, var(--ndf-cyan), var(--ndf-purple));
+  color: #030712;
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.35);
+}
+
+.neon-defense-btn--secondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ndf-text);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.neon-defense-btn--ghost {
+  background: transparent;
+  color: var(--ndf-muted);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.neon-defense-btn--sm {
+  padding: 5px 10px;
+  font-size: 0.7rem;
+}
+
+.neon-defense-volume-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(5, 8, 22, 0.55);
+  font-size: 0.76rem;
+  color: var(--ndf-muted);
+}
+
+.neon-defense-volume-row input[type="range"] {
+  flex: 1;
+  accent-color: var(--ndf-cyan);
+}
+
+.neon-defense-go-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.neon-defense-go-box {
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(5, 8, 22, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.neon-defense-go-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ndf-muted);
+  text-transform: uppercase;
+}
+
+.neon-defense-go-val {
+  font-family: var(--ndf-mono);
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--ndf-cyan);
+}
+
+/* Build & Ability Bar */
+.neon-defense-dock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  max-width: 840px;
+}
+
+.neon-defense-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.neon-defense-tool-btn {
+  flex: 1 1 95px;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 9px;
+  border: 1px solid rgba(0, 243, 255, 0.3);
+  background: rgba(10, 17, 40, 0.9);
+  color: var(--ndf-text);
+  font-size: 0.7rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.neon-defense-tool-btn.is-active {
+  background: rgba(0, 243, 255, 0.22);
+  border-color: var(--ndf-cyan);
+  color: var(--ndf-cyan);
+}
+
+.neon-defense-tool-btn--wave {
+  border-color: var(--ndf-green);
+  color: var(--ndf-green);
+}
+
+.neon-defense-tool-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 820px) {
+  .neon-defense-hud {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .neon-defense-subtitle {
+    display: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .neon-defense-app {
+    gap: 6px;
+    padding: 8px 10px;
+  }
+
+  .neon-defense-header {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .neon-defense-brand-group {
+    gap: 7px;
+  }
+
+  .neon-defense-back-btn {
+    padding: 5px 8px;
+    font-size: 0.72rem;
+  }
+
+  .neon-defense-logo {
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+  }
+
+  .neon-defense-icon-btn {
+    height: 32px;
+    padding: 0 8px;
+    font-size: 0.8rem;
+  }
+
+  .neon-defense-btn-label {
+    display: none;
+  }
+
+  .neon-defense-hud {
+    gap: 5px;
+  }
+
+  .neon-defense-stat {
+    padding: 5px 7px;
+  }
+
+  .neon-defense-stat-val {
+    font-size: 0.84rem;
+  }
+
+  .neon-defense-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    padding: 16px;
+  }
+
+  .neon-defense-modal {
+    padding: 18px 14px;
+  }
+
+  .neon-defense-btn {
+    padding: 9px 10px;
+    font-size: 0.74rem;
+  }
+
+  .neon-defense-title {
+    font-size: 1.38rem;
+  }
+
+  .neon-defense-tool-btn {
+    flex: 1 1 78px;
+    height: 34px;
+    font-size: 0.64rem;
+  }
+}
