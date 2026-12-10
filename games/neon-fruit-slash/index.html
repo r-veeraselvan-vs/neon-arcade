@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Neon Fruit Slash — NEON ARCADE</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="neon-fruit-slash-root" class="nfs-root"></div>
+  <script src="js/data.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/slicer.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="game.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      var root = document.getElementById('neon-fruit-slash-root');
+      if (root && window.createNeonFruitSlashGame) {
+        window.createNeonFruitSlashGame(root, {
+          onExit: function () {
+            if (window.history.length > 1) window.history.back();
+            else window.location.href = '../../index.html';
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Neon Jungle Run | NEON ARCADE</title>
+  <meta name="description" content="Sprint through 5 neon temple environments, dodge 10 trap types, unlock 5 explorers, and collect crystals in Neon Jungle Run." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="neon-jungle-mount" class="neon-jungle-root"></div>
+  <script src="js/sound.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/data.js"></script>
+  <script src="game.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const mount = document.getElementById('neon-jungle-mount');
+      if (mount && typeof window.createNeonJungleRunGame === 'function') {
+        window.neonJungleInstance = window.createNeonJungleRunGame(mount, {
+          onExit: () => {
+            window.location.href = '../../index.html';
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

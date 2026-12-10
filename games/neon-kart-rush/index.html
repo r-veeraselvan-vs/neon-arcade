@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Neon Kart Rush — NEON ARCADE</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="neon-kart-rush-root" class="nkr-root"></div>
+  <script src="js/kart.js"></script>
+  <script src="js/tracks.js"></script>
+  <script src="js/track-generator.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/collision.js"></script>
+  <script src="js/powerups.js"></script>
+  <script src="js/racing-ai.js"></script>
+  <script src="js/lap-manager.js"></script>
+  <script src="js/race-manager.js"></script>
+  <script src="js/progression.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/controls.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="game.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      var root = document.getElementById('neon-kart-rush-root');
+      if (root && window.createNeonKartRushGame) {
+        window.createNeonKartRushGame(root, {
+          onExit: function () {
+            if (window.history.length > 1) window.history.back();
+            else window.location.href = '../../index.html';
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

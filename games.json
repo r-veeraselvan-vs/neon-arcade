@@ -306,5 +306,93 @@
     "path": "games/neon-word-garden/index.html",
     "featured": true,
     "status": "available"
+  },
+  {
+    "id": "neon-jungle-run",
+    "title": "Neon Jungle Run",
+    "description": "3-lane 2.5D endless temple runner with 5 worlds, 5 explorers, 10 traps, and 6 power-ups.",
+    "category": "Action",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-jungle-run.png",
+    "path": "games/neon-jungle-run/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-fruit-slash",
+    "title": "Neon Fruit Slash",
+    "description": "Slice glowing neon fruits in mid-air with mouse or touch gestures across 5 modes, 5 blades, and combo streaks.",
+    "category": "Arcade",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-fruit-slash.png",
+    "path": "games/neon-fruit-slash/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-knife-master",
+    "title": "Neon Knife Master",
+    "description": "Precision timing arcade game: throw energy blades at 8 rotating targets and 5 multi-phase bosses.",
+    "category": "Arcade",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-knife-master.png",
+    "path": "games/neon-knife-master/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-tetris",
+    "title": "Neon Tetris",
+    "description": "Neon cyberpunk falling-block puzzle with 7-bag matrix, wall kicks, ghost piece, hold, and 5 game modes.",
+    "category": "Puzzle",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-tetris.png",
+    "path": "games/neon-tetris/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-bubble-shooter",
+    "title": "Neon Bubble Shooter",
+    "description": "Aim, bounce off neon walls, match 3+ glowing bubbles, and clear 100 handcrafted sectors.",
+    "category": "Puzzle",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-bubble-shooter.png",
+    "path": "games/neon-bubble-shooter/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-wild-arena",
+    "title": "Neon Wild Arena",
+    "description": "Top-down 20-survivor battle royale with 8 animal heroes, 5 arenas, 6 weapons, and a shrinking safe zone.",
+    "category": "Action",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-wild-arena.png",
+    "path": "games/neon-wild-arena/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-kingdoms",
+    "title": "Neon Kingdoms",
+    "description": "Build a futuristic base with 15 buildings, train 8 cyber troops, research tech, and conquer 20 AI kingdoms.",
+    "category": "Strategy",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-kingdoms.png",
+    "path": "games/neon-kingdoms/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-kart-rush",
+    "title": "Neon Kart Rush",
+    "description": "Fast neon kart racing with drifting, nitro boosts, 7 power-ups, 8 karts, and 10 tracks.",
+    "category": "Racing",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-kart-rush.png",
+    "path": "games/neon-kart-rush/index.html",
+    "featured": true,
+    "status": "available"
   }
 ]

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Neon Bubble Shooter — Bubble Blast</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="neon-bubble-shooter-root" class="nbs-root"></div>
+  <script src="js/bubble.js"></script>
+  <script src="js/bubble-grid.js"></script>
+  <script src="js/collision.js"></script>
+  <script src="js/matching.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/controls.js"></script>
+  <script src="game.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      var root = document.getElementById('neon-bubble-shooter-root');
+      if (root && window.createNeonBubbleShooterGame) {
+        window.createNeonBubbleShooterGame(root, {
+          onExit: function () {
+            if (window.history.length > 1) window.history.back();
+            else window.location.href = '../../index.html';
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

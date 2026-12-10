@@ -1,0 +1,226 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;600;700&display=swap');
+
+:root {
+  --nfs-bg: #060919;
+  --nfs-panel: rgba(12, 18, 42, 0.9);
+  --nfs-cyan: #00f3ff;
+  --nfs-pink: #ff2a85;
+  --nfs-gold: #facc15;
+  --nfs-text: #f8fafc;
+  --nfs-muted: #94a3b8;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--nfs-bg);
+  color: var(--nfs-text);
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow: hidden;
+}
+
+.nfs-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.nfs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: rgba(6, 9, 25, 0.92);
+  border-bottom: 1px solid rgba(0, 243, 255, 0.22);
+  z-index: 5;
+  gap: 10px;
+}
+
+.nfs-brand {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  background: linear-gradient(90deg, var(--nfs-cyan), var(--nfs-pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nfs-hud {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.nfs-stat strong {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--nfs-cyan);
+}
+
+.nfs-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nfs-icon-btn {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(0, 243, 255, 0.3);
+  color: var(--nfs-text);
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.nfs-icon-btn:hover {
+  border-color: var(--nfs-cyan);
+  transform: translateY(-1px);
+}
+
+.nfs-stage {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.nfs-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.nfs-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 8, 22, 0.78);
+  backdrop-filter: blur(8px);
+  z-index: 10;
+  padding: 16px;
+}
+
+.nfs-overlay.hidden {
+  display: none;
+}
+
+.nfs-modal {
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--nfs-panel);
+  border: 1px solid rgba(0, 243, 255, 0.35);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 0 36px rgba(0, 243, 255, 0.18);
+  text-align: center;
+}
+
+.nfs-title {
+  margin: 0 0 6px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.55rem;
+  letter-spacing: 0.06em;
+  color: var(--nfs-cyan);
+}
+
+.nfs-sub {
+  margin: 0 0 16px;
+  font-size: 0.88rem;
+  color: var(--nfs-muted);
+}
+
+.nfs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.nfs-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 10px;
+  color: var(--nfs-text);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.nfs-card.selected, .nfs-card:hover {
+  border-color: var(--nfs-cyan);
+  background: rgba(0, 243, 255, 0.12);
+}
+
+.nfs-card-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.86rem;
+  margin-bottom: 4px;
+}
+
+.nfs-card-desc {
+  font-size: 0.76rem;
+  color: var(--nfs-muted);
+}
+
+.nfs-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.nfs-btn {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 243, 255, 0.35);
+  background: rgba(0, 243, 255, 0.12);
+  color: var(--nfs-text);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.nfs-btn.primary {
+  background: linear-gradient(90deg, var(--nfs-cyan), var(--nfs-pink));
+  color: #050814;
+  font-weight: 800;
+  border: none;
+}
+
+.nfs-pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  background: rgba(250, 204, 21, 0.16);
+  color: var(--nfs-gold);
+  margin-bottom: 10px;
+}
+
+@media (max-width: 640px) {
+  .nfs-header { padding: 8px 10px; }
+  .nfs-brand { font-size: 0.86rem; }
+  .nfs-hud { gap: 8px; font-size: 0.78rem; }
+}

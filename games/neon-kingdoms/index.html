@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Neon Kingdoms — Build, Train and Conquer</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="neon-kingdoms-root" class="nk-root"></div>
+  <script src="js/buildings.js"></script>
+  <script src="js/building-placement.js"></script>
+  <script src="js/resources.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/troops.js"></script>
+  <script src="js/training.js"></script>
+  <script src="js/heroes.js"></script>
+  <script src="js/research.js"></script>
+  <script src="js/missions.js"></script>
+  <script src="js/progression.js"></script>
+  <script src="js/enemy-ai.js"></script>
+  <script src="js/battles.js"></script>
+  <script src="js/kingdom.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/controls.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="game.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      var root = document.getElementById('neon-kingdoms-root');
+      if (root && window.createNeonKingdomsGame) {
+        window.createNeonKingdomsGame(root, {
+          onExit: function () {
+            if (window.history.length > 1) window.history.back();
+            else window.location.href = '../../index.html';
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

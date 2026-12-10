@@ -43,9 +43,10 @@
 
   const state = {
     games: [],
+    recentGames: [],
     search: "",
     category: "All",
-    sort: "featured"
+    sort: "random"
   };
 
   const els = {
@@ -162,10 +163,9 @@
 
   function renderHeroShowcase() {
     if (!els.heroShowcase) return;
-    const spotlight =
-      state.games.find((g) => g.featured && g.status === "available") ||
-      state.games.find((g) => g.status === "available") ||
-      state.games[0];
+    const availablePool = state.games.filter((g) => g.status === "available");
+    const pool = availablePool.length > 0 ? availablePool : state.games;
+    const spotlight = pool.length > 0 ? pool[Math.floor(Math.random() * pool.length)] : null;
 
     const total = state.games.length;
     const available = state.games.filter((g) => g.status === "available").length;
@@ -192,7 +192,7 @@
             alt="${escapeHtml(spotlight.title)} featured banner"
             onerror="this.onerror=null;this.src='${PLACEHOLDER_THUMB}';"
           >
-          <span class="showcase-pill">Featured Game</span>
+          <span class="showcase-pill">Random Spotlight</span>
         </div>
         <div class="showcase-body">
           <div class="showcase-meta">
@@ -213,13 +213,23 @@
     `;
   }
 
-  function renderFeaturedGames() {
+  function shuffleArray(list) {
+    const arr = list.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function renderNewlyArrivedGames() {
     if (!els.featuredGrid) return;
-    const featured = state.games.filter((g) => g.featured);
-    const list = featured.length > 0 ? featured : state.games.slice(0, 4);
+    const list = state.recentGames.slice(0, 6);
 
     if (list.length === 0) {
-      els.featuredGrid.innerHTML = `<p class="empty-text">No featured games available right now.</p>`;
+      els.featuredGrid.innerHTML = `<p class="empty-text">No newly arrived games available right now.</p>`;
       return;
     }
 
@@ -290,6 +300,9 @@
     });
 
     const sorted = filtered.slice();
+    if (state.sort === "random") {
+      return sorted;
+    }
     sorted.sort((a, b) => {
       switch (state.sort) {
         case "az":
@@ -306,9 +319,7 @@
             (DIFFICULTY_RANK[b.difficulty.toLowerCase()] || 2) -
             (DIFFICULTY_RANK[a.difficulty.toLowerCase()] || 2)
           );
-        case "featured":
         default:
-          if (a.featured !== b.featured) return a.featured ? -1 : 1;
           return a.title.localeCompare(b.title);
       }
     });
@@ -479,10 +490,13 @@
         throw new Error(`HTTP ${response.status}`);
       }
       const data = await response.json();
-      state.games = Array.isArray(data) ? data.map(normalizeGame) : [];
+      const normalized = Array.isArray(data) ? data.map(normalizeGame) : [];
+      state.recentGames = normalized.slice(-6).reverse();
+      state.games = shuffleArray(normalized);
     } catch (err) {
       console.error("Failed to load games.json:", err);
       state.games = [];
+      state.recentGames = [];
       if (els.heroShowcase) {
         els.heroShowcase.innerHTML = `
           <div class="showcase-skeleton">
@@ -493,7 +507,7 @@
     }
 
     renderHeroShowcase();
-    renderFeaturedGames();
+    renderNewlyArrivedGames();
     renderFilterBar();
     renderCategoriesSection();
     renderAllGames();

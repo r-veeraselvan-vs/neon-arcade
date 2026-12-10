@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;600;700&display=swap');
+
+:root {
+  --nkm-bg: #070a1e;
+  --nkm-panel: rgba(12, 18, 44, 0.92);
+  --nkm-cyan: #00f3ff;
+  --nkm-pink: #ff2a85;
+  --nkm-gold: #facc15;
+  --nkm-text: #f8fafc;
+  --nkm-muted: #94a3b8;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--nkm-bg);
+  color: var(--nkm-text);
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow: hidden;
+}
+
+.nkm-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.nkm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: rgba(7, 10, 30, 0.94);
+  border-bottom: 1px solid rgba(0, 243, 255, 0.24);
+  z-index: 5;
+  gap: 10px;
+}
+
+.nkm-brand {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 800;
+  font-size: 0.98rem;
+  letter-spacing: 0.08em;
+  background: linear-gradient(90deg, var(--nkm-cyan), var(--nkm-pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nkm-hud {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.nkm-hud strong {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--nkm-cyan);
+}
+
+.nkm-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nkm-icon-btn {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(0, 243, 255, 0.3);
+  color: var(--nkm-text);
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.nkm-stage-wrap {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+.nkm-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.nkm-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 8, 24, 0.8);
+  backdrop-filter: blur(8px);
+  z-index: 10;
+  padding: 16px;
+}
+
+.nkm-overlay.hidden { display: none; }
+
+.nkm-modal {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--nkm-panel);
+  border: 1px solid rgba(0, 243, 255, 0.35);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 0 36px rgba(0, 243, 255, 0.18);
+  text-align: center;
+}
+
+.nkm-title {
+  margin: 0 0 6px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.5rem;
+  color: var(--nkm-cyan);
+}
+
+.nkm-sub {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  color: var(--nkm-muted);
+}
+
+.nkm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.nkm-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 10px;
+  color: var(--nkm-text);
+  cursor: pointer;
+  text-align: left;
+}
+
+.nkm-card.selected, .nkm-card:hover {
+  border-color: var(--nkm-cyan);
+  background: rgba(0, 243, 255, 0.12);
+}
+
+.nkm-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.nkm-btn {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 243, 255, 0.35);
+  background: rgba(0, 243, 255, 0.12);
+  color: var(--nkm-text);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.nkm-btn.primary {
+  background: linear-gradient(90deg, var(--nkm-cyan), var(--nkm-pink));
+  color: #050814;
+  font-weight: 800;
+  border: none;
+}
+
+.nkm-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  background: rgba(250, 204, 21, 0.16);
+  color: var(--nkm-gold);
+  margin-bottom: 10px;
+}
+
+@media (max-width: 640px) {
+  .nkm-header { padding: 8px 10px; }
+  .nkm-brand { font-size: 0.85rem; }
+  .nkm-hud { gap: 8px; font-size: 0.76rem; }
+}
