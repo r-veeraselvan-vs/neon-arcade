@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Neon Pop Defense | NEON ARCADE</title>
+  <meta name="description" content="Place 8 upgradeable neon towers across 10 maps, stop 8 enemy types over 30 waves, or battle an opponent in Competitive Mode." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="neon-pop-mount" class="neon-pop-root"></div>
+  <script src="js/sound.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/maps.js"></script>
+  <script src="js/towers.js"></script>
+  <script src="js/enemies.js"></script>
+  <script src="game.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const mount = document.getElementById('neon-pop-mount');
+      if (mount && typeof window.createNeonPopDefenseGame === 'function') {
+        window.neonPopInstance = window.createNeonPopDefenseGame(mount, {
+          onExit: () => {
+            window.location.href = '../../index.html';
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

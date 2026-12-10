@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Snake and Ladders – Neon Board Adventure | NEON ARCADE</title>
+  <meta name="description" content="Roll the neon dice, climb glowing ladders, dodge cyber snakes, and race to square 100 in multiplayer or vs AI." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="neon-snakes-mount" class="neon-snakes-root"></div>
+  <script src="game.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const mount = document.getElementById('neon-snakes-mount');
+      if (mount && typeof window.createNeonSnakesLaddersGame === 'function') {
+        window.neonSnakesInstance = window.createNeonSnakesLaddersGame(mount, {
+          onExit: () => {
+            window.location.href = '../../index.html';
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

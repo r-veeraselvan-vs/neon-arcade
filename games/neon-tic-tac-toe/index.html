@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Neon Tic Tac Toe | NEON ARCADE</title>
+  <meta name="description" content="Play Neon Tic Tac Toe with unbeatable Minimax AI, Best-of-3/5, Tournament, and Ultimate 9-board Tic Tac Toe." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="neon-ttt-mount" class="neon-ttt-root"></div>
+  <script src="game.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const mount = document.getElementById('neon-ttt-mount');
+      if (mount && typeof window.createNeonTicTacToeGame === 'function') {
+        window.neonTttInstance = window.createNeonTicTacToeGame(mount, {
+          onExit: () => {
+            window.location.href = '../../index.html';
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

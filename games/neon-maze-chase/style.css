@@ -1,0 +1,293 @@
+:root {
+  --nm-bg: #050714;
+  --nm-panel: rgba(11, 16, 38, 0.94);
+  --nm-border: rgba(0, 243, 255, 0.28);
+  --nm-cyan: #00f3ff;
+  --nm-purple: #a855f7;
+  --nm-pink: #ec4899;
+  --nm-gold: #facc15;
+  --nm-text: #f8fafc;
+  --nm-muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top, #10193a 0%, #050714 72%);
+  color: var(--nm-text);
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow: hidden;
+  user-select: none;
+}
+
+.neon-maze-root {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 8px 12px;
+  gap: 8px;
+  position: relative;
+}
+
+.neon-maze-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--nm-panel);
+  border: 1px solid var(--nm-border);
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+
+.neon-maze-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.neon-maze-back-btn,
+.neon-maze-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--nm-border);
+  background: rgba(15, 23, 52, 0.92);
+  color: var(--nm-text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.neon-maze-back-btn {
+  border-color: rgba(168, 85, 247, 0.45);
+  background: rgba(168, 85, 247, 0.15);
+}
+
+.neon-maze-logo {
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, var(--nm-cyan), var(--nm-purple), var(--nm-pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  white-space: nowrap;
+}
+
+.neon-maze-subtitle {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--nm-muted);
+  text-transform: uppercase;
+}
+
+.neon-maze-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.neon-maze-hud {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.neon-maze-stat {
+  background: var(--nm-panel);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  border-radius: 10px;
+  padding: 4px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.neon-maze-stat span {
+  font-size: 10px;
+  color: var(--nm-muted);
+  text-transform: uppercase;
+}
+
+.neon-maze-stat strong {
+  font-size: 13px;
+  color: var(--nm-cyan);
+  white-space: nowrap;
+}
+
+.neon-maze-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #040614;
+  border: 1px solid var(--nm-border);
+  border-radius: 16px;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.neon-maze-canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+.neon-maze-dpad {
+  display: none;
+  grid-template-columns: repeat(3, 48px);
+  grid-template-rows: repeat(2, 42px);
+  gap: 6px;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.neon-maze-dpad-btn {
+  border-radius: 10px;
+  border: 1px solid rgba(0, 243, 255, 0.45);
+  background: rgba(11, 16, 38, 0.9);
+  color: var(--nm-cyan);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.neon-maze-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  background: rgba(3, 5, 16, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+.neon-maze-overlay.hidden {
+  display: none;
+}
+
+.neon-maze-modal {
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: linear-gradient(160deg, rgba(16, 22, 52, 0.98), rgba(8, 11, 28, 0.98));
+  border: 1px solid rgba(0, 243, 255, 0.45);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 0 36px rgba(0, 243, 255, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.neon-maze-modal-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 900;
+  text-align: center;
+  background: linear-gradient(90deg, var(--nm-cyan), var(--nm-purple), var(--nm-pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.neon-maze-modal-sub {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--nm-muted);
+}
+
+.neon-maze-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.neon-maze-btn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 243, 255, 0.38);
+  background: rgba(15, 23, 52, 0.92);
+  color: var(--nm-text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.neon-maze-btn.primary {
+  background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+@media (max-width: 720px) {
+  .neon-maze-hud {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .neon-maze-dpad {
+    display: grid;
+  }
+}
+
+@media (max-width: 540px) {
+  .neon-maze-root {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .neon-maze-header {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .neon-maze-brand {
+    gap: 6px;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .neon-maze-logo {
+    font-size: 13px;
+    letter-spacing: 0.4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .neon-maze-actions {
+    flex-wrap: nowrap;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .neon-maze-back-btn,
+  .neon-maze-icon-btn {
+    padding: 5px 7px;
+    font-size: 12px;
+  }
+  .neon-maze-subtitle,
+  .neon-maze-btn-label {
+    display: none;
+  }
+}

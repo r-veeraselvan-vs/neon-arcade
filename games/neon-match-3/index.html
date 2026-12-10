@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Neon Match-3 | NEON ARCADE</title>
+  <meta name="description" content="Swap glowing crystals across 30 handcrafted levels, unleash special blasters, and master cascading combos in Neon Match-3." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="neon-m3-mount" class="neon-m3-root"></div>
+  <script src="levels.js"></script>
+  <script src="match3-engine.js"></script>
+  <script src="game.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const mount = document.getElementById('neon-m3-mount');
+      if (mount && typeof window.createNeonMatch3Game === 'function') {
+        window.neonM3Instance = window.createNeonMatch3Game(mount, {
+          onExit: () => {
+            window.location.href = '../../index.html';
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Neon Platform Adventure | NEON ARCADE</title>
+  <meta name="description" content="Explore 4 neon worlds, 20 levels, secret caches, power-ups, and 4 boss battles in Neon Platform Adventure." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="neon-adv-mount" class="neon-adv-root"></div>
+  <script src="levels.js"></script>
+  <script src="game.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const mount = document.getElementById('neon-adv-mount');
+      if (mount && typeof window.createNeonPlatformAdventureGame === 'function') {
+        window.neonAdvInstance = window.createNeonPlatformAdventureGame(mount, {
+          onExit: () => {
+            window.location.href = '../../index.html';
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

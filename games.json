@@ -163,5 +163,148 @@
     "path": "games/neon-bounce/index.html",
     "featured": true,
     "status": "available"
+  },
+  {
+    "id": "neon-chess",
+    "title": "Neon Chess",
+    "description": "Full-rules neon chess with Alpha-Beta AI (5 levels), local 2-player, practice mode, and 20 puzzles.",
+    "category": "Strategy",
+    "difficulty": "Hard",
+    "thumbnail": "assets/images/neon-chess.png",
+    "path": "games/neon-chess/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-snakes-ladders",
+    "title": "Snake & Ladders",
+    "description": "Roll the neon dice, climb glowing ladders, dodge snakes, and race to square 100 vs AI or friends.",
+    "category": "Casual",
+    "difficulty": "Easy",
+    "thumbnail": "assets/images/neon-snakes-ladders.png",
+    "path": "games/neon-snakes-ladders/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-uno",
+    "title": "Neon UNO",
+    "description": "108-card UNO showdown with 3 AI levels, local pass-and-play, UNO calls, Wild+4 challenges, and house rules.",
+    "category": "Casual",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-uno.png",
+    "path": "games/neon-uno/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-rummy",
+    "title": "Neon Rummy",
+    "description": "13-Card Indian Rummy with Pure/Impure Sequences, Sets, Wild Jokers, 3 AI levels, and Pass-and-Play.",
+    "category": "Strategy",
+    "difficulty": "Hard",
+    "thumbnail": "assets/images/neon-rummy.png",
+    "path": "games/neon-rummy/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-gambit",
+    "title": "Neon Gambit",
+    "description": "No-Limit Texas Hold’em virtual-chip poker with side pots, tournaments, and 4 AI personalities.",
+    "category": "Strategy",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-gambit.png",
+    "path": "games/neon-gambit/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-platform-adventure",
+    "title": "Neon Platform Adventure",
+    "description": "4 original neon worlds, 20 levels, double jump, dash, secret caches, power-ups, and 4 boss battles.",
+    "category": "Adventure",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-platform-adventure.png",
+    "path": "games/neon-platform-adventure/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-maze-chase",
+    "title": "Neon Maze Chase",
+    "description": "Navigate 20 neon mazes, collect energy dots, outsmart 4 BFS AI hunters, and grab power orbs.",
+    "category": "Arcade",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-maze-chase.png",
+    "path": "games/neon-maze-chase/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-tic-tac-toe",
+    "title": "Neon Tic Tac Toe",
+    "description": "Classic 3x3 & Ultimate 9x9 Tic Tac Toe with unbeatable Minimax AI, Best-of-3/5, and Tournament mode.",
+    "category": "Puzzle",
+    "difficulty": "Easy",
+    "thumbnail": "assets/images/neon-tic-tac-toe.png",
+    "path": "games/neon-tic-tac-toe/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-match-3",
+    "title": "Neon Match-3",
+    "description": "30 handcrafted crystal match-3 levels with Line/Column Blasters, Bombs, Rainbow Crystals, and cascades.",
+    "category": "Puzzle",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-match-3.png",
+    "path": "games/neon-match-3/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-slingshot",
+    "title": "Neon Slingshot",
+    "description": "40 physics-destruction levels across 4 neon worlds with 6 energy heroes, destructible towers, and bosses.",
+    "category": "Action",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-slingshot.png",
+    "path": "games/neon-slingshot/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-pop-defense",
+    "title": "Neon Pop Defense",
+    "description": "8 upgradeable neon towers, 10 maps, 30 waves, 8 enemy types, and Competitive Battle mode.",
+    "category": "Strategy",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-pop-defense.png",
+    "path": "games/neon-pop-defense/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-pet-buddy",
+    "title": "Neon Pet Buddy",
+    "description": "Adopt Zippy! Tap, pet, feed neon treats, play 3 mini-games, customize outfits, and chat.",
+    "category": "Casual",
+    "difficulty": "Easy",
+    "thumbnail": "assets/images/neon-pet-buddy.png",
+    "path": "games/neon-pet-buddy/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-word-garden",
+    "title": "Neon Word Garden",
+    "description": "Connect glowing letters on a circular wheel to solve 100 crossword puzzles across 5 garden stages.",
+    "category": "Puzzle",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-word-garden.png",
+    "path": "games/neon-word-garden/index.html",
+    "featured": true,
+    "status": "available"
   }
 ]

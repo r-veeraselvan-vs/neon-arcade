@@ -1,0 +1,375 @@
+:root {
+  --nm3-bg: #050714;
+  --nm3-panel: rgba(11, 16, 38, 0.94);
+  --nm3-border: rgba(0, 243, 255, 0.28);
+  --nm3-cyan: #00f3ff;
+  --nm3-purple: #a855f7;
+  --nm3-pink: #ec4899;
+  --nm3-gold: #facc15;
+  --nm3-text: #f8fafc;
+  --nm3-muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background: radial-gradient(circle at top, #12183a 0%, #050714 72%);
+  color: var(--nm3-text);
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  user-select: none;
+}
+
+.neon-m3-root {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 8px 12px;
+  gap: 8px;
+  position: relative;
+}
+
+.neon-m3-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--nm3-panel);
+  border: 1px solid var(--nm3-border);
+  border-radius: 14px;
+}
+
+.neon-m3-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.neon-m3-back-btn,
+.neon-m3-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--nm3-border);
+  background: rgba(15, 23, 52, 0.92);
+  color: var(--nm3-text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.neon-m3-back-btn {
+  border-color: rgba(168, 85, 247, 0.45);
+  background: rgba(168, 85, 247, 0.15);
+}
+
+.neon-m3-logo {
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  background: linear-gradient(90deg, var(--nm3-cyan), var(--nm3-purple), var(--nm3-pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  white-space: nowrap;
+}
+
+.neon-m3-subtitle {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--nm3-muted);
+  text-transform: uppercase;
+}
+
+.neon-m3-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.neon-m3-hud {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.neon-m3-stat {
+  background: var(--nm3-panel);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  border-radius: 10px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.neon-m3-stat span {
+  font-size: 10px;
+  color: var(--nm3-muted);
+  text-transform: uppercase;
+}
+
+.neon-m3-stat strong {
+  font-size: 14px;
+  color: var(--nm3-cyan);
+  white-space: nowrap;
+}
+
+.neon-m3-progress-wrap {
+  width: 100%;
+  height: 8px;
+  background: rgba(15, 23, 52, 0.9);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 243, 255, 0.2);
+}
+
+.neon-m3-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--nm3-cyan), var(--nm3-purple), var(--nm3-pink));
+  transition: width 0.2s ease;
+}
+
+.neon-m3-board-wrap {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  aspect-ratio: 1 / 1;
+  padding: 8px;
+  background: rgba(7, 11, 29, 0.96);
+  border: 2px solid var(--nm3-border);
+  border-radius: 18px;
+  box-shadow: 0 0 32px rgba(0, 243, 255, 0.14);
+  touch-action: none;
+}
+
+.neon-m3-board {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  gap: 4px;
+}
+
+.neon-m3-tile {
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(15, 23, 52, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 900;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.neon-m3-tile.selected {
+  transform: scale(1.08);
+  box-shadow: 0 0 16px #ffffff;
+  border-color: #ffffff;
+  z-index: 3;
+}
+
+.neon-m3-tile.hint {
+  box-shadow: 0 0 14px var(--nm3-gold);
+  border-color: var(--nm3-gold);
+}
+
+.neon-m3-tile.ruby { color: #fb7185; border-color: rgba(251, 113, 133, 0.55); background: rgba(136, 19, 55, 0.35); }
+.neon-m3-tile.sapphire { color: #38bdf8; border-color: rgba(56, 189, 248, 0.55); background: rgba(12, 74, 110, 0.35); }
+.neon-m3-tile.emerald { color: #4ade80; border-color: rgba(74, 222, 128, 0.55); background: rgba(20, 83, 45, 0.35); }
+.neon-m3-tile.amber { color: #facc15; border-color: rgba(250, 204, 21, 0.55); background: rgba(113, 63, 18, 0.35); }
+.neon-m3-tile.amethyst { color: #c084fc; border-color: rgba(192, 132, 252, 0.55); background: rgba(88, 28, 135, 0.35); }
+.neon-m3-tile.diamond { color: #f8fafc; border-color: rgba(248, 250, 252, 0.65); background: rgba(51, 65, 85, 0.45); }
+.neon-m3-tile.key { color: #facc15; border-color: #facc15; background: rgba(234, 179, 8, 0.22); }
+
+.neon-m3-tile.obs-ice { box-shadow: inset 0 0 0 3px rgba(125, 211, 252, 0.85); }
+.neon-m3-tile.obs-stone { background: #334155; color: #cbd5e1; border-color: #64748b; }
+.neon-m3-tile.obs-locked { box-shadow: inset 0 0 0 3px #f97316; }
+.neon-m3-tile.obs-sticky { box-shadow: inset 0 0 0 3px #a3e635; }
+
+.neon-m3-special-badge {
+  position: absolute;
+  bottom: 2px;
+  right: 3px;
+  font-size: 10px;
+  background: rgba(5, 7, 20, 0.85);
+  border-radius: 4px;
+  padding: 0 3px;
+}
+
+.neon-m3-boosters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.neon-m3-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.neon-m3-btn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 243, 255, 0.38);
+  background: rgba(15, 23, 52, 0.92);
+  color: var(--nm3-text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.neon-m3-btn.primary {
+  background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.neon-m3-btn.active {
+  border-color: var(--nm3-gold);
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.45);
+}
+
+.neon-m3-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  background: rgba(3, 5, 16, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+.neon-m3-overlay.hidden {
+  display: none;
+}
+
+.neon-m3-modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: linear-gradient(160deg, rgba(16, 22, 52, 0.98), rgba(8, 11, 28, 0.98));
+  border: 1px solid rgba(0, 243, 255, 0.45);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 0 36px rgba(0, 243, 255, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.neon-m3-modal-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 900;
+  text-align: center;
+  background: linear-gradient(90deg, var(--nm3-cyan), var(--nm3-purple), var(--nm3-pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.neon-m3-modal-sub {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--nm3-muted);
+}
+
+.neon-m3-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.neon-m3-select-card {
+  background: rgba(11, 17, 42, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 10px;
+  padding: 8px;
+  color: var(--nm3-text);
+  text-align: center;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.neon-m3-select-card.selected {
+  border-color: var(--nm3-cyan);
+  background: rgba(0, 243, 255, 0.1);
+}
+
+.neon-m3-select-card:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 540px) {
+  .neon-m3-root {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .neon-m3-header {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .neon-m3-brand {
+    gap: 6px;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .neon-m3-logo {
+    font-size: 13px;
+    letter-spacing: 0.4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .neon-m3-actions {
+    flex-wrap: nowrap;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .neon-m3-back-btn,
+  .neon-m3-icon-btn {
+    padding: 5px 7px;
+    font-size: 12px;
+  }
+  .neon-m3-subtitle,
+  .neon-m3-btn-label {
+    display: none;
+  }
+  .neon-m3-hud {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .neon-m3-tile {
+    font-size: 18px;
+  }
+  .neon-m3-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Neon Rummy – 13-Card Indian Rummy | NEON ARCADE</title>
+  <meta name="description" content="Play 13-Card Indian Rummy with Pure/Impure Sequences, Sets, Wild Jokers, AI opponents, Pass-and-Play, and Tournament mode." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="neon-rummy-mount" class="neon-rummy-root"></div>
+  <script src="rummy-engine.js"></script>
+  <script src="game.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const mount = document.getElementById('neon-rummy-mount');
+      if (mount && typeof window.createNeonRummyGame === 'function') {
+        window.neonRummyInstance = window.createNeonRummyGame(mount, {
+          onExit: () => {
+            window.location.href = '../../index.html';
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

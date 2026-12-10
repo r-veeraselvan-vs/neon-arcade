@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Neon Word Garden | NEON ARCADE</title>
+  <meta name="description" content="Connect glowing letters on the circular wheel to solve 100 crossword puzzles across 5 neon garden stages." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="neon-wg-mount" class="neon-wg-root"></div>
+  <script src="data/dictionary.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/puzzles.js"></script>
+  <script src="game.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const mount = document.getElementById('neon-wg-mount');
+      if (mount && typeof window.createNeonWordGardenGame === 'function') {
+        window.neonWgInstance = window.createNeonWordGardenGame(mount, {
+          onExit: () => {
+            window.location.href = '../../index.html';
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

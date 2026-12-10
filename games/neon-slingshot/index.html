@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Neon Slingshot – Physics Battle | NEON ARCADE</title>
+  <meta name="description" content="Launch 6 energy creatures across 40 physics-destruction levels, collapse neon fortresses, and defeat robotic bosses." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="neon-slingshot-mount" class="neon-sling-root"></div>
+  <script src="js/sound.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/characters.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="game.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const mount = document.getElementById('neon-slingshot-mount');
+      if (mount && typeof window.createNeonSlingshotGame === 'function') {
+        window.neonSlingshotInstance = window.createNeonSlingshotGame(mount, {
+          onExit: () => {
+            window.location.href = '../../index.html';
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
