@@ -1,21 +1,21 @@
 (function (global) {
   'use strict';
 
-  function computeAIInput(racer, track, difficulty, allRacers, powerupsApi, effects) {
-    const wps = track.waypoints;
-    const targetIdx = (racer.nextCheckpoint) % wps.length;
-    const wp = wps[targetIdx];
-    const desiredAngle = Math.atan2(wp.y - racer.y, wp.x - racer.x);
+  function computeAIInput(racer, track, trackGenApi, difficulty, allRacers, powerupsApi, effects) {
+    const lookAhead = trackGenApi.getSegmentAt(track, racer.z + 900);
+    let targetX = Math.sin(racer.z * 0.0005 + racer.id.length) * 0.42;
 
-    let diff = desiredAngle - racer.angle;
-    while (diff > Math.PI) diff -= Math.PI * 2;
-    while (diff < -Math.PI) diff += Math.PI * 2;
+    if (lookAhead.obstacle && Math.abs(racer.x - lookAhead.obstacle.x) < 0.35) {
+      targetX = lookAhead.obstacle.x > 0 ? -0.55 : 0.55;
+    } else if (lookAhead.boostPad) {
+      targetX = lookAhead.boostPad.x;
+    }
 
-    const steer = Math.max(-1, Math.min(1, diff * 2.4));
-    const speedFactor = difficulty === 'hard' ? 1.0 : difficulty === 'medium' ? 0.92 : 0.82;
-    const shouldNitro = difficulty !== 'easy' && Math.abs(diff) < 0.25 && racer.nitro > 45;
+    const dx = targetX - racer.x;
+    const steer = Math.max(-1, Math.min(1, dx * 2.5));
+    const speedFactor = difficulty === 'hard' ? 1.0 : difficulty === 'medium' ? 0.92 : 0.84;
 
-    if (racer.heldPowerup && Math.random() < 0.03) {
+    if (racer.heldPowerup && Math.random() < 0.025) {
       powerupsApi.activatePowerup(racer, allRacers, track, effects, null);
     }
 
@@ -23,8 +23,8 @@
       accel: Math.random() < speedFactor,
       brake: false,
       steer,
-      drift: Math.abs(diff) > 0.65 && racer.speed > 200,
-      nitro: shouldNitro
+      drift: Math.abs(lookAhead.curve) > 2.0 && racer.speed > racer.kart.speed * 0.5,
+      nitro: difficulty !== 'easy' && Math.abs(lookAhead.curve) < 1.2 && racer.nitro > 55
     };
   }
 

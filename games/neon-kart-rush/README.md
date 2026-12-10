@@ -1,37 +1,19 @@
-# Neon Kart Rush
+# Neon Kart Rush (2.5D Chase-Camera Upgrade)
 
-A futuristic top-down arcade kart racer built with HTML5 Canvas, CSS3, Vanilla JavaScript, Web Audio API, and LocalStorage for **NEON ARCADE**.
+A 2.5D pseudo-3D chase-camera arcade kart racer built with HTML5 Canvas, CSS3, Vanilla JavaScript, Web Audio API, and LocalStorage for **NEON ARCADE**.
 
 ## Features
 
-- **8 Characters & 8 Unlockable Karts** with speed, acceleration, handling, drift, nitro, and weight stats.
-- **10 Original Tracks**: Neon City, Cyber Desert, Crystal Valley, Space Station, Lava Circuit, Jungle Runway, Ice Speedway, Sky Highway, Robot Factory, and Night Carnival.
-- **7 Power-Ups**: Nitro Orb, Energy Shield, Pulse Wave, Turbo Mine, Magnet Field, Lightning Dash, and Repair Core.
-- **6 Game Modes**: Quick Race, Grand Prix, Time Trial, Elimination, Championship, and Practice across Easy/Medium/Hard AI.
-- **Drift-Charge Boost & Waypoint AI**: Controlled drifting charges a mini-turbo boost on release; AI opponents navigate corners, drift, and deploy items.
+- **2.5D Perspective Chase-Camera Engine**: Road curves, S-bends, hairpins, elevation hills, alternating neon kerbs, dashed lane lines, parallax horizon mountains, trackside buildings, trees, billboards, spectator stands, and start/finish checkered strip.
+- **Detailed 4-Wheel Racing Karts**: Front steering wheels, aerodynamic chassis, bumpers, spoilers, helmeted driver, brake lights, drift tilt, nitro exhaust flames, and speed lines.
+- **10 Themed Circuits**: Neon City Circuit, Tropical Island Speedway, Cyber Desert Rally, Frozen Mountain Track, Lava Volcano Circuit, Space Station Raceway, Jungle Adventure Track, Sunset Coastal Highway, Robot Factory, and Night Carnival.
+- **6 Modes, 8 Karts, 8 Characters & 7 Power-Ups** with live Garage kart preview and LocalStorage persistence.
 
 ## Controls
 
-- **Desktop**: `W`/Up Accelerate, `S`/Down Brake/Reverse, `A`/`D` or Left/Right Steer, `Shift` Drift, `X` Nitro, `Space` Use Power-up, `P`/`Esc` Pause.
+- **Desktop**: `W`/Up Accelerate, `S`/Down Brake/Reverse, `A`/`D` or Left/Right Steer, `Shift` Drift (release for mini-turbo), `X` Nitro, `Space` Power-up, `P`/`Esc` Pause.
 - **Mobile**: On-screen steering, gas, brake, drift, nitro, and item buttons.
 
 ## Arcade Integration API
 
-```js
-const game = window.createNeonKartRushGame(containerElement, {
-  mode: 'quick',
-  onGameOver: (result) => {},
-  onScoreChange: (coins) => {},
-  onRaceComplete: (info) => {},
-  onPositionChange: (pos) => {},
-  onLapComplete: (lap, timeMs) => {},
-  onProgressChange: (save) => {},
-  onExit: () => {}
-});
-
-game.start();
-game.pause();
-game.resume();
-game.restart();
-game.destroy();
-```
+`window.createNeonKartRushGame(container, options = {})` returns `{ start, pause, resume, restart, destroy }` with `onGameOver`, `onScoreChange`, `onExit`, `onRaceComplete`, `onPositionChange`, `onLapComplete`, and `onProgressChange`.

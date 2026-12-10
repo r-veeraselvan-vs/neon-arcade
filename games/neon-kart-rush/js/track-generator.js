@@ -1,74 +1,93 @@
 (function (global) {
   'use strict';
 
-  function buildTrack(theme) {
-    const cx = 1100;
-    const cy = 900;
-    const pts = [];
-    const count = 24;
+  const SEG_LEN = 200;
+  const ROAD_HALF_WIDTH = 1000;
 
-    for (let i = 0; i < count; i++) {
-      const t = (i / count) * Math.PI * 2;
-      let rx = 740;
-      let ry = 500;
-      if (theme.shape === 'kidney') {
-        rx = 740 + Math.cos(t * 2) * 120;
-        ry = 480 + Math.sin(t * 3) * 80;
-      } else if (theme.shape === 'figure') {
-        rx = 760 + Math.sin(t * 2) * 140;
-        ry = 510 + Math.cos(t * 3) * 110;
-      } else if (theme.shape === 'clover') {
-        rx = 720 + Math.cos(t * 4) * 110;
-        ry = 520 + Math.cos(t * 4) * 90;
-      } else if (theme.shape === 'serpent') {
-        rx = 750 + Math.sin(t * 3) * 130;
-        ry = 500 + Math.cos(t * 2) * 120;
+  function buildTrack(theme) {
+    const segments = [];
+    const totalSegs = 480;
+
+    function addSection(count, curve, hillAmp) {
+      const startIdx = segments.length;
+      for (let i = 0; i < count; i++) {
+        const idx = startIdx + i;
+        const y = Math.sin((idx / totalSegs) * Math.PI * 6) * (hillAmp || 900);
+        const sprites = [];
+
+        // Trackside scenery every few segments
+        if (idx % 5 === 0) {
+          sprites.push({ offset: -1.45 - (idx % 3) * 0.25, kind: theme.scenery, scale: 1.0 + (idx % 2) * 0.25 });
+          sprites.push({ offset: 1.45 + ((idx + 1) % 3) * 0.25, kind: theme.scenery, scale: 1.0 + ((idx + 1) % 2) * 0.25 });
+        }
+        if (idx % 28 === 10) {
+          sprites.push({ offset: -1.25, kind: 'billboard', scale: 1.1 });
+        }
+        if (idx % 36 === 18) {
+          sprites.push({ offset: 1.3, kind: 'stand', scale: 1.2 });
+        }
+
+        segments.push({
+          index: idx,
+          z: idx * SEG_LEN,
+          y,
+          curve,
+          sprites,
+          boostPad: idx % 75 === 22 ? { x: ((idx % 2 === 0) ? -0.35 : 0.35) } : null,
+          itemBox: idx % 60 === 35 ? { x: ((idx % 3) - 1) * 0.45, cooldown: 0 } : null,
+          obstacle: (idx > 25 && idx % 88 === 44) ? { x: ((idx % 2 === 0) ? 0.52 : -0.52) } : null
+        });
       }
-      pts.push({ x: cx + Math.cos(t) * rx, y: cy + Math.sin(t) * ry });
     }
 
-    const boostPads = [pts[3], pts[11], pts[19]].map((p) => ({ x: p.x, y: p.y, r: 30 }));
-    const itemBoxes = [pts[5], pts[9], pts[15], pts[21]].map((p, idx) => ({
-      id: idx + 1,
-      x: p.x,
-      y: p.y,
-      r: 22,
-      respawnTimer: 0
-    }));
-    const obstacles = [pts[7], pts[17]].map((p, idx) => ({
-      x: p.x + (idx === 0 ? 36 : -36),
-      y: p.y,
-      r: 22
-    }));
+    // Varied circuit sections: straight, sweeping right, S-curve, uphill hairpin, chicane, final straight
+    addSection(45, 0, 400);
+    addSection(55, 2.2, 850);
+    addSection(40, -1.6, 1100);
+    addSection(50, 3.2, 700);
+    addSection(40, 0, 500);
+    addSection(60, -2.8, 1200);
+    addSection(50, 1.9, 900);
+    addSection(50, -3.4, 1000);
+    addSection(45, 1.4, 600);
+    addSection(45, 0, 300);
+
+    const trackLength = segments.length * SEG_LEN;
+
+    // 2D minimap loop points derived by integrating segment angles
+    const minimapPts = [];
+    let mx = 0;
+    let my = 0;
+    let mAngle = 0;
+    for (let i = 0; i < segments.length; i += 6) {
+      mAngle += segments[i].curve * 0.045;
+      mx += Math.cos(mAngle) * 14;
+      my += Math.sin(mAngle) * 14;
+      minimapPts.push({ x: mx, y: my });
+    }
 
     return {
       theme,
-      width: 2200,
-      height: 1800,
-      roadHalfWidth: 105,
-      waypoints: pts,
-      boostPads,
-      itemBoxes,
-      obstacles,
+      segLength: SEG_LEN,
+      roadWidth: ROAD_HALF_WIDTH,
+      segments,
+      trackLength,
+      minimapPts,
       mines: []
     };
   }
 
-  function distanceToTrack(x, y, waypoints) {
-    let minD = Infinity;
-    let nearestIdx = 0;
-    for (let i = 0; i < waypoints.length; i++) {
-      const d = Math.hypot(x - waypoints[i].x, y - waypoints[i].y);
-      if (d < minD) {
-        minD = d;
-        nearestIdx = i;
-      }
-    }
-    return { dist: minD, nearestIdx };
+  function getSegmentAt(track, z) {
+    const len = track.segments.length;
+    const wrapped = ((z % track.trackLength) + track.trackLength) % track.trackLength;
+    const idx = Math.floor(wrapped / track.segLength) % len;
+    return track.segments[idx];
   }
 
   global.NEON_KART_TRACK_GEN = {
+    SEG_LEN,
+    ROAD_HALF_WIDTH,
     buildTrack,
-    distanceToTrack
+    getSegmentAt
   };
 })(window);
