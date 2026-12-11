@@ -483,13 +483,26 @@
     });
   }
 
+  async function fetchGamesJsonWithFallback() {
+    const candidates = ["games.json", "/games.json"];
+    let lastErr = null;
+    for (const url of candidates) {
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) return data;
+        }
+      } catch (err) {
+        lastErr = err;
+      }
+    }
+    throw lastErr || new Error("Unable to load games.json");
+  }
+
   async function loadGames() {
     try {
-      const response = await fetch("games.json", { cache: "no-store" });
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-      const data = await response.json();
+      const data = await fetchGamesJsonWithFallback();
       const normalized = Array.isArray(data) ? data.map(normalizeGame) : [];
       state.recentGames = normalized.slice(-6).reverse();
       state.games = shuffleArray(normalized);
