@@ -46,7 +46,6 @@
         const origDest = ctx.destination;
         master.connect(origDest);
         ctx._neonMasterGain = master;
-        // Route future connections to ctx.destination through master when possible
         Object.defineProperty(ctx, 'destination', {
           configurable: true,
           get: () => master
@@ -73,18 +72,60 @@
     }
   }
 
+  function injectSharedGamePolish() {
+    if (typeof document === 'undefined') return;
+    if (!document.getElementById('neon-arcade-enhance-css')) {
+      const style = document.createElement('style');
+      style.id = 'neon-arcade-enhance-css';
+      style.textContent = `
+        html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+        canvas { touch-action: none; }
+        button, a, [role="button"] { touch-action: manipulation; }
+        :focus-visible { outline: 2px solid #00f3ff !important; outline-offset: 2px !important; }
+        @media (prefers-reduced-motion: reduce) {
+          *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+          }
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
+    // Ensure icon-only buttons have accessible labels
+    const iconLabels = {
+      '🔊': 'Toggle Sound',
+      '🔇': 'Toggle Sound',
+      '⏸': 'Pause Game',
+      '✕': 'Exit Game',
+      '◀': 'Move Left',
+      '▶': 'Move Right',
+      '▼': 'Move Down',
+      '↺': 'Rotate Counter-Clockwise',
+      '↻': 'Rotate Clockwise',
+      '⇄': 'Swap'
+    };
+    document.querySelectorAll('button').forEach((btn) => {
+      if (!btn.getAttribute('aria-label')) {
+        const txt = (btn.textContent || '').trim();
+        if (iconLabels[txt]) btn.setAttribute('aria-label', iconLabels[txt]);
+        else if (btn.title) btn.setAttribute('aria-label', btn.title);
+      }
+    });
+  }
+
   global.addEventListener('pagehide', stopAllAudio);
   global.addEventListener('beforeunload', stopAllAudio);
   if (typeof document !== 'undefined') {
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) stopAllAudio();
     });
-    // Ensure overscroll-behavior: none & crisp rendering on game pages
-    document.addEventListener('DOMContentLoaded', () => {
-      if (document.documentElement) {
-        document.documentElement.style.overscrollBehavior = 'none';
-      }
-    });
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', injectSharedGamePolish);
+    } else {
+      injectSharedGamePolish();
+    }
   }
 
   global.NEON_ARCADE_AUDIO = {

@@ -137,7 +137,10 @@
             class="game-thumb"
             src="${thumbSrc}"
             alt="${titleSafe} game thumbnail"
+            width="640"
+            height="360"
             loading="lazy"
+            decoding="async"
             onerror="this.onerror=null;this.src='${PLACEHOLDER_THUMB}';"
           >
           ${game.featured ? `<span class="game-featured-tag">Featured</span>` : ""}
@@ -190,6 +193,10 @@
           <img
             src="${escapeHtml(spotlight.thumbnail || PLACEHOLDER_THUMB)}"
             alt="${escapeHtml(spotlight.title)} featured banner"
+            width="640"
+            height="360"
+            fetchpriority="high"
+            decoding="async"
             onerror="this.onerror=null;this.src='${PLACEHOLDER_THUMB}';"
           >
           <span class="showcase-pill">Random Spotlight</span>
