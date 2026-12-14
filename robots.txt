@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://neon-arcade.veeraselvan.workers.dev/sitemap.xml
+Sitemap: https://playneonarcade.in/sitemap.xml

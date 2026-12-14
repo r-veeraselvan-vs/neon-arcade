@@ -1,207 +1,207 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap.xml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>/</loc>
+    <loc>https://playneonarcade.in/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>/about/</loc>
+    <loc>https://playneonarcade.in/about/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>/privacy-policy/</loc>
+    <loc>https://playneonarcade.in/contact/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>/contact/</loc>
+    <loc>https://playneonarcade.in/privacy-policy/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>/terms/</loc>
+    <loc>https://playneonarcade.in/terms/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>/games/neon-drop/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-drop/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/snake-reactor/index.html</loc>
+    <loc>https://playneonarcade.in/games/snake-reactor/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/neon-rush/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-rush/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/meteor-blaster/index.html</loc>
+    <loc>https://playneonarcade.in/games/meteor-blaster/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/color-reactor/index.html</loc>
+    <loc>https://playneonarcade.in/games/color-reactor/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/pulse-breaker/index.html</loc>
+    <loc>https://playneonarcade.in/games/pulse-breaker/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/neon-circuit/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-circuit/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/neon-merge/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-merge/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/neon-sequence/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-sequence/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/neon-grid/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-grid/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/neon-collapse/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-collapse/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/neon-quest/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-quest/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/neon-drift/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-drift/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/neon-defense/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-defense/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/neon-bounce/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-bounce/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/neon-chess/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-chess/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/neon-snakes-ladders/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-snakes-ladders/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/neon-uno/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-uno/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/neon-rummy/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-rummy/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/neon-gambit/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-gambit/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/neon-platform-adventure/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-platform-adventure/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/neon-maze-chase/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-maze-chase/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/neon-tic-tac-toe/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-tic-tac-toe/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/neon-match-3/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-match-3/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/neon-slingshot/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-slingshot/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/neon-pop-defense/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-pop-defense/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/neon-pet-buddy/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-pet-buddy/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/neon-word-garden/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-word-garden/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/neon-jungle-run/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-jungle-run/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/neon-fruit-slash/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-fruit-slash/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/neon-knife-master/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-knife-master/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/neon-tetris/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-tetris/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/neon-bubble-shooter/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-bubble-shooter/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/neon-wild-arena/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-wild-arena/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/neon-kingdoms/index.html</loc>
+    <loc>https://playneonarcade.in/games/neon-kingdoms/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>/games/flappy-bird/index.html</loc>
+    <loc>https://playneonarcade.in/games/flappy-bird/index.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
