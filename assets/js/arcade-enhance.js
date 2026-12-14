@@ -113,6 +113,34 @@
         else if (btn.title) btn.setAttribute('aria-label', btn.title);
       }
     });
+
+    // Add compact 5-link footer bar on game pages if no footer exists
+    if (!document.querySelector('footer')) {
+      const f = document.createElement('footer');
+      f.className = 'neon-arcade-game-footer';
+      f.style.cssText = 'display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:4px 10px;background:rgba(5,8,22,0.94);border-top:1px solid rgba(0,243,255,0.2);font:600 11px/1.4 Inter,system-ui,sans-serif;color:#94a3b8;z-index:20;flex-shrink:0;';
+      const links = [
+        ['About Us', '../../about/index.html'],
+        ['Contact Us', '../../contact/index.html'],
+        ['Privacy Policy', '../../privacy-policy/index.html'],
+        ['Terms & Conditions', '../../terms/index.html'],
+        ['Disclaimer', '../../disclaimer/index.html']
+      ];
+      links.forEach(([label, href], idx) => {
+        const a = document.createElement('a');
+        a.href = href;
+        a.textContent = label;
+        a.style.cssText = 'color:#94a3b8;text-decoration:none;';
+        f.appendChild(a);
+        if (idx < links.length - 1) {
+          const sep = document.createElement('span');
+          sep.textContent = '|';
+          sep.style.opacity = '0.45';
+          f.appendChild(sep);
+        }
+      });
+      document.body.appendChild(f);
+    }
   }
 
   global.addEventListener('pagehide', stopAllAudio);
