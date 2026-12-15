@@ -537,6 +537,12 @@
     if (els.footerYear) {
       els.footerYear.textContent = String(new Date().getFullYear());
     }
+    const urlQ = new URLSearchParams(window.location.search).get("q");
+    if (urlQ) {
+      state.search = urlQ;
+      if (els.librarySearchInput) els.librarySearchInput.value = urlQ;
+      if (els.headerSearchInput) els.headerSearchInput.value = urlQ;
+    }
     bindEvents();
     loadGames();
   }

@@ -78,7 +78,8 @@
       const style = document.createElement('style');
       style.id = 'neon-arcade-enhance-css';
       style.textContent = `
-        html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+        html, body { height: auto !important; min-height: 100%; overflow-y: auto !important; overflow-x: hidden !important; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+        body > div:first-of-type, body > main:first-of-type { height: calc(100dvh - 34px); min-height: 520px; }
         canvas { touch-action: none; }
         button, a, [role="button"] { touch-action: manipulation; }
         :focus-visible { outline: 2px solid #00f3ff !important; outline-offset: 2px !important; }

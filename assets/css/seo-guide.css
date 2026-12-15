@@ -1,0 +1,161 @@
+.neon-seo-guide {
+  position: relative;
+  z-index: 2;
+  max-width: 1120px;
+  margin: 24px auto 0;
+  padding: 28px 20px 44px;
+  color: #cbd5e1;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+}
+
+.neon-seo-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin-bottom: 14px;
+}
+
+.neon-seo-breadcrumb a {
+  color: #00f3ff;
+  text-decoration: none;
+}
+
+.neon-seo-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.neon-seo-hero {
+  background: rgba(11, 17, 42, 0.88);
+  border: 1px solid rgba(0, 243, 255, 0.25);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.neon-seo-hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(1.45rem, 2.8vw, 2rem);
+  color: #f8fafc;
+  font-family: 'Orbitron', 'Inter', sans-serif;
+}
+
+.neon-seo-hero p {
+  margin: 0;
+  font-size: 0.98rem;
+  color: #cbd5e1;
+}
+
+.neon-seo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.neon-seo-card {
+  background: rgba(11, 17, 42, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+
+.neon-seo-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.08rem;
+  color: #00f3ff;
+}
+
+.neon-seo-card ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 0.92rem;
+}
+
+.neon-seo-faq {
+  background: rgba(11, 17, 42, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+
+.neon-seo-faq h2 {
+  margin: 0 0 12px;
+  font-size: 1.12rem;
+  color: #00f3ff;
+}
+
+.neon-seo-faq-item {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 10px 0;
+}
+
+.neon-seo-faq-item:first-of-type {
+  border-top: none;
+}
+
+.neon-seo-faq-item h3 {
+  margin: 0 0 4px;
+  font-size: 0.96rem;
+  color: #f8fafc;
+}
+
+.neon-seo-faq-item p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+.neon-seo-related h2 {
+  margin: 0 0 12px;
+  font-size: 1.12rem;
+  color: #00f3ff;
+}
+
+.neon-seo-related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.neon-seo-rel-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(11, 17, 42, 0.88);
+  border: 1px solid rgba(0, 243, 255, 0.22);
+  color: #f8fafc;
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.neon-seo-rel-link:hover {
+  border-color: #00f3ff;
+  transform: translateY(-2px);
+}
+
+.neon-seo-rel-link img {
+  width: 72px;
+  height: 41px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.neon-seo-rel-meta strong {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.neon-seo-rel-meta span {
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
