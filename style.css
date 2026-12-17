@@ -514,6 +514,7 @@ select {
 /* Hero Featured Showcase Card */
 .hero-showcase {
   position: relative;
+  min-height: 410px;
 }
 
 .showcase-card {
@@ -596,6 +597,10 @@ select {
 }
 
 .showcase-skeleton {
+  min-height: 410px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 80px 24px;
   text-align: center;
   border-radius: var(--radius-lg);
@@ -744,6 +749,13 @@ select {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
   gap: 22px;
+  min-height: 360px;
+}
+
+@media (min-width: 1024px) {
+  .featured-grid {
+    min-height: 740px;
+  }
 }
 
 .games-grid {
@@ -892,6 +904,7 @@ select {
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 24px;
+  min-height: 40px;
 }
 
 .filter-chip {

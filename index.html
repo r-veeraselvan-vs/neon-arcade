@@ -12,7 +12,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
   <meta name="theme-color" content="#050816">
   <title>NEON ARCADE — Play. Compete. Repeat.</title>
-  <meta name="description" content="NEON ARCADE is a futuristic HTML5 browser gaming portal featuring 36 instant-play mini-games across Action, Puzzle, Racing, Strategy, Adventure, and Casual genres.">
+  <meta name="description" content="NEON ARCADE is a futuristic HTML5 browser gaming portal with 36 instant-play mini-games across Action, Puzzle, Racing, Strategy, and Casual genres.">
   <link rel="canonical" href="https://playneonarcade.in/">
 
   <!-- Open Graph Metadata -->
@@ -56,7 +56,31 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </script>
 
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
-  <link rel="stylesheet" href="style.css?v=20261214">
+  <link rel="preload" href="games.json" as="fetch" crossorigin>
+  <style>
+    :root{--bg-deep:#050816;--bg-card:rgba(14,21,48,.78);--border-subtle:rgba(0,243,255,.16);--neon-cyan:#00f3ff;--neon-purple:#b026ff;--neon-pink:#ff2a85;--text-main:#f1f5f9;--text-muted:#94a3b8;--radius-lg:20px;--radius-pill:999px;--font-sans:"Inter","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;--container-max:1360px}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{background:#050816;color:#f1f5f9;font-family:var(--font-sans);overflow-x:hidden}
+    body{min-height:100vh;background:radial-gradient(circle at 50% 0%,#0d1538 0%,#050816 60%);color:#f1f5f9;line-height:1.55;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(var(--container-max),calc(100% - 32px));margin-inline:auto}
+    .site-header{position:sticky;top:0;z-index:100;background:rgba(5,8,22,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,243,255,.12)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+    .brand{display:inline-flex;align-items:center;gap:12px;flex-shrink:0}
+    .brand-mark{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-weight:900;font-size:1.2rem;color:#fff;background:linear-gradient(135deg,#00f3ff,#b026ff 65%,#ff2a85)}
+    .brand-text{display:flex;flex-direction:column}
+    .main-nav{display:flex;align-items:center;gap:6px}
+    .hero-section{padding:56px 0 40px}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:40px}
+    .hero-showcase{position:relative;min-height:410px}
+    .showcase-skeleton{min-height:410px;display:flex;align-items:center;justify-content:center;padding:80px 24px;text-align:center;border-radius:var(--radius-lg);background:var(--bg-card);border:1px solid var(--border-subtle);color:var(--text-muted)}
+    .featured-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px;min-height:360px}
+    .filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;min-height:40px}
+    @media(min-width:1024px){.featured-grid{min-height:740px}}
+    @media(max-width:960px){.hero-grid{grid-template-columns:1fr}.main-nav{display:none}}
+  </style>
+  <link rel="preload" href="style.css?v=20261217" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="style.css?v=20261217"></noscript>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -359,6 +383,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
 
-  <script defer src="app.js?v=20261214"></script>
+  <script defer src="app.min.js?v=20261217"></script>
 </body>
 </html>
