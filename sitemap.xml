@@ -2,253 +2,301 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://playneonarcade.in/</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/about/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://playneonarcade.in/categories/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/contact/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/categories/arcade/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://playneonarcade.in/categories/action/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://playneonarcade.in/categories/puzzle/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://playneonarcade.in/categories/adventure/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://playneonarcade.in/categories/racing/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://playneonarcade.in/categories/strategy/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://playneonarcade.in/categories/casual/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://playneonarcade.in/about/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/privacy-policy/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/contact/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/terms/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/privacy-policy/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/disclaimer/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/terms/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-drop/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/disclaimer/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://playneonarcade.in/games/neon-drop/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/snake-reactor/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/snake-reactor/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-rush/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/neon-rush/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/meteor-blaster/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/meteor-blaster/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/color-reactor/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/color-reactor/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/pulse-breaker/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/pulse-breaker/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-circuit/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/neon-circuit/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-merge/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/neon-merge/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-sequence/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/neon-sequence/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-grid/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/neon-grid/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-collapse/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/neon-collapse/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-quest/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/neon-quest/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-drift/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/neon-drift/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-defense/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/neon-defense/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-bounce/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/neon-bounce/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-chess/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/neon-chess/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-snakes-ladders/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/neon-snakes-ladders/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-uno/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/neon-uno/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-rummy/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/neon-rummy/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-gambit/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/neon-gambit/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-platform-adventure/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/neon-platform-adventure/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-maze-chase/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/neon-maze-chase/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-tic-tac-toe/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/neon-tic-tac-toe/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-match-3/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/neon-match-3/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-slingshot/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/neon-slingshot/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-pop-defense/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/neon-pop-defense/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-pet-buddy/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/neon-pet-buddy/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-word-garden/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/neon-word-garden/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-jungle-run/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/neon-jungle-run/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-fruit-slash/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/neon-fruit-slash/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-knife-master/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/neon-knife-master/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-tetris/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/neon-tetris/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-bubble-shooter/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/neon-bubble-shooter/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-wild-arena/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/neon-wild-arena/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/neon-kingdoms/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/neon-kingdoms/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://playneonarcade.in/games/flappy-bird/index.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://playneonarcade.in/games/flappy-bird/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -335,53 +383,5 @@
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://playneonarcade.in/categories/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://playneonarcade.in/categories/arcade/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://playneonarcade.in/categories/action/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://playneonarcade.in/categories/puzzle/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://playneonarcade.in/categories/adventure/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://playneonarcade.in/categories/racing/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://playneonarcade.in/categories/strategy/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://playneonarcade.in/categories/casual/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
   </url>
 </urlset>

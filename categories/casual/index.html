@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -20,178 +21,188 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta property="og:description" content="Play free online Casual games on NEON ARCADE! Enjoy quick survey trivia, virtual pet care, board classics, and relaxing browser games anywhere.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://playneonarcade.in/categories/casual/">
-  <meta property="og:site_name" content="Play Neon Arcade">
   <meta property="og:image" content="https://playneonarcade.in/assets/images/neon-drop.webp">
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg">
-  <link rel="stylesheet" href="../../style.css?v=20261221">
+  <link rel="stylesheet" href="../../css/portal.css?v=20261221">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://playneonarcade.in/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://playneonarcade.in/categories/"},{"@type":"ListItem","position":3,"name":"Casual Games","item":"https://playneonarcade.in/categories/casual/"}]}
+  </script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WHTCGV25"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-  <div class="bg-grid" aria-hidden="true"></div>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="../../index.html" class="brand" aria-label="NEON ARCADE Home">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="portal-header">
+  <div class="portal-header-inner">
+    <div class="header-left">
+      <button type="button" class="icon-toggle-btn" id="btn-mobile-menu" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">☰</button>
+      <a href="../../index.html" class="brand-logo" aria-label="NEON ARCADE Home">
         <span class="brand-mark" aria-hidden="true">N</span>
         <span class="brand-text">
-          <span class="brand-name">NEON <span class="accent-cyan">ARCADE</span></span>
-          <span class="brand-tagline">PLAY. COMPETE. REPEAT.</span>
+          <span class="brand-name">NEON <span>ARCADE</span></span>
+          <span class="brand-tag">PLAY. COMPETE. REPEAT.</span>
         </span>
       </a>
-      <nav class="main-nav" aria-label="Primary Navigation">
-        <a href="../../index.html" class="nav-link">Home</a>
-        <a href="../../index.html#popular-games" class="nav-link">Popular</a>
-        <a href="../../index.html#newly-arrived-games" class="nav-link">New</a>
-        <a href="../../categories/index.html" class="nav-link">Categories</a>
-        <a href="../../index.html#all-games" class="nav-link">All Games</a>
-        <a href="../../about/index.html" class="nav-link">About</a>
+    </div>
+    <div class="header-search-wrap" id="header-search-wrap" role="search">
+      <label for="header-search-input" class="sr-only">Search games</label>
+      <svg class="header-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="search" id="header-search-input" class="header-search-input" placeholder="Search 50 games..." autocomplete="off">
+      <div class="search-results-pop" id="search-results-pop" hidden></div>
+    </div>
+    <div class="header-right">
+      <button type="button" class="icon-toggle-btn" id="btn-mobile-search" aria-label="Search games">🔍</button>
+      <nav class="header-quick-links" aria-label="Quick Links">
+        <a href="../../index.html#popular-now" class="quick-nav-link">Popular</a>
+        <a href="../../index.html#newly-arrived" class="quick-nav-link">New</a>
+        <a href="../../categories/index.html" class="quick-nav-link">Categories</a>
       </nav>
+      <button type="button" class="btn-random" id="btn-random-game" aria-label="Play a random game">🎲 Random</button>
     </div>
-  </header>
-
-  <main>
-    <nav class="quick-cat-bar" aria-label="Game Categories">
-      <div class="container quick-cat-track">
-        <a href="../../index.html#all-games" class="quick-cat-pill">All 50 Games</a>
-        <a href="../../categories/arcade/index.html" class="quick-cat-pill">🕹️ Arcade</a><a href="../../categories/action/index.html" class="quick-cat-pill">⚡ Action</a><a href="../../categories/puzzle/index.html" class="quick-cat-pill">🧩 Puzzle</a><a href="../../categories/adventure/index.html" class="quick-cat-pill">🧭 Adventure</a><a href="../../categories/racing/index.html" class="quick-cat-pill">🏎️ Racing</a><a href="../../categories/strategy/index.html" class="quick-cat-pill">♟️ Strategy</a><a href="../../categories/casual/index.html" class="quick-cat-pill">🎯 Casual</a>
-      </div>
-    </nav>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="section-eyebrow">🎯 CASUAL GENRE</p>
-            <h1 class="section-title">Casual Games (5)</h1>
-          </div>
-          <a href="../../index.html#all-games" class="section-link">Back to All Games &rarr;</a>
-        </div>
-        <p style="color:var(--text-muted);max-width:780px;margin-bottom:24px;">Play free online Casual games on NEON ARCADE! Enjoy quick survey trivia, virtual pet care, board classics, and relaxing browser games anywhere.</p>
-        <div class="games-grid">
-      <article class="game-card">
-        <div class="game-thumb-wrap">
-          <img class="game-thumb" src="../../assets/images/neon-bounce.webp" alt="Neon Bounce game thumbnail" width="416" height="234" loading="lazy" decoding="async">
-        </div>
-        <div class="game-card-body">
-          <div class="game-badges">
-            <span class="badge badge--category">Casual</span>
-            <span class="badge badge--medium">Medium</span>
-          </div>
-          <h2 class="game-title">Neon Bounce</h2>
-          <p class="game-desc">Bounce skyward across 7 neon platform types, collect crystals, unlock 6 characters, and climb forever.</p>
-          <div class="game-card-footer">
-            <span class="status-pill status-pill--available"><span class="status-dot" aria-hidden="true"></span>Available</span>
-            <a href="../../games/neon-bounce/index.html" class="btn btn-primary btn-sm">Play Now</a>
-          </div>
-        </div>
-      </article>
-      <article class="game-card">
-        <div class="game-thumb-wrap">
-          <img class="game-thumb" src="../../assets/images/neon-snakes-ladders.webp" alt="Snake &amp; Ladders game thumbnail" width="416" height="234" loading="lazy" decoding="async">
-        </div>
-        <div class="game-card-body">
-          <div class="game-badges">
-            <span class="badge badge--category">Casual</span>
-            <span class="badge badge--medium">Easy</span>
-          </div>
-          <h2 class="game-title">Snake &amp; Ladders</h2>
-          <p class="game-desc">Roll the neon dice, climb glowing ladders, dodge snakes, and race to square 100 vs AI or friends.</p>
-          <div class="game-card-footer">
-            <span class="status-pill status-pill--available"><span class="status-dot" aria-hidden="true"></span>Available</span>
-            <a href="../../games/neon-snakes-ladders/index.html" class="btn btn-primary btn-sm">Play Now</a>
-          </div>
-        </div>
-      </article>
-      <article class="game-card">
-        <div class="game-thumb-wrap">
-          <img class="game-thumb" src="../../assets/images/neon-uno.webp" alt="Neon UNO game thumbnail" width="416" height="234" loading="lazy" decoding="async">
-        </div>
-        <div class="game-card-body">
-          <div class="game-badges">
-            <span class="badge badge--category">Casual</span>
-            <span class="badge badge--medium">Medium</span>
-          </div>
-          <h2 class="game-title">Neon UNO</h2>
-          <p class="game-desc">108-card UNO showdown with 3 AI levels, local pass-and-play, UNO calls, Wild+4 challenges, and house rules.</p>
-          <div class="game-card-footer">
-            <span class="status-pill status-pill--available"><span class="status-dot" aria-hidden="true"></span>Available</span>
-            <a href="../../games/neon-uno/index.html" class="btn btn-primary btn-sm">Play Now</a>
-          </div>
-        </div>
-      </article>
-      <article class="game-card">
-        <div class="game-thumb-wrap">
-          <img class="game-thumb" src="../../assets/images/neon-pet-buddy.webp" alt="Neon Pet Buddy game thumbnail" width="416" height="234" loading="lazy" decoding="async">
-        </div>
-        <div class="game-card-body">
-          <div class="game-badges">
-            <span class="badge badge--category">Casual</span>
-            <span class="badge badge--medium">Easy</span>
-          </div>
-          <h2 class="game-title">Neon Pet Buddy</h2>
-          <p class="game-desc">Adopt Zippy! Tap, pet, feed neon treats, play 3 mini-games, customize outfits, and chat.</p>
-          <div class="game-card-footer">
-            <span class="status-pill status-pill--available"><span class="status-dot" aria-hidden="true"></span>Available</span>
-            <a href="../../games/neon-pet-buddy/index.html" class="btn btn-primary btn-sm">Play Now</a>
-          </div>
-        </div>
-      </article>
-      <article class="game-card">
-        <div class="game-thumb-wrap">
-          <img class="game-thumb" src="../../assets/images/top-answers.webp" alt="Top Answers game thumbnail" width="416" height="234" loading="lazy" decoding="async">
-        </div>
-        <div class="game-card-body">
-          <div class="game-badges">
-            <span class="badge badge--category">Casual</span>
-            <span class="badge badge--medium">Easy</span>
-          </div>
-          <h2 class="game-title">Top Answers</h2>
-          <p class="game-desc">Guess the most popular ranked survey answers across 160 original prompts in 10 categories with Solo, Daily, and 2-Player modes.</p>
-          <div class="game-card-footer">
-            <span class="status-pill status-pill--available"><span class="status-dot" aria-hidden="true"></span>Available</span>
-            <a href="../../games/top-answers/index.html" class="btn btn-primary btn-sm">Play Now</a>
-          </div>
-        </div>
-      </article>
+  </div>
+</header>
+<div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a class="drawer-link" href="../../index.html"><span>🏠</span><span>Home</span></a>
+      <a class="drawer-link" href="../../index.html#newly-arrived"><span>✨</span><span>New</span></a>
+      <a class="drawer-link" href="../../index.html#popular-now"><span>🔥</span><span>Popular</span></a>
+      <a class="drawer-link" href="../../categories/arcade/index.html"><span>🕹️</span><span>Arcade</span></a>
+      <a class="drawer-link" href="../../categories/action/index.html"><span>⚡</span><span>Action</span></a>
+      <a class="drawer-link" href="../../categories/puzzle/index.html"><span>🧩</span><span>Puzzle</span></a>
+      <a class="drawer-link" href="../../categories/adventure/index.html"><span>🧭</span><span>Adventure</span></a>
+      <a class="drawer-link" href="../../categories/racing/index.html"><span>🏎️</span><span>Racing</span></a>
+      <a class="drawer-link" href="../../categories/strategy/index.html"><span>♟️</span><span>Strategy</span></a>
+      <a class="drawer-link" href="../../categories/casual/index.html"><span>🎯</span><span>Casual</span></a>
+      <a class="drawer-link" href="../../about/index.html"><span>ℹ️</span><span>About Us</span></a>
+      <a class="drawer-link" href="../../contact/index.html"><span>✉️</span><span>Contact Us</span></a>
 </div>
-      </div>
+<nav class="mobile-cat-bar" aria-label="Category quick navigation">
+      <a class="cat-chip" href="../../index.html">🏠 Home</a>
+      <a class="cat-chip" href="../../index.html#newly-arrived">✨ New</a>
+      <a class="cat-chip" href="../../index.html#popular-now">🔥 Popular</a>
+      <a class="cat-chip" href="../../categories/arcade/index.html">🕹️ Arcade</a>
+      <a class="cat-chip" href="../../categories/action/index.html">⚡ Action</a>
+      <a class="cat-chip" href="../../categories/puzzle/index.html">🧩 Puzzle</a>
+      <a class="cat-chip" href="../../categories/adventure/index.html">🧭 Adventure</a>
+      <a class="cat-chip" href="../../categories/racing/index.html">🏎️ Racing</a>
+      <a class="cat-chip" href="../../categories/strategy/index.html">♟️ Strategy</a>
+      <a class="cat-chip is-active" href="../../categories/casual/index.html">🎯 Casual</a>
+</nav>
+<div class="portal-layout">
+  <aside class="left-rail" aria-label="Category navigation">
+      <a class="rail-link" href="../../index.html"><span class="rail-icon" aria-hidden="true">🏠</span><span class="rail-label">Home</span></a>
+      <a class="rail-link" href="../../index.html#newly-arrived"><span class="rail-icon" aria-hidden="true">✨</span><span class="rail-label">New</span></a>
+      <a class="rail-link" href="../../index.html#popular-now"><span class="rail-icon" aria-hidden="true">🔥</span><span class="rail-label">Popular</span></a>
+      <a class="rail-link" href="../../categories/arcade/index.html"><span class="rail-icon" aria-hidden="true">🕹️</span><span class="rail-label">Arcade</span></a>
+      <a class="rail-link" href="../../categories/action/index.html"><span class="rail-icon" aria-hidden="true">⚡</span><span class="rail-label">Action</span></a>
+      <a class="rail-link" href="../../categories/puzzle/index.html"><span class="rail-icon" aria-hidden="true">🧩</span><span class="rail-label">Puzzle</span></a>
+      <a class="rail-link" href="../../categories/adventure/index.html"><span class="rail-icon" aria-hidden="true">🧭</span><span class="rail-label">Adventure</span></a>
+      <a class="rail-link" href="../../categories/racing/index.html"><span class="rail-icon" aria-hidden="true">🏎️</span><span class="rail-label">Racing</span></a>
+      <a class="rail-link" href="../../categories/strategy/index.html"><span class="rail-icon" aria-hidden="true">♟️</span><span class="rail-label">Strategy</span></a>
+      <a class="rail-link is-active" href="../../categories/casual/index.html"><span class="rail-icon" aria-hidden="true">🎯</span><span class="rail-label">Casual</span></a>
+  </aside>
+  <main class="portal-main" id="main-content">
+    <section class="content-card" style="margin-bottom:20px;">
+      <p style="font-size:0.78rem;color:var(--cyan);font-weight:700;margin-bottom:6px;"><a href="../../index.html">Home</a> &rsaquo; <a href="../index.html">Categories</a> &rsaquo; Casual</p>
+      <h1>🎯 Casual Games (5)</h1>
+      <p>Play free online Casual games on NEON ARCADE! Enjoy quick survey trivia, virtual pet care, board classics, and relaxing browser games anywhere.</p>
     </section>
+    <div class="tiles-grid"><a class="game-tile" href="../../games/neon-bounce/index.html" data-game-id="neon-bounce" data-title="Neon Bounce" data-category="Casual">
+  <div class="tile-thumb">
+    <img src="../../assets/images/thumbs-320/neon-bounce.webp" srcset="../../assets/images/thumbs-160/neon-bounce.webp 160w, ../../assets/images/thumbs-320/neon-bounce.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Bounce" width="320" height="180" loading="lazy" decoding="async">
+    <div class="tile-play-badge"><span class="tile-play-pill">Play</span></div>
+  </div>
+  <div class="tile-meta">
+    <span class="tile-title">Neon Bounce</span>
+    <span class="tile-cat">Casual</span>
+  </div>
+</a>
+<a class="game-tile" href="../../games/neon-snakes-ladders/index.html" data-game-id="neon-snakes-ladders" data-title="Snake &amp; Ladders" data-category="Casual">
+  <div class="tile-thumb">
+    <img src="../../assets/images/thumbs-320/neon-snakes-ladders.webp" srcset="../../assets/images/thumbs-160/neon-snakes-ladders.webp 160w, ../../assets/images/thumbs-320/neon-snakes-ladders.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Snake &amp; Ladders" width="320" height="180" loading="lazy" decoding="async">
+    <div class="tile-play-badge"><span class="tile-play-pill">Play</span></div>
+  </div>
+  <div class="tile-meta">
+    <span class="tile-title">Snake &amp; Ladders</span>
+    <span class="tile-cat">Casual</span>
+  </div>
+</a>
+<a class="game-tile" href="../../games/neon-uno/index.html" data-game-id="neon-uno" data-title="Neon UNO" data-category="Casual">
+  <div class="tile-thumb">
+    <img src="../../assets/images/thumbs-320/neon-uno.webp" srcset="../../assets/images/thumbs-160/neon-uno.webp 160w, ../../assets/images/thumbs-320/neon-uno.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon UNO" width="320" height="180" loading="lazy" decoding="async">
+    <div class="tile-play-badge"><span class="tile-play-pill">Play</span></div>
+  </div>
+  <div class="tile-meta">
+    <span class="tile-title">Neon UNO</span>
+    <span class="tile-cat">Casual</span>
+  </div>
+</a>
+<a class="game-tile" href="../../games/neon-pet-buddy/index.html" data-game-id="neon-pet-buddy" data-title="Neon Pet Buddy" data-category="Casual">
+  <div class="tile-thumb">
+    <img src="../../assets/images/thumbs-320/neon-pet-buddy.webp" srcset="../../assets/images/thumbs-160/neon-pet-buddy.webp 160w, ../../assets/images/thumbs-320/neon-pet-buddy.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Pet Buddy" width="320" height="180" loading="lazy" decoding="async">
+    <div class="tile-play-badge"><span class="tile-play-pill">Play</span></div>
+  </div>
+  <div class="tile-meta">
+    <span class="tile-title">Neon Pet Buddy</span>
+    <span class="tile-cat">Casual</span>
+  </div>
+</a>
+<a class="game-tile" href="../../games/top-answers/index.html" data-game-id="top-answers" data-title="Top Answers" data-category="Casual">
+  <div class="tile-thumb">
+    <img src="../../assets/images/thumbs-320/top-answers.webp" srcset="../../assets/images/thumbs-160/top-answers.webp 160w, ../../assets/images/thumbs-320/top-answers.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Top Answers" width="320" height="180" loading="lazy" decoding="async">
+    <div class="tile-play-badge"><span class="tile-play-pill">Play</span></div>
+  </div>
+  <div class="tile-meta">
+    <span class="tile-title">Top Answers</span>
+    <span class="tile-cat">Casual</span>
+  </div>
+</a></div>
   </main>
-
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <div class="brand">
-          <span class="brand-mark" aria-hidden="true">N</span>
-          <span class="brand-text"><span class="brand-name">NEON <span class="accent-cyan">ARCADE</span></span><span class="brand-tagline">PLAY. COMPETE. REPEAT.</span></span>
-        </div>
-        <p class="footer-about">A modern HTML5 browser arcade bringing 50 instant mini-games together in one futuristic portal.</p>
+</div>
+<footer class="portal-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="brand-logo">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-text">
+          <span class="brand-name">NEON <span>ARCADE</span></span>
+          <span class="brand-tag">PLAY. COMPETE. REPEAT.</span>
+        </span>
       </div>
-      <div>
-        <h3 class="footer-heading">Navigation</h3>
-        <ul class="footer-links">
-          <li><a href="../../index.html">Home</a></li>
-          <li><a href="../../categories/index.html">Categories</a></li>
-          <li><a href="../../index.html#all-games">All Games</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="footer-heading">Legal &amp; Info</h3>
-        <ul class="footer-links">
-          <li><a href="../../about/index.html">About Us</a></li>
-          <li><a href="../../contact/index.html">Contact Us</a></li>
-          <li><a href="../../privacy-policy/index.html">Privacy Policy</a></li>
-          <li><a href="../../terms/index.html">Terms &amp; Conditions</a></li>
-          <li><a href="../../disclaimer/index.html">Disclaimer</a></li>
-        </ul>
-      </div>
+      <p style="color:var(--muted);font-size:0.86rem;margin-top:8px;">50 free instant-play HTML5 browser games for desktop and mobile.</p>
     </div>
-    <div class="container footer-bottom">
-      <p>&copy; 2026 NEON ARCADE. All rights reserved.</p>
-      <p class="footer-note">Powered by HTML5, CSS3 &amp; Vanilla JavaScript.</p>
+    <div class="footer-col">
+      <h3>Games</h3>
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../index.html#newly-arrived">New</a></li>
+        <li><a href="../../index.html#popular-now">Popular</a></li>
+        <li><a href="../../index.html#all-games">All Games</a></li>
+        <li><a href="../../categories/index.html">Categories</a></li>
+      </ul>
     </div>
-  </footer>
+    <div class="footer-col">
+      <h3>Company</h3>
+      <ul>
+        <li><a href="../../about/index.html">About Us</a></li>
+        <li><a href="../../contact/index.html">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Legal</h3>
+      <ul>
+        <li><a href="../../privacy-policy/index.html">Privacy Policy</a></li>
+        <li><a href="../../terms/index.html">Terms &amp; Conditions</a></li>
+        <li><a href="../../disclaimer/index.html">Disclaimer</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-copy">
+    <span>&copy; 2026 NEON ARCADE. All rights reserved.</span>
+    <span>HTML5 &bull; CSS3 &bull; Vanilla JavaScript</span>
+  </div>
+</footer>
+<script defer src="../../js/portal.js?v=20261221"></script>
 </body>
 </html>
