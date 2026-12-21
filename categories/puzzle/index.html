@@ -23,7 +23,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta property="og:url" content="https://playneonarcade.in/categories/puzzle/">
   <meta property="og:image" content="https://playneonarcade.in/assets/images/neon-drop.webp">
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg">
-  <link rel="stylesheet" href="../../css/portal.css?v=20261221">
+  <link rel="stylesheet" href="../../css/portal.css?v=20261221b">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://playneonarcade.in/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://playneonarcade.in/categories/"},{"@type":"ListItem","position":3,"name":"Puzzle Games","item":"https://playneonarcade.in/categories/puzzle/"}]}
   </script>
@@ -37,6 +37,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="portal-header">
   <div class="portal-header-inner">
     <div class="header-left">
+      <button type="button" class="icon-toggle-btn" id="btn-rail-toggle" aria-label="Toggle sidebar" aria-expanded="true" aria-controls="left-rail">☰</button>
       <button type="button" class="icon-toggle-btn" id="btn-mobile-menu" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">☰</button>
       <a href="../../index.html" class="brand-logo" aria-label="NEON ARCADE Home">
         <span class="brand-mark" aria-hidden="true">N</span>
@@ -49,14 +50,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="header-search-wrap" id="header-search-wrap" role="search">
       <label for="header-search-input" class="sr-only">Search games</label>
       <svg class="header-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <input type="search" id="header-search-input" class="header-search-input" placeholder="Search 50 games..." autocomplete="off">
+      <input type="search" id="header-search-input" class="header-search-input" placeholder="What are you playing today?" autocomplete="off">
       <div class="search-results-pop" id="search-results-pop" hidden></div>
     </div>
     <div class="header-right">
       <button type="button" class="icon-toggle-btn" id="btn-mobile-search" aria-label="Search games">🔍</button>
       <nav class="header-quick-links" aria-label="Quick Links">
-        <a href="../../index.html#popular-now" class="quick-nav-link">Popular</a>
-        <a href="../../index.html#newly-arrived" class="quick-nav-link">New</a>
+        <a href="../../index.html#cat-action" class="quick-nav-link">Popular</a>
+        <a href="../../index.html#cat-arcade" class="quick-nav-link">New</a>
         <a href="../../categories/index.html" class="quick-nav-link">Categories</a>
       </nav>
       <button type="button" class="btn-random" id="btn-random-game" aria-label="Play a random game">🎲 Random</button>
@@ -65,8 +66,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </header>
 <div class="mobile-drawer" id="mobile-drawer" hidden>
       <a class="drawer-link" href="../../index.html"><span>🏠</span><span>Home</span></a>
-      <a class="drawer-link" href="../../index.html#newly-arrived"><span>✨</span><span>New</span></a>
-      <a class="drawer-link" href="../../index.html#popular-now"><span>🔥</span><span>Popular</span></a>
+      <a class="drawer-link" href="../../index.html#cat-arcade"><span>✨</span><span>New</span></a>
+      <a class="drawer-link" href="../../index.html#cat-action"><span>🔥</span><span>Popular</span></a>
       <a class="drawer-link" href="../../categories/arcade/index.html"><span>🕹️</span><span>Arcade</span></a>
       <a class="drawer-link" href="../../categories/action/index.html"><span>⚡</span><span>Action</span></a>
       <a class="drawer-link" href="../../categories/puzzle/index.html"><span>🧩</span><span>Puzzle</span></a>
@@ -79,8 +80,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 <nav class="mobile-cat-bar" aria-label="Category quick navigation">
       <a class="cat-chip" href="../../index.html">🏠 Home</a>
-      <a class="cat-chip" href="../../index.html#newly-arrived">✨ New</a>
-      <a class="cat-chip" href="../../index.html#popular-now">🔥 Popular</a>
+      <a class="cat-chip" href="../../index.html#cat-arcade">✨ New</a>
+      <a class="cat-chip" href="../../index.html#cat-action">🔥 Popular</a>
       <a class="cat-chip" href="../../categories/arcade/index.html">🕹️ Arcade</a>
       <a class="cat-chip" href="../../categories/action/index.html">⚡ Action</a>
       <a class="cat-chip is-active" href="../../categories/puzzle/index.html">🧩 Puzzle</a>
@@ -90,10 +91,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a class="cat-chip" href="../../categories/casual/index.html">🎯 Casual</a>
 </nav>
 <div class="portal-layout">
-  <aside class="left-rail" aria-label="Category navigation">
+  <aside class="left-rail" id="left-rail" aria-label="Category navigation">
       <a class="rail-link" href="../../index.html"><span class="rail-icon" aria-hidden="true">🏠</span><span class="rail-label">Home</span></a>
-      <a class="rail-link" href="../../index.html#newly-arrived"><span class="rail-icon" aria-hidden="true">✨</span><span class="rail-label">New</span></a>
-      <a class="rail-link" href="../../index.html#popular-now"><span class="rail-icon" aria-hidden="true">🔥</span><span class="rail-label">Popular</span></a>
+      <a class="rail-link" href="../../index.html#cat-arcade"><span class="rail-icon" aria-hidden="true">✨</span><span class="rail-label">New</span></a>
+      <a class="rail-link" href="../../index.html#cat-action"><span class="rail-icon" aria-hidden="true">🔥</span><span class="rail-label">Popular</span></a>
+      <div class="rail-divider" role="separator"></div>
       <a class="rail-link" href="../../categories/arcade/index.html"><span class="rail-icon" aria-hidden="true">🕹️</span><span class="rail-label">Arcade</span></a>
       <a class="rail-link" href="../../categories/action/index.html"><span class="rail-icon" aria-hidden="true">⚡</span><span class="rail-label">Action</span></a>
       <a class="rail-link is-active" href="../../categories/puzzle/index.html"><span class="rail-icon" aria-hidden="true">🧩</span><span class="rail-label">Puzzle</span></a>
@@ -103,171 +105,81 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a class="rail-link" href="../../categories/casual/index.html"><span class="rail-icon" aria-hidden="true">🎯</span><span class="rail-label">Casual</span></a>
   </aside>
   <main class="portal-main" id="main-content">
-    <section class="content-card" style="margin-bottom:20px;">
-      <p style="font-size:0.78rem;color:var(--cyan);font-weight:700;margin-bottom:6px;"><a href="../../index.html">Home</a> &rsaquo; <a href="../index.html">Categories</a> &rsaquo; Puzzle</p>
-      <h1>🧩 Puzzle Games (16)</h1>
+    <div class="dense-grid" id="main-mosaic-grid">
+      <div class="cat-banner-tile">
+        <p style="font-size:0.75rem;color:var(--cyan);font-weight:700;"><a href="../../index.html">Home</a> &rsaquo; <a href="../index.html">Categories</a> &rsaquo; Puzzle</p>
+        <h1>🧩 Puzzle Games (16)</h1>
+      </div>
+      <a class="game-tile is-big" href="../../games/color-reactor/index.html" aria-label="Color Reactor (Puzzle)" data-game-id="color-reactor" data-title="Color Reactor" data-category="Puzzle">
+  <img src="../../assets/images/thumbs-320/color-reactor.webp" srcset="../../assets/images/thumbs-160/color-reactor.webp 160w, ../../assets/images/thumbs-320/color-reactor.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Color Reactor" width="320" height="320" fetchpriority="high" decoding="async">
+  <div class="tile-overlay"><span class="tile-overlay-title">Color Reactor</span></div>
+</a>
+<a class="game-tile" href="../../games/neon-circuit/index.html" aria-label="Neon Circuit (Puzzle)" data-game-id="neon-circuit" data-title="Neon Circuit" data-category="Puzzle">
+  <img src="../../assets/images/thumbs-320/neon-circuit.webp" srcset="../../assets/images/thumbs-160/neon-circuit.webp 160w, ../../assets/images/thumbs-320/neon-circuit.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Circuit" width="320" height="320" fetchpriority="high" decoding="async">
+  <div class="tile-overlay"><span class="tile-overlay-title">Neon Circuit</span></div>
+</a>
+<a class="game-tile" href="../../games/neon-merge/index.html" aria-label="Neon Merge (Puzzle)" data-game-id="neon-merge" data-title="Neon Merge" data-category="Puzzle">
+  <img src="../../assets/images/thumbs-320/neon-merge.webp" srcset="../../assets/images/thumbs-160/neon-merge.webp 160w, ../../assets/images/thumbs-320/neon-merge.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Merge" width="320" height="320" fetchpriority="high" decoding="async">
+  <div class="tile-overlay"><span class="tile-overlay-title">Neon Merge</span></div>
+</a>
+<a class="game-tile" href="../../games/neon-sequence/index.html" aria-label="Neon Sequence (Puzzle)" data-game-id="neon-sequence" data-title="Neon Sequence" data-category="Puzzle">
+  <img src="../../assets/images/thumbs-320/neon-sequence.webp" srcset="../../assets/images/thumbs-160/neon-sequence.webp 160w, ../../assets/images/thumbs-320/neon-sequence.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Sequence" width="320" height="320" fetchpriority="high" decoding="async">
+  <div class="tile-overlay"><span class="tile-overlay-title">Neon Sequence</span></div>
+</a>
+<a class="game-tile" href="../../games/neon-grid/index.html" aria-label="Neon Grid (Puzzle)" data-game-id="neon-grid" data-title="Neon Grid" data-category="Puzzle">
+  <img src="../../assets/images/thumbs-320/neon-grid.webp" srcset="../../assets/images/thumbs-160/neon-grid.webp 160w, ../../assets/images/thumbs-320/neon-grid.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Grid" width="320" height="320" loading="lazy" decoding="async">
+  <div class="tile-overlay"><span class="tile-overlay-title">Neon Grid</span></div>
+</a>
+<a class="game-tile" href="../../games/neon-collapse/index.html" aria-label="Neon Collapse (Puzzle)" data-game-id="neon-collapse" data-title="Neon Collapse" data-category="Puzzle">
+  <img src="../../assets/images/thumbs-320/neon-collapse.webp" srcset="../../assets/images/thumbs-160/neon-collapse.webp 160w, ../../assets/images/thumbs-320/neon-collapse.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Collapse" width="320" height="320" loading="lazy" decoding="async">
+  <div class="tile-overlay"><span class="tile-overlay-title">Neon Collapse</span></div>
+</a>
+<a class="game-tile" href="../../games/neon-tic-tac-toe/index.html" aria-label="Neon Tic Tac Toe (Puzzle)" data-game-id="neon-tic-tac-toe" data-title="Neon Tic Tac Toe" data-category="Puzzle">
+  <img src="../../assets/images/thumbs-320/neon-tic-tac-toe.webp" srcset="../../assets/images/thumbs-160/neon-tic-tac-toe.webp 160w, ../../assets/images/thumbs-320/neon-tic-tac-toe.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Tic Tac Toe" width="320" height="320" loading="lazy" decoding="async">
+  <div class="tile-overlay"><span class="tile-overlay-title">Neon Tic Tac Toe</span></div>
+</a>
+<a class="game-tile" href="../../games/neon-match-3/index.html" aria-label="Neon Match-3 (Puzzle)" data-game-id="neon-match-3" data-title="Neon Match-3" data-category="Puzzle">
+  <img src="../../assets/images/thumbs-320/neon-match-3.webp" srcset="../../assets/images/thumbs-160/neon-match-3.webp 160w, ../../assets/images/thumbs-320/neon-match-3.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Match-3" width="320" height="320" loading="lazy" decoding="async">
+  <div class="tile-overlay"><span class="tile-overlay-title">Neon Match-3</span></div>
+</a>
+<a class="game-tile" href="../../games/neon-word-garden/index.html" aria-label="Neon Word Garden (Puzzle)" data-game-id="neon-word-garden" data-title="Neon Word Garden" data-category="Puzzle">
+  <img src="../../assets/images/thumbs-320/neon-word-garden.webp" srcset="../../assets/images/thumbs-160/neon-word-garden.webp 160w, ../../assets/images/thumbs-320/neon-word-garden.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Word Garden" width="320" height="320" loading="lazy" decoding="async">
+  <div class="tile-overlay"><span class="tile-overlay-title">Neon Word Garden</span></div>
+</a>
+<a class="game-tile" href="../../games/neon-tetris/index.html" aria-label="Neon Tetris (Puzzle)" data-game-id="neon-tetris" data-title="Neon Tetris" data-category="Puzzle">
+  <img src="../../assets/images/thumbs-320/neon-tetris.webp" srcset="../../assets/images/thumbs-160/neon-tetris.webp 160w, ../../assets/images/thumbs-320/neon-tetris.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Tetris" width="320" height="320" loading="lazy" decoding="async">
+  <div class="tile-overlay"><span class="tile-overlay-title">Neon Tetris</span></div>
+</a>
+<a class="game-tile" href="../../games/neon-bubble-shooter/index.html" aria-label="Neon Bubble Shooter (Puzzle)" data-game-id="neon-bubble-shooter" data-title="Neon Bubble Shooter" data-category="Puzzle">
+  <img src="../../assets/images/thumbs-320/neon-bubble-shooter.webp" srcset="../../assets/images/thumbs-160/neon-bubble-shooter.webp 160w, ../../assets/images/thumbs-320/neon-bubble-shooter.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Bubble Shooter" width="320" height="320" loading="lazy" decoding="async">
+  <div class="tile-overlay"><span class="tile-overlay-title">Neon Bubble Shooter</span></div>
+</a>
+<a class="game-tile" href="../../games/go-go-blast/index.html" aria-label="Go Go Blast (Puzzle)" data-game-id="go-go-blast" data-title="Go Go Blast" data-category="Puzzle">
+  <img src="../../assets/images/thumbs-320/go-go-blast.webp" srcset="../../assets/images/thumbs-160/go-go-blast.webp 160w, ../../assets/images/thumbs-320/go-go-blast.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Go Go Blast" width="320" height="320" loading="lazy" decoding="async">
+  <div class="tile-overlay"><span class="tile-overlay-title">Go Go Blast</span></div>
+</a>
+<a class="game-tile" href="../../games/jewel-mash/index.html" aria-label="Jewel Mash (Puzzle)" data-game-id="jewel-mash" data-title="Jewel Mash" data-category="Puzzle">
+  <img src="../../assets/images/thumbs-320/jewel-mash.webp" srcset="../../assets/images/thumbs-160/jewel-mash.webp 160w, ../../assets/images/thumbs-320/jewel-mash.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Jewel Mash" width="320" height="320" loading="lazy" decoding="async">
+  <div class="tile-overlay"><span class="tile-overlay-title">Jewel Mash</span></div>
+</a>
+<a class="game-tile" href="../../games/neon-sudoku/index.html" aria-label="Neon Sudoku (Puzzle)" data-game-id="neon-sudoku" data-title="Neon Sudoku" data-category="Puzzle">
+  <img src="../../assets/images/thumbs-320/neon-sudoku.webp" srcset="../../assets/images/thumbs-160/neon-sudoku.webp 160w, ../../assets/images/thumbs-320/neon-sudoku.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Sudoku" width="320" height="320" loading="lazy" decoding="async">
+  <div class="tile-overlay"><span class="tile-overlay-title">Neon Sudoku</span></div>
+</a>
+<a class="game-tile" href="../../games/bolt-sort/index.html" aria-label="Bolt Sort (Puzzle)" data-game-id="bolt-sort" data-title="Bolt Sort" data-category="Puzzle">
+  <img src="../../assets/images/thumbs-320/bolt-sort.webp" srcset="../../assets/images/thumbs-160/bolt-sort.webp 160w, ../../assets/images/thumbs-320/bolt-sort.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Bolt Sort" width="320" height="320" loading="lazy" decoding="async">
+  <div class="tile-overlay"><span class="tile-overlay-title">Bolt Sort</span></div>
+</a>
+<a class="game-tile" href="../../games/neon-hangman/index.html" aria-label="Neon Hangman (Puzzle)" data-game-id="neon-hangman" data-title="Neon Hangman" data-category="Puzzle">
+  <img src="../../assets/images/thumbs-320/neon-hangman.webp" srcset="../../assets/images/thumbs-160/neon-hangman.webp 160w, ../../assets/images/thumbs-320/neon-hangman.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Hangman" width="320" height="320" loading="lazy" decoding="async">
+  <div class="tile-overlay"><span class="tile-overlay-title">Neon Hangman</span></div>
+</a>
+      <a class="game-tile is-pad-tile" id="grid-pad-tile" href="../index.html" hidden>All Categories &rarr;</a>
+    </div>
+    <section class="seo-about-box">
+      <h2 style="font-size:1.15rem;margin-bottom:6px;">About Puzzle Games on NEON ARCADE</h2>
       <p>Play free online Puzzle games on NEON ARCADE! Solve logic grids, connect neon circuits, match gems, and master brain-teasing HTML5 challenges with zero downloads.</p>
     </section>
-    <div class="tiles-grid"><a class="game-tile" href="../../games/color-reactor/index.html" data-game-id="color-reactor" data-title="Color Reactor" data-category="Puzzle">
-  <div class="tile-thumb">
-    <img src="../../assets/images/thumbs-320/color-reactor.webp" srcset="../../assets/images/thumbs-160/color-reactor.webp 160w, ../../assets/images/thumbs-320/color-reactor.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Color Reactor" width="320" height="180" loading="lazy" decoding="async">
-    <div class="tile-play-badge"><span class="tile-play-pill">Play</span></div>
-  </div>
-  <div class="tile-meta">
-    <span class="tile-title">Color Reactor</span>
-    <span class="tile-cat">Puzzle</span>
-  </div>
-</a>
-<a class="game-tile" href="../../games/neon-circuit/index.html" data-game-id="neon-circuit" data-title="Neon Circuit" data-category="Puzzle">
-  <div class="tile-thumb">
-    <img src="../../assets/images/thumbs-320/neon-circuit.webp" srcset="../../assets/images/thumbs-160/neon-circuit.webp 160w, ../../assets/images/thumbs-320/neon-circuit.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Circuit" width="320" height="180" loading="lazy" decoding="async">
-    <div class="tile-play-badge"><span class="tile-play-pill">Play</span></div>
-  </div>
-  <div class="tile-meta">
-    <span class="tile-title">Neon Circuit</span>
-    <span class="tile-cat">Puzzle</span>
-  </div>
-</a>
-<a class="game-tile" href="../../games/neon-merge/index.html" data-game-id="neon-merge" data-title="Neon Merge" data-category="Puzzle">
-  <div class="tile-thumb">
-    <img src="../../assets/images/thumbs-320/neon-merge.webp" srcset="../../assets/images/thumbs-160/neon-merge.webp 160w, ../../assets/images/thumbs-320/neon-merge.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Merge" width="320" height="180" loading="lazy" decoding="async">
-    <div class="tile-play-badge"><span class="tile-play-pill">Play</span></div>
-  </div>
-  <div class="tile-meta">
-    <span class="tile-title">Neon Merge</span>
-    <span class="tile-cat">Puzzle</span>
-  </div>
-</a>
-<a class="game-tile" href="../../games/neon-sequence/index.html" data-game-id="neon-sequence" data-title="Neon Sequence" data-category="Puzzle">
-  <div class="tile-thumb">
-    <img src="../../assets/images/thumbs-320/neon-sequence.webp" srcset="../../assets/images/thumbs-160/neon-sequence.webp 160w, ../../assets/images/thumbs-320/neon-sequence.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Sequence" width="320" height="180" loading="lazy" decoding="async">
-    <div class="tile-play-badge"><span class="tile-play-pill">Play</span></div>
-  </div>
-  <div class="tile-meta">
-    <span class="tile-title">Neon Sequence</span>
-    <span class="tile-cat">Puzzle</span>
-  </div>
-</a>
-<a class="game-tile" href="../../games/neon-grid/index.html" data-game-id="neon-grid" data-title="Neon Grid" data-category="Puzzle">
-  <div class="tile-thumb">
-    <img src="../../assets/images/thumbs-320/neon-grid.webp" srcset="../../assets/images/thumbs-160/neon-grid.webp 160w, ../../assets/images/thumbs-320/neon-grid.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Grid" width="320" height="180" loading="lazy" decoding="async">
-    <div class="tile-play-badge"><span class="tile-play-pill">Play</span></div>
-  </div>
-  <div class="tile-meta">
-    <span class="tile-title">Neon Grid</span>
-    <span class="tile-cat">Puzzle</span>
-  </div>
-</a>
-<a class="game-tile" href="../../games/neon-collapse/index.html" data-game-id="neon-collapse" data-title="Neon Collapse" data-category="Puzzle">
-  <div class="tile-thumb">
-    <img src="../../assets/images/thumbs-320/neon-collapse.webp" srcset="../../assets/images/thumbs-160/neon-collapse.webp 160w, ../../assets/images/thumbs-320/neon-collapse.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Collapse" width="320" height="180" loading="lazy" decoding="async">
-    <div class="tile-play-badge"><span class="tile-play-pill">Play</span></div>
-  </div>
-  <div class="tile-meta">
-    <span class="tile-title">Neon Collapse</span>
-    <span class="tile-cat">Puzzle</span>
-  </div>
-</a>
-<a class="game-tile" href="../../games/neon-tic-tac-toe/index.html" data-game-id="neon-tic-tac-toe" data-title="Neon Tic Tac Toe" data-category="Puzzle">
-  <div class="tile-thumb">
-    <img src="../../assets/images/thumbs-320/neon-tic-tac-toe.webp" srcset="../../assets/images/thumbs-160/neon-tic-tac-toe.webp 160w, ../../assets/images/thumbs-320/neon-tic-tac-toe.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Tic Tac Toe" width="320" height="180" loading="lazy" decoding="async">
-    <div class="tile-play-badge"><span class="tile-play-pill">Play</span></div>
-  </div>
-  <div class="tile-meta">
-    <span class="tile-title">Neon Tic Tac Toe</span>
-    <span class="tile-cat">Puzzle</span>
-  </div>
-</a>
-<a class="game-tile" href="../../games/neon-match-3/index.html" data-game-id="neon-match-3" data-title="Neon Match-3" data-category="Puzzle">
-  <div class="tile-thumb">
-    <img src="../../assets/images/thumbs-320/neon-match-3.webp" srcset="../../assets/images/thumbs-160/neon-match-3.webp 160w, ../../assets/images/thumbs-320/neon-match-3.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Match-3" width="320" height="180" loading="lazy" decoding="async">
-    <div class="tile-play-badge"><span class="tile-play-pill">Play</span></div>
-  </div>
-  <div class="tile-meta">
-    <span class="tile-title">Neon Match-3</span>
-    <span class="tile-cat">Puzzle</span>
-  </div>
-</a>
-<a class="game-tile" href="../../games/neon-word-garden/index.html" data-game-id="neon-word-garden" data-title="Neon Word Garden" data-category="Puzzle">
-  <div class="tile-thumb">
-    <img src="../../assets/images/thumbs-320/neon-word-garden.webp" srcset="../../assets/images/thumbs-160/neon-word-garden.webp 160w, ../../assets/images/thumbs-320/neon-word-garden.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Word Garden" width="320" height="180" loading="lazy" decoding="async">
-    <div class="tile-play-badge"><span class="tile-play-pill">Play</span></div>
-  </div>
-  <div class="tile-meta">
-    <span class="tile-title">Neon Word Garden</span>
-    <span class="tile-cat">Puzzle</span>
-  </div>
-</a>
-<a class="game-tile" href="../../games/neon-tetris/index.html" data-game-id="neon-tetris" data-title="Neon Tetris" data-category="Puzzle">
-  <div class="tile-thumb">
-    <img src="../../assets/images/thumbs-320/neon-tetris.webp" srcset="../../assets/images/thumbs-160/neon-tetris.webp 160w, ../../assets/images/thumbs-320/neon-tetris.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Tetris" width="320" height="180" loading="lazy" decoding="async">
-    <div class="tile-play-badge"><span class="tile-play-pill">Play</span></div>
-  </div>
-  <div class="tile-meta">
-    <span class="tile-title">Neon Tetris</span>
-    <span class="tile-cat">Puzzle</span>
-  </div>
-</a>
-<a class="game-tile" href="../../games/neon-bubble-shooter/index.html" data-game-id="neon-bubble-shooter" data-title="Neon Bubble Shooter" data-category="Puzzle">
-  <div class="tile-thumb">
-    <img src="../../assets/images/thumbs-320/neon-bubble-shooter.webp" srcset="../../assets/images/thumbs-160/neon-bubble-shooter.webp 160w, ../../assets/images/thumbs-320/neon-bubble-shooter.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Bubble Shooter" width="320" height="180" loading="lazy" decoding="async">
-    <div class="tile-play-badge"><span class="tile-play-pill">Play</span></div>
-  </div>
-  <div class="tile-meta">
-    <span class="tile-title">Neon Bubble Shooter</span>
-    <span class="tile-cat">Puzzle</span>
-  </div>
-</a>
-<a class="game-tile" href="../../games/go-go-blast/index.html" data-game-id="go-go-blast" data-title="Go Go Blast" data-category="Puzzle">
-  <div class="tile-thumb">
-    <img src="../../assets/images/thumbs-320/go-go-blast.webp" srcset="../../assets/images/thumbs-160/go-go-blast.webp 160w, ../../assets/images/thumbs-320/go-go-blast.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Go Go Blast" width="320" height="180" loading="lazy" decoding="async">
-    <div class="tile-play-badge"><span class="tile-play-pill">Play</span></div>
-  </div>
-  <div class="tile-meta">
-    <span class="tile-title">Go Go Blast</span>
-    <span class="tile-cat">Puzzle</span>
-  </div>
-</a>
-<a class="game-tile" href="../../games/jewel-mash/index.html" data-game-id="jewel-mash" data-title="Jewel Mash" data-category="Puzzle">
-  <div class="tile-thumb">
-    <img src="../../assets/images/thumbs-320/jewel-mash.webp" srcset="../../assets/images/thumbs-160/jewel-mash.webp 160w, ../../assets/images/thumbs-320/jewel-mash.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Jewel Mash" width="320" height="180" loading="lazy" decoding="async">
-    <div class="tile-play-badge"><span class="tile-play-pill">Play</span></div>
-  </div>
-  <div class="tile-meta">
-    <span class="tile-title">Jewel Mash</span>
-    <span class="tile-cat">Puzzle</span>
-  </div>
-</a>
-<a class="game-tile" href="../../games/neon-sudoku/index.html" data-game-id="neon-sudoku" data-title="Neon Sudoku" data-category="Puzzle">
-  <div class="tile-thumb">
-    <img src="../../assets/images/thumbs-320/neon-sudoku.webp" srcset="../../assets/images/thumbs-160/neon-sudoku.webp 160w, ../../assets/images/thumbs-320/neon-sudoku.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Sudoku" width="320" height="180" loading="lazy" decoding="async">
-    <div class="tile-play-badge"><span class="tile-play-pill">Play</span></div>
-  </div>
-  <div class="tile-meta">
-    <span class="tile-title">Neon Sudoku</span>
-    <span class="tile-cat">Puzzle</span>
-  </div>
-</a>
-<a class="game-tile" href="../../games/bolt-sort/index.html" data-game-id="bolt-sort" data-title="Bolt Sort" data-category="Puzzle">
-  <div class="tile-thumb">
-    <img src="../../assets/images/thumbs-320/bolt-sort.webp" srcset="../../assets/images/thumbs-160/bolt-sort.webp 160w, ../../assets/images/thumbs-320/bolt-sort.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Bolt Sort" width="320" height="180" loading="lazy" decoding="async">
-    <div class="tile-play-badge"><span class="tile-play-pill">Play</span></div>
-  </div>
-  <div class="tile-meta">
-    <span class="tile-title">Bolt Sort</span>
-    <span class="tile-cat">Puzzle</span>
-  </div>
-</a>
-<a class="game-tile" href="../../games/neon-hangman/index.html" data-game-id="neon-hangman" data-title="Neon Hangman" data-category="Puzzle">
-  <div class="tile-thumb">
-    <img src="../../assets/images/thumbs-320/neon-hangman.webp" srcset="../../assets/images/thumbs-160/neon-hangman.webp 160w, ../../assets/images/thumbs-320/neon-hangman.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Hangman" width="320" height="180" loading="lazy" decoding="async">
-    <div class="tile-play-badge"><span class="tile-play-pill">Play</span></div>
-  </div>
-  <div class="tile-meta">
-    <span class="tile-title">Neon Hangman</span>
-    <span class="tile-cat">Puzzle</span>
-  </div>
-</a></div>
   </main>
 </div>
 <footer class="portal-footer">
@@ -286,9 +198,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>Games</h3>
       <ul>
         <li><a href="../../index.html">Home</a></li>
-        <li><a href="../../index.html#newly-arrived">New</a></li>
-        <li><a href="../../index.html#popular-now">Popular</a></li>
-        <li><a href="../../index.html#all-games">All Games</a></li>
+        <li><a href="../../index.html#cat-arcade">New</a></li>
+        <li><a href="../../index.html#cat-action">Popular</a></li>
+        <li><a href="../../index.html#main-mosaic-grid">All Games</a></li>
         <li><a href="../../categories/index.html">Categories</a></li>
       </ul>
     </div>
@@ -313,6 +225,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span>HTML5 &bull; CSS3 &bull; Vanilla JavaScript</span>
   </div>
 </footer>
-<script defer src="../../js/portal.js?v=20261221"></script>
+<script defer src="../../js/portal.js?v=20261221b"></script>
 </body>
 </html>

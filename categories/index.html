@@ -23,7 +23,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta property="og:url" content="https://playneonarcade.in/categories/">
   <meta property="og:image" content="https://playneonarcade.in/assets/images/neon-drop.webp">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
-  <link rel="stylesheet" href="../css/portal.css?v=20261221">
+  <link rel="stylesheet" href="../css/portal.css?v=20261221b">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -34,6 +34,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="portal-header">
   <div class="portal-header-inner">
     <div class="header-left">
+      <button type="button" class="icon-toggle-btn" id="btn-rail-toggle" aria-label="Toggle sidebar" aria-expanded="true" aria-controls="left-rail">☰</button>
       <button type="button" class="icon-toggle-btn" id="btn-mobile-menu" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">☰</button>
       <a href="../index.html" class="brand-logo" aria-label="NEON ARCADE Home">
         <span class="brand-mark" aria-hidden="true">N</span>
@@ -46,14 +47,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="header-search-wrap" id="header-search-wrap" role="search">
       <label for="header-search-input" class="sr-only">Search games</label>
       <svg class="header-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <input type="search" id="header-search-input" class="header-search-input" placeholder="Search 50 games..." autocomplete="off">
+      <input type="search" id="header-search-input" class="header-search-input" placeholder="What are you playing today?" autocomplete="off">
       <div class="search-results-pop" id="search-results-pop" hidden></div>
     </div>
     <div class="header-right">
       <button type="button" class="icon-toggle-btn" id="btn-mobile-search" aria-label="Search games">🔍</button>
       <nav class="header-quick-links" aria-label="Quick Links">
-        <a href="../index.html#popular-now" class="quick-nav-link">Popular</a>
-        <a href="../index.html#newly-arrived" class="quick-nav-link">New</a>
+        <a href="../index.html#cat-action" class="quick-nav-link">Popular</a>
+        <a href="../index.html#cat-arcade" class="quick-nav-link">New</a>
         <a href="../categories/index.html" class="quick-nav-link">Categories</a>
       </nav>
       <button type="button" class="btn-random" id="btn-random-game" aria-label="Play a random game">🎲 Random</button>
@@ -62,8 +63,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </header>
 <div class="mobile-drawer" id="mobile-drawer" hidden>
       <a class="drawer-link" href="../index.html"><span>🏠</span><span>Home</span></a>
-      <a class="drawer-link" href="../index.html#newly-arrived"><span>✨</span><span>New</span></a>
-      <a class="drawer-link" href="../index.html#popular-now"><span>🔥</span><span>Popular</span></a>
+      <a class="drawer-link" href="../index.html#cat-arcade"><span>✨</span><span>New</span></a>
+      <a class="drawer-link" href="../index.html#cat-action"><span>🔥</span><span>Popular</span></a>
       <a class="drawer-link" href="../categories/arcade/index.html"><span>🕹️</span><span>Arcade</span></a>
       <a class="drawer-link" href="../categories/action/index.html"><span>⚡</span><span>Action</span></a>
       <a class="drawer-link" href="../categories/puzzle/index.html"><span>🧩</span><span>Puzzle</span></a>
@@ -76,8 +77,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 <nav class="mobile-cat-bar" aria-label="Category quick navigation">
       <a class="cat-chip" href="../index.html">🏠 Home</a>
-      <a class="cat-chip" href="../index.html#newly-arrived">✨ New</a>
-      <a class="cat-chip" href="../index.html#popular-now">🔥 Popular</a>
+      <a class="cat-chip" href="../index.html#cat-arcade">✨ New</a>
+      <a class="cat-chip" href="../index.html#cat-action">🔥 Popular</a>
       <a class="cat-chip" href="../categories/arcade/index.html">🕹️ Arcade</a>
       <a class="cat-chip" href="../categories/action/index.html">⚡ Action</a>
       <a class="cat-chip" href="../categories/puzzle/index.html">🧩 Puzzle</a>
@@ -87,10 +88,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a class="cat-chip" href="../categories/casual/index.html">🎯 Casual</a>
 </nav>
 <div class="portal-layout">
-  <aside class="left-rail" aria-label="Category navigation">
+  <aside class="left-rail" id="left-rail" aria-label="Category navigation">
       <a class="rail-link" href="../index.html"><span class="rail-icon" aria-hidden="true">🏠</span><span class="rail-label">Home</span></a>
-      <a class="rail-link" href="../index.html#newly-arrived"><span class="rail-icon" aria-hidden="true">✨</span><span class="rail-label">New</span></a>
-      <a class="rail-link" href="../index.html#popular-now"><span class="rail-icon" aria-hidden="true">🔥</span><span class="rail-label">Popular</span></a>
+      <a class="rail-link" href="../index.html#cat-arcade"><span class="rail-icon" aria-hidden="true">✨</span><span class="rail-label">New</span></a>
+      <a class="rail-link" href="../index.html#cat-action"><span class="rail-icon" aria-hidden="true">🔥</span><span class="rail-label">Popular</span></a>
+      <div class="rail-divider" role="separator"></div>
       <a class="rail-link" href="../categories/arcade/index.html"><span class="rail-icon" aria-hidden="true">🕹️</span><span class="rail-label">Arcade</span></a>
       <a class="rail-link" href="../categories/action/index.html"><span class="rail-icon" aria-hidden="true">⚡</span><span class="rail-label">Action</span></a>
       <a class="rail-link" href="../categories/puzzle/index.html"><span class="rail-icon" aria-hidden="true">🧩</span><span class="rail-label">Puzzle</span></a>
@@ -100,17 +102,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a class="rail-link" href="../categories/casual/index.html"><span class="rail-icon" aria-hidden="true">🎯</span><span class="rail-label">Casual</span></a>
   </aside>
   <main class="portal-main" id="main-content">
-    <section class="content-card" style="margin-bottom:20px;">
-      <h1>All Game Categories</h1>
-      <p>Explore 50 free HTML5 browser games organized across 7 genres. Pick a category below to jump straight into instant play.</p>
-    </section>
-    <div class="tiles-grid"><a class="game-tile" href="arcade/index.html"><div class="tile-meta" style="padding:18px;"><span style="font-size:1.6rem;">🕹️</span><span class="tile-title" style="margin-top:6px;">Arcade Games</span><span class="tile-cat">9 Games</span></div></a>
-<a class="game-tile" href="action/index.html"><div class="tile-meta" style="padding:18px;"><span style="font-size:1.6rem;">⚡</span><span class="tile-title" style="margin-top:6px;">Action Games</span><span class="tile-cat">8 Games</span></div></a>
-<a class="game-tile" href="puzzle/index.html"><div class="tile-meta" style="padding:18px;"><span style="font-size:1.6rem;">🧩</span><span class="tile-title" style="margin-top:6px;">Puzzle Games</span><span class="tile-cat">16 Games</span></div></a>
-<a class="game-tile" href="adventure/index.html"><div class="tile-meta" style="padding:18px;"><span style="font-size:1.6rem;">🧭</span><span class="tile-title" style="margin-top:6px;">Adventure Games</span><span class="tile-cat">3 Games</span></div></a>
-<a class="game-tile" href="racing/index.html"><div class="tile-meta" style="padding:18px;"><span style="font-size:1.6rem;">🏎️</span><span class="tile-title" style="margin-top:6px;">Racing Games</span><span class="tile-cat">1 Games</span></div></a>
-<a class="game-tile" href="strategy/index.html"><div class="tile-meta" style="padding:18px;"><span style="font-size:1.6rem;">♟️</span><span class="tile-title" style="margin-top:6px;">Strategy Games</span><span class="tile-cat">8 Games</span></div></a>
-<a class="game-tile" href="casual/index.html"><div class="tile-meta" style="padding:18px;"><span style="font-size:1.6rem;">🎯</span><span class="tile-title" style="margin-top:6px;">Casual Games</span><span class="tile-cat">5 Games</span></div></a></div>
+    <div class="dense-grid" id="main-mosaic-grid">
+      <div class="cat-banner-tile"><h1>All Game Categories</h1><p style="color:var(--muted);font-size:0.86rem;">Pick a genre from our 50 free HTML5 browser games.</p></div>
+      <a class="game-tile" href="arcade/index.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center;"><span style="font-size:2rem;">🕹️</span><span style="font-weight:800;margin-top:6px;">Arcade</span><span style="font-size:0.75rem;color:var(--muted);">9 Games</span></a>
+<a class="game-tile" href="action/index.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center;"><span style="font-size:2rem;">⚡</span><span style="font-weight:800;margin-top:6px;">Action</span><span style="font-size:0.75rem;color:var(--muted);">8 Games</span></a>
+<a class="game-tile" href="puzzle/index.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center;"><span style="font-size:2rem;">🧩</span><span style="font-weight:800;margin-top:6px;">Puzzle</span><span style="font-size:0.75rem;color:var(--muted);">16 Games</span></a>
+<a class="game-tile" href="adventure/index.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center;"><span style="font-size:2rem;">🧭</span><span style="font-weight:800;margin-top:6px;">Adventure</span><span style="font-size:0.75rem;color:var(--muted);">3 Games</span></a>
+<a class="game-tile" href="racing/index.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center;"><span style="font-size:2rem;">🏎️</span><span style="font-weight:800;margin-top:6px;">Racing</span><span style="font-size:0.75rem;color:var(--muted);">1 Games</span></a>
+<a class="game-tile" href="strategy/index.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center;"><span style="font-size:2rem;">♟️</span><span style="font-weight:800;margin-top:6px;">Strategy</span><span style="font-size:0.75rem;color:var(--muted);">8 Games</span></a>
+<a class="game-tile" href="casual/index.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center;"><span style="font-size:2rem;">🎯</span><span style="font-weight:800;margin-top:6px;">Casual</span><span style="font-size:0.75rem;color:var(--muted);">5 Games</span></a>
+    </div>
   </main>
 </div>
 <footer class="portal-footer">
@@ -129,9 +130,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>Games</h3>
       <ul>
         <li><a href="../index.html">Home</a></li>
-        <li><a href="../index.html#newly-arrived">New</a></li>
-        <li><a href="../index.html#popular-now">Popular</a></li>
-        <li><a href="../index.html#all-games">All Games</a></li>
+        <li><a href="../index.html#cat-arcade">New</a></li>
+        <li><a href="../index.html#cat-action">Popular</a></li>
+        <li><a href="../index.html#main-mosaic-grid">All Games</a></li>
         <li><a href="../categories/index.html">Categories</a></li>
       </ul>
     </div>
@@ -156,6 +157,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span>HTML5 &bull; CSS3 &bull; Vanilla JavaScript</span>
   </div>
 </footer>
-<script defer src="../js/portal.js?v=20261221"></script>
+<script defer src="../js/portal.js?v=20261221b"></script>
 </body>
 </html>

@@ -23,7 +23,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta property="og:url" content="https://playneonarcade.in/categories/action/">
   <meta property="og:image" content="https://playneonarcade.in/assets/images/neon-drop.webp">
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg">
-  <link rel="stylesheet" href="../../css/portal.css?v=20261221">
+  <link rel="stylesheet" href="../../css/portal.css?v=20261221b">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://playneonarcade.in/"},{"@type":"ListItem","position":2,"name":"Categories","item":"https://playneonarcade.in/categories/"},{"@type":"ListItem","position":3,"name":"Action Games","item":"https://playneonarcade.in/categories/action/"}]}
   </script>
@@ -37,6 +37,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="portal-header">
   <div class="portal-header-inner">
     <div class="header-left">
+      <button type="button" class="icon-toggle-btn" id="btn-rail-toggle" aria-label="Toggle sidebar" aria-expanded="true" aria-controls="left-rail">☰</button>
       <button type="button" class="icon-toggle-btn" id="btn-mobile-menu" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">☰</button>
       <a href="../../index.html" class="brand-logo" aria-label="NEON ARCADE Home">
         <span class="brand-mark" aria-hidden="true">N</span>
@@ -49,14 +50,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="header-search-wrap" id="header-search-wrap" role="search">
       <label for="header-search-input" class="sr-only">Search games</label>
       <svg class="header-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <input type="search" id="header-search-input" class="header-search-input" placeholder="Search 50 games..." autocomplete="off">
+      <input type="search" id="header-search-input" class="header-search-input" placeholder="What are you playing today?" autocomplete="off">
       <div class="search-results-pop" id="search-results-pop" hidden></div>
     </div>
     <div class="header-right">
       <button type="button" class="icon-toggle-btn" id="btn-mobile-search" aria-label="Search games">🔍</button>
       <nav class="header-quick-links" aria-label="Quick Links">
-        <a href="../../index.html#popular-now" class="quick-nav-link">Popular</a>
-        <a href="../../index.html#newly-arrived" class="quick-nav-link">New</a>
+        <a href="../../index.html#cat-action" class="quick-nav-link">Popular</a>
+        <a href="../../index.html#cat-arcade" class="quick-nav-link">New</a>
         <a href="../../categories/index.html" class="quick-nav-link">Categories</a>
       </nav>
       <button type="button" class="btn-random" id="btn-random-game" aria-label="Play a random game">🎲 Random</button>
@@ -65,8 +66,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </header>
 <div class="mobile-drawer" id="mobile-drawer" hidden>
       <a class="drawer-link" href="../../index.html"><span>🏠</span><span>Home</span></a>
-      <a class="drawer-link" href="../../index.html#newly-arrived"><span>✨</span><span>New</span></a>
-      <a class="drawer-link" href="../../index.html#popular-now"><span>🔥</span><span>Popular</span></a>
+      <a class="drawer-link" href="../../index.html#cat-arcade"><span>✨</span><span>New</span></a>
+      <a class="drawer-link" href="../../index.html#cat-action"><span>🔥</span><span>Popular</span></a>
       <a class="drawer-link" href="../../categories/arcade/index.html"><span>🕹️</span><span>Arcade</span></a>
       <a class="drawer-link" href="../../categories/action/index.html"><span>⚡</span><span>Action</span></a>
       <a class="drawer-link" href="../../categories/puzzle/index.html"><span>🧩</span><span>Puzzle</span></a>
@@ -79,8 +80,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 <nav class="mobile-cat-bar" aria-label="Category quick navigation">
       <a class="cat-chip" href="../../index.html">🏠 Home</a>
-      <a class="cat-chip" href="../../index.html#newly-arrived">✨ New</a>
-      <a class="cat-chip" href="../../index.html#popular-now">🔥 Popular</a>
+      <a class="cat-chip" href="../../index.html#cat-arcade">✨ New</a>
+      <a class="cat-chip" href="../../index.html#cat-action">🔥 Popular</a>
       <a class="cat-chip" href="../../categories/arcade/index.html">🕹️ Arcade</a>
       <a class="cat-chip is-active" href="../../categories/action/index.html">⚡ Action</a>
       <a class="cat-chip" href="../../categories/puzzle/index.html">🧩 Puzzle</a>
@@ -90,10 +91,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a class="cat-chip" href="../../categories/casual/index.html">🎯 Casual</a>
 </nav>
 <div class="portal-layout">
-  <aside class="left-rail" aria-label="Category navigation">
+  <aside class="left-rail" id="left-rail" aria-label="Category navigation">
       <a class="rail-link" href="../../index.html"><span class="rail-icon" aria-hidden="true">🏠</span><span class="rail-label">Home</span></a>
-      <a class="rail-link" href="../../index.html#newly-arrived"><span class="rail-icon" aria-hidden="true">✨</span><span class="rail-label">New</span></a>
-      <a class="rail-link" href="../../index.html#popular-now"><span class="rail-icon" aria-hidden="true">🔥</span><span class="rail-label">Popular</span></a>
+      <a class="rail-link" href="../../index.html#cat-arcade"><span class="rail-icon" aria-hidden="true">✨</span><span class="rail-label">New</span></a>
+      <a class="rail-link" href="../../index.html#cat-action"><span class="rail-icon" aria-hidden="true">🔥</span><span class="rail-label">Popular</span></a>
+      <div class="rail-divider" role="separator"></div>
       <a class="rail-link" href="../../categories/arcade/index.html"><span class="rail-icon" aria-hidden="true">🕹️</span><span class="rail-label">Arcade</span></a>
       <a class="rail-link is-active" href="../../categories/action/index.html"><span class="rail-icon" aria-hidden="true">⚡</span><span class="rail-label">Action</span></a>
       <a class="rail-link" href="../../categories/puzzle/index.html"><span class="rail-icon" aria-hidden="true">🧩</span><span class="rail-label">Puzzle</span></a>
@@ -103,91 +105,49 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a class="rail-link" href="../../categories/casual/index.html"><span class="rail-icon" aria-hidden="true">🎯</span><span class="rail-label">Casual</span></a>
   </aside>
   <main class="portal-main" id="main-content">
-    <section class="content-card" style="margin-bottom:20px;">
-      <p style="font-size:0.78rem;color:var(--cyan);font-weight:700;margin-bottom:6px;"><a href="../../index.html">Home</a> &rsaquo; <a href="../index.html">Categories</a> &rsaquo; Action</p>
-      <h1>⚡ Action Games (8)</h1>
+    <div class="dense-grid" id="main-mosaic-grid">
+      <div class="cat-banner-tile">
+        <p style="font-size:0.75rem;color:var(--cyan);font-weight:700;"><a href="../../index.html">Home</a> &rsaquo; <a href="../index.html">Categories</a> &rsaquo; Action</p>
+        <h1>⚡ Action Games (8)</h1>
+      </div>
+      <a class="game-tile is-big" href="../../games/neon-rush/index.html" aria-label="Neon Rush (Action)" data-game-id="neon-rush" data-title="Neon Rush" data-category="Action">
+  <img src="../../assets/images/thumbs-320/neon-rush.webp" srcset="../../assets/images/thumbs-160/neon-rush.webp 160w, ../../assets/images/thumbs-320/neon-rush.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Rush" width="320" height="320" fetchpriority="high" decoding="async">
+  <div class="tile-overlay"><span class="tile-overlay-title">Neon Rush</span></div>
+</a>
+<a class="game-tile" href="../../games/meteor-blaster/index.html" aria-label="Meteor Blaster (Action)" data-game-id="meteor-blaster" data-title="Meteor Blaster" data-category="Action">
+  <img src="../../assets/images/thumbs-320/meteor-blaster.webp" srcset="../../assets/images/thumbs-160/meteor-blaster.webp 160w, ../../assets/images/thumbs-320/meteor-blaster.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Meteor Blaster" width="320" height="320" fetchpriority="high" decoding="async">
+  <div class="tile-overlay"><span class="tile-overlay-title">Meteor Blaster</span></div>
+</a>
+<a class="game-tile" href="../../games/neon-slingshot/index.html" aria-label="Neon Slingshot (Action)" data-game-id="neon-slingshot" data-title="Neon Slingshot" data-category="Action">
+  <img src="../../assets/images/thumbs-320/neon-slingshot.webp" srcset="../../assets/images/thumbs-160/neon-slingshot.webp 160w, ../../assets/images/thumbs-320/neon-slingshot.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Slingshot" width="320" height="320" fetchpriority="high" decoding="async">
+  <div class="tile-overlay"><span class="tile-overlay-title">Neon Slingshot</span></div>
+</a>
+<a class="game-tile" href="../../games/neon-jungle-run/index.html" aria-label="Neon Jungle Run (Action)" data-game-id="neon-jungle-run" data-title="Neon Jungle Run" data-category="Action">
+  <img src="../../assets/images/thumbs-320/neon-jungle-run.webp" srcset="../../assets/images/thumbs-160/neon-jungle-run.webp 160w, ../../assets/images/thumbs-320/neon-jungle-run.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Jungle Run" width="320" height="320" fetchpriority="high" decoding="async">
+  <div class="tile-overlay"><span class="tile-overlay-title">Neon Jungle Run</span></div>
+</a>
+<a class="game-tile" href="../../games/neon-wild-arena/index.html" aria-label="Neon Wild Arena (Action)" data-game-id="neon-wild-arena" data-title="Neon Wild Arena" data-category="Action">
+  <img src="../../assets/images/thumbs-320/neon-wild-arena.webp" srcset="../../assets/images/thumbs-160/neon-wild-arena.webp 160w, ../../assets/images/thumbs-320/neon-wild-arena.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Wild Arena" width="320" height="320" loading="lazy" decoding="async">
+  <div class="tile-overlay"><span class="tile-overlay-title">Neon Wild Arena</span></div>
+</a>
+<a class="game-tile" href="../../games/neon-zone-grab/index.html" aria-label="Neon Zone Grab (Action)" data-game-id="neon-zone-grab" data-title="Neon Zone Grab" data-category="Action">
+  <img src="../../assets/images/thumbs-320/neon-zone-grab.webp" srcset="../../assets/images/thumbs-160/neon-zone-grab.webp 160w, ../../assets/images/thumbs-320/neon-zone-grab.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Zone Grab" width="320" height="320" loading="lazy" decoding="async">
+  <div class="tile-overlay"><span class="tile-overlay-title">Neon Zone Grab</span></div>
+</a>
+<a class="game-tile" href="../../games/alien-invasion/index.html" aria-label="Alien Invasion (Action)" data-game-id="alien-invasion" data-title="Alien Invasion" data-category="Action">
+  <img src="../../assets/images/thumbs-320/alien-invasion.webp" srcset="../../assets/images/thumbs-160/alien-invasion.webp 160w, ../../assets/images/thumbs-320/alien-invasion.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Alien Invasion" width="320" height="320" loading="lazy" decoding="async">
+  <div class="tile-overlay"><span class="tile-overlay-title">Alien Invasion</span></div>
+</a>
+<a class="game-tile" href="../../games/shadow-sniper/index.html" aria-label="Shadow Sniper (Action)" data-game-id="shadow-sniper" data-title="Shadow Sniper" data-category="Action">
+  <img src="../../assets/images/thumbs-320/shadow-sniper.webp" srcset="../../assets/images/thumbs-160/shadow-sniper.webp 160w, ../../assets/images/thumbs-320/shadow-sniper.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Shadow Sniper" width="320" height="320" loading="lazy" decoding="async">
+  <div class="tile-overlay"><span class="tile-overlay-title">Shadow Sniper</span></div>
+</a>
+      <a class="game-tile is-pad-tile" id="grid-pad-tile" href="../index.html" hidden>All Categories &rarr;</a>
+    </div>
+    <section class="seo-about-box">
+      <h2 style="font-size:1.15rem;margin-bottom:6px;">About Action Games on NEON ARCADE</h2>
       <p>Play free online Action games on NEON ARCADE! Dodge lasers, battle waves of enemies, pull off ricochet shots, and test your reflexes right in your browser.</p>
     </section>
-    <div class="tiles-grid"><a class="game-tile" href="../../games/neon-rush/index.html" data-game-id="neon-rush" data-title="Neon Rush" data-category="Action">
-  <div class="tile-thumb">
-    <img src="../../assets/images/thumbs-320/neon-rush.webp" srcset="../../assets/images/thumbs-160/neon-rush.webp 160w, ../../assets/images/thumbs-320/neon-rush.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Rush" width="320" height="180" loading="lazy" decoding="async">
-    <div class="tile-play-badge"><span class="tile-play-pill">Play</span></div>
-  </div>
-  <div class="tile-meta">
-    <span class="tile-title">Neon Rush</span>
-    <span class="tile-cat">Action</span>
-  </div>
-</a>
-<a class="game-tile" href="../../games/meteor-blaster/index.html" data-game-id="meteor-blaster" data-title="Meteor Blaster" data-category="Action">
-  <div class="tile-thumb">
-    <img src="../../assets/images/thumbs-320/meteor-blaster.webp" srcset="../../assets/images/thumbs-160/meteor-blaster.webp 160w, ../../assets/images/thumbs-320/meteor-blaster.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Meteor Blaster" width="320" height="180" loading="lazy" decoding="async">
-    <div class="tile-play-badge"><span class="tile-play-pill">Play</span></div>
-  </div>
-  <div class="tile-meta">
-    <span class="tile-title">Meteor Blaster</span>
-    <span class="tile-cat">Action</span>
-  </div>
-</a>
-<a class="game-tile" href="../../games/neon-slingshot/index.html" data-game-id="neon-slingshot" data-title="Neon Slingshot" data-category="Action">
-  <div class="tile-thumb">
-    <img src="../../assets/images/thumbs-320/neon-slingshot.webp" srcset="../../assets/images/thumbs-160/neon-slingshot.webp 160w, ../../assets/images/thumbs-320/neon-slingshot.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Slingshot" width="320" height="180" loading="lazy" decoding="async">
-    <div class="tile-play-badge"><span class="tile-play-pill">Play</span></div>
-  </div>
-  <div class="tile-meta">
-    <span class="tile-title">Neon Slingshot</span>
-    <span class="tile-cat">Action</span>
-  </div>
-</a>
-<a class="game-tile" href="../../games/neon-jungle-run/index.html" data-game-id="neon-jungle-run" data-title="Neon Jungle Run" data-category="Action">
-  <div class="tile-thumb">
-    <img src="../../assets/images/thumbs-320/neon-jungle-run.webp" srcset="../../assets/images/thumbs-160/neon-jungle-run.webp 160w, ../../assets/images/thumbs-320/neon-jungle-run.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Jungle Run" width="320" height="180" loading="lazy" decoding="async">
-    <div class="tile-play-badge"><span class="tile-play-pill">Play</span></div>
-  </div>
-  <div class="tile-meta">
-    <span class="tile-title">Neon Jungle Run</span>
-    <span class="tile-cat">Action</span>
-  </div>
-</a>
-<a class="game-tile" href="../../games/neon-wild-arena/index.html" data-game-id="neon-wild-arena" data-title="Neon Wild Arena" data-category="Action">
-  <div class="tile-thumb">
-    <img src="../../assets/images/thumbs-320/neon-wild-arena.webp" srcset="../../assets/images/thumbs-160/neon-wild-arena.webp 160w, ../../assets/images/thumbs-320/neon-wild-arena.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Wild Arena" width="320" height="180" loading="lazy" decoding="async">
-    <div class="tile-play-badge"><span class="tile-play-pill">Play</span></div>
-  </div>
-  <div class="tile-meta">
-    <span class="tile-title">Neon Wild Arena</span>
-    <span class="tile-cat">Action</span>
-  </div>
-</a>
-<a class="game-tile" href="../../games/neon-zone-grab/index.html" data-game-id="neon-zone-grab" data-title="Neon Zone Grab" data-category="Action">
-  <div class="tile-thumb">
-    <img src="../../assets/images/thumbs-320/neon-zone-grab.webp" srcset="../../assets/images/thumbs-160/neon-zone-grab.webp 160w, ../../assets/images/thumbs-320/neon-zone-grab.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Neon Zone Grab" width="320" height="180" loading="lazy" decoding="async">
-    <div class="tile-play-badge"><span class="tile-play-pill">Play</span></div>
-  </div>
-  <div class="tile-meta">
-    <span class="tile-title">Neon Zone Grab</span>
-    <span class="tile-cat">Action</span>
-  </div>
-</a>
-<a class="game-tile" href="../../games/alien-invasion/index.html" data-game-id="alien-invasion" data-title="Alien Invasion" data-category="Action">
-  <div class="tile-thumb">
-    <img src="../../assets/images/thumbs-320/alien-invasion.webp" srcset="../../assets/images/thumbs-160/alien-invasion.webp 160w, ../../assets/images/thumbs-320/alien-invasion.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Alien Invasion" width="320" height="180" loading="lazy" decoding="async">
-    <div class="tile-play-badge"><span class="tile-play-pill">Play</span></div>
-  </div>
-  <div class="tile-meta">
-    <span class="tile-title">Alien Invasion</span>
-    <span class="tile-cat">Action</span>
-  </div>
-</a>
-<a class="game-tile" href="../../games/shadow-sniper/index.html" data-game-id="shadow-sniper" data-title="Shadow Sniper" data-category="Action">
-  <div class="tile-thumb">
-    <img src="../../assets/images/thumbs-320/shadow-sniper.webp" srcset="../../assets/images/thumbs-160/shadow-sniper.webp 160w, ../../assets/images/thumbs-320/shadow-sniper.webp 320w" sizes="(max-width:480px) 160px, 320px" alt="Shadow Sniper" width="320" height="180" loading="lazy" decoding="async">
-    <div class="tile-play-badge"><span class="tile-play-pill">Play</span></div>
-  </div>
-  <div class="tile-meta">
-    <span class="tile-title">Shadow Sniper</span>
-    <span class="tile-cat">Action</span>
-  </div>
-</a></div>
   </main>
 </div>
 <footer class="portal-footer">
@@ -206,9 +166,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h3>Games</h3>
       <ul>
         <li><a href="../../index.html">Home</a></li>
-        <li><a href="../../index.html#newly-arrived">New</a></li>
-        <li><a href="../../index.html#popular-now">Popular</a></li>
-        <li><a href="../../index.html#all-games">All Games</a></li>
+        <li><a href="../../index.html#cat-arcade">New</a></li>
+        <li><a href="../../index.html#cat-action">Popular</a></li>
+        <li><a href="../../index.html#main-mosaic-grid">All Games</a></li>
         <li><a href="../../categories/index.html">Categories</a></li>
       </ul>
     </div>
@@ -233,6 +193,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span>HTML5 &bull; CSS3 &bull; Vanilla JavaScript</span>
   </div>
 </footer>
-<script defer src="../../js/portal.js?v=20261221"></script>
+<script defer src="../../js/portal.js?v=20261221b"></script>
 </body>
 </html>
