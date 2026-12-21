@@ -35,26 +35,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->'''
 
 
-def tile_html(g, prefix='', eager=False, is_big=False):
+def card_html(g, prefix='', eager=False, order=0):
     gid = html.escape(g['id'])
     title = html.escape(g['title'])
     cat = html.escape(g['category'])
+    diff = html.escape(g.get('difficulty', 'Medium'))
     href = prefix + html.escape(g['path'])
     t160 = f'{prefix}assets/images/thumbs-160/{gid}.webp'
     t320 = f'{prefix}assets/images/thumbs-320/{gid}.webp'
     load_attr = 'fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'
-    cls = 'game-tile is-big' if is_big else 'game-tile'
-    return f'''<a class="{cls}" href="{href}" aria-label="{title} ({cat})" data-game-id="{gid}" data-title="{title}" data-category="{cat}">
-  <img src="{t320}" srcset="{t160} 160w, {t320} 320w" sizes="(max-width:480px) 160px, 320px" alt="{title}" width="320" height="320" {load_attr}>
-  <div class="tile-overlay"><span class="tile-overlay-title">{title}</span></div>
+    return f'''<a class="game-card" href="{href}" data-game-id="{gid}" data-title="{title}" data-category="{cat}" data-diff="{diff}" data-order="{order}">
+  <div class="card-thumb">
+    <img src="{t320}" srcset="{t160} 160w, {t320} 320w" sizes="(max-width:480px) 160px, 320px" alt="{title}" width="320" height="180" {load_attr}>
+    <div class="card-play-hover" aria-hidden="true"><span class="card-play-icon">&#9654;</span></div>
+  </div>
+  <div class="card-body">
+    <span class="card-title">{title}</span>
+    <span class="card-cat">{cat}</span>
+  </div>
 </a>'''
 
 
 def chrome_start(prefix, active_slug='home'):
     top_items = [
         ('home', f'{prefix}index.html', '🏠', 'Home'),
-        ('new', f'{prefix}index.html#cat-arcade', '✨', 'New'),
-        ('popular', f'{prefix}index.html#cat-action', '🔥', 'Popular'),
+        ('new', f'{prefix}index.html#new-games', '✨', 'New'),
+        ('popular', f'{prefix}index.html#popular-games', '🔥', 'Popular'),
     ]
     cat_items = [
         (slug, f'{prefix}categories/{slug}/index.html', icon, name)
@@ -93,17 +99,18 @@ def chrome_start(prefix, active_slug='home'):
     <div class="header-search-wrap" id="header-search-wrap" role="search">
       <label for="header-search-input" class="sr-only">Search games</label>
       <svg class="header-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <input type="search" id="header-search-input" class="header-search-input" placeholder="What are you playing today?" autocomplete="off">
+      <input type="search" id="header-search-input" class="header-search-input" placeholder="Search {len(GAMES)} games..." autocomplete="off">
       <div class="search-results-pop" id="search-results-pop" hidden></div>
     </div>
     <div class="header-right">
       <button type="button" class="icon-toggle-btn" id="btn-mobile-search" aria-label="Search games">🔍</button>
       <nav class="header-quick-links" aria-label="Quick Links">
-        <a href="{prefix}index.html#cat-action" class="quick-nav-link">Popular</a>
-        <a href="{prefix}index.html#cat-arcade" class="quick-nav-link">New</a>
+        <a href="{prefix}index.html" class="quick-nav-link">Home</a>
+        <a href="{prefix}index.html#new-games" class="quick-nav-link">New Games</a>
+        <a href="{prefix}index.html#popular-games" class="quick-nav-link">Popular Games</a>
         <a href="{prefix}categories/index.html" class="quick-nav-link">Categories</a>
       </nav>
-      <button type="button" class="btn-random" id="btn-random-game" aria-label="Play a random game">🎲 Random</button>
+      <button type="button" class="btn-random" id="btn-random-game" aria-label="Play a random game">Random Game</button>
     </div>
   </div>
 </header>
@@ -133,15 +140,15 @@ def chrome_end(prefix):
           <span class="brand-tag">PLAY. COMPETE. REPEAT.</span>
         </span>
       </div>
-      <p style="color:var(--muted);font-size:0.86rem;margin-top:8px;">{len(GAMES)} free instant-play HTML5 browser games for desktop and mobile.</p>
+      <p style="color:var(--muted);font-size:0.85rem;margin-top:8px;">{len(GAMES)} free HTML5 browser games built for instant play on desktop and mobile.</p>
     </div>
     <div class="footer-col">
-      <h3>Games</h3>
+      <h3>Game</h3>
       <ul>
         <li><a href="{prefix}index.html">Home</a></li>
-        <li><a href="{prefix}index.html#cat-arcade">New</a></li>
-        <li><a href="{prefix}index.html#cat-action">Popular</a></li>
-        <li><a href="{prefix}index.html#main-mosaic-grid">All Games</a></li>
+        <li><a href="{prefix}index.html#new-games">New Games</a></li>
+        <li><a href="{prefix}index.html#popular-games">Popular Games</a></li>
+        <li><a href="{prefix}index.html#all-games">All Games</a></li>
         <li><a href="{prefix}categories/index.html">Categories</a></li>
       </ul>
     </div>
@@ -156,7 +163,7 @@ def chrome_end(prefix):
       <h3>Legal</h3>
       <ul>
         <li><a href="{prefix}privacy-policy/index.html">Privacy Policy</a></li>
-        <li><a href="{prefix}terms/index.html">Terms &amp; Conditions</a></li>
+        <li><a href="{prefix}terms/index.html">Terms of Use</a></li>
         <li><a href="{prefix}disclaimer/index.html">Disclaimer</a></li>
       </ul>
     </div>
@@ -166,34 +173,25 @@ def chrome_end(prefix):
     <span>HTML5 &bull; CSS3 &bull; Vanilla JavaScript</span>
   </div>
 </footer>
-<script defer src="{prefix}js/portal.js?v=20261221b"></script>'''
+<script defer src="{prefix}js/portal.js?v=20261221c"></script>'''
 
 
 def build_homepage():
-    ordered = list(reversed(GAMES))
-    big_indices = {0, 7, 16, 28}
-    mosaic_tiles = '\n'.join(
-        tile_html(g, '', eager=(i < 10), is_big=(i in big_indices))
-        for i, g in enumerate(ordered)
-    ) + '\n<a class="game-tile is-pad-tile" id="grid-pad-tile" href="categories/index.html" hidden>Browse All Categories &rarr;</a>'
+    featured = [g for g in reversed(GAMES) if g.get('featured')][:4]
+    popular = [g for g in GAMES if g.get('featured')][:6]
+    newest = list(reversed(GAMES[-6:]))
 
-    carousels = []
-    for slug, name, icon, _ in CAT_META:
-        c_games = [g for g in GAMES if g['category'].lower() == slug]
-        row_tiles = '\n'.join(tile_html(g, '', eager=False, is_big=False) for g in c_games)
-        carousels.append(f'''<section class="carousel-section" id="cat-{slug}" aria-labelledby="h-{slug}">
-      <div class="carousel-head">
-        <a href="categories/{slug}/index.html" class="carousel-heading-link" id="h-{slug}">{icon} {name} Games &rsaquo;</a>
-        <div class="carousel-arrows">
-          <button type="button" class="carousel-arrow-btn" data-carousel-target="row-{slug}" data-carousel-dir="-1" aria-label="Scroll {name} left">&lsaquo;</button>
-          <button type="button" class="carousel-arrow-btn" data-carousel-target="row-{slug}" data-carousel-dir="1" aria-label="Scroll {name} right">&rsaquo;</button>
-        </div>
-      </div>
-      <div class="carousel-row" id="row-{slug}">
-        {row_tiles}
-        <a href="categories/{slug}/index.html" class="carousel-more-tile"><span>Show more</span><span>&rarr;</span></a>
-      </div>
-    </section>''')
+    cat_tiles = '\n'.join(
+        f'<a class="cat-tile" href="categories/{slug}/index.html"><span class="cat-tile-icon" aria-hidden="true">{icon}</span><div><span class="cat-tile-name">{name}</span><span class="cat-tile-count">{sum(1 for g in GAMES if g["category"].lower() == slug)} Games</span></div></a>'
+        for slug, name, icon, _ in CAT_META
+    )
+
+    filter_pills = '<button type="button" class="filter-pill is-active" data-cat="All">All (' + str(len(GAMES)) + ')</button>' + ''.join(
+        f'<button type="button" class="filter-pill" data-cat="{name}">{name}</button>'
+        for _, name, _, _ in CAT_META
+    )
+
+    all_cards = '\n'.join(card_html(g, '', eager=False, order=i) for i, g in enumerate(GAMES))
 
     page = f'''<!DOCTYPE html>
 <html lang="en">
@@ -202,7 +200,7 @@ def build_homepage():
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <link rel="preconnect" href="https://www.googletagmanager.com">
 {GTM_HEAD}
-  <meta name="theme-color" content="#050816">
+  <meta name="theme-color" content="#080B14">
   <title>NEON ARCADE — Play {len(GAMES)} Free Online HTML5 Browser Games</title>
   <meta name="description" content="Play {len(GAMES)} free online HTML5 browser games on NEON ARCADE! Instant Action, Puzzle, Racing, Strategy, and Arcade games on desktop and mobile with zero downloads.">
   <link rel="canonical" href="{DOMAIN}/">
@@ -213,7 +211,7 @@ def build_homepage():
   <meta property="og:site_name" content="Play Neon Arcade">
   <meta property="og:image" content="{DOMAIN}/assets/images/neon-drop.webp">
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
-  <link rel="stylesheet" href="css/portal.css?v=20261221b">
+  <link rel="stylesheet" href="css/portal.css?v=20261221c">
   <script type="application/ld+json">
   {{
     "@context": "https://schema.org",
@@ -241,18 +239,80 @@ def build_homepage():
 <body>
 {GTM_BODY}
 {chrome_start('', 'home')}
-    <section aria-label="All Games Mosaic">
-      <div class="dense-grid" id="main-mosaic-grid">
-        {mosaic_tiles}
+    <section class="hero-minimal" aria-label="Welcome">
+      <h1>Your Next Favourite <span>Game</span> Starts Here.</h1>
+      <p>Discover free online games, challenge yourself, and play instantly. No downloads. Just pure gaming.</p>
+      <div class="hero-bar">
+        <label for="hero-search-input" class="sr-only">Search games</label>
+        <input type="search" id="hero-search-input" class="hero-search-input" placeholder="Search {len(GAMES)} games by name or genre..." autocomplete="off">
+        <a href="#all-games" class="btn-primary-min">Explore Games</a>
       </div>
     </section>
 
-    <div id="categories"></div>
-    {''.join(carousels)}
+    <section class="portal-section" id="featured-games" aria-labelledby="h-featured">
+      <div class="section-head">
+        <h2 id="h-featured">Featured Games</h2>
+        <a href="#all-games" class="section-link">View All &rarr;</a>
+      </div>
+      <div class="featured-grid">
+        {''.join(card_html(g, '', eager=True, order=i) for i, g in enumerate(featured))}
+      </div>
+    </section>
+
+    <section class="portal-section" id="popular-games" aria-labelledby="h-popular">
+      <div class="section-head">
+        <h2 id="h-popular">Popular Games</h2>
+        <a href="#all-games" class="section-link">Explore Library &rarr;</a>
+      </div>
+      <div class="cards-grid">
+        {''.join(card_html(g, '', eager=False, order=i) for i, g in enumerate(popular))}
+      </div>
+    </section>
+
+    <section class="portal-section" id="categories" aria-labelledby="h-categories">
+      <div class="section-head">
+        <h2 id="h-categories">Browse Categories</h2>
+        <a href="categories/index.html" class="section-link">All Categories &rarr;</a>
+      </div>
+      <div class="cat-cards-grid">
+        {cat_tiles}
+      </div>
+    </section>
+
+    <section class="portal-section" id="new-games" aria-labelledby="h-new">
+      <div class="section-head">
+        <h2 id="h-new">New Games</h2>
+        <a href="#all-games" class="section-link">See All &rarr;</a>
+      </div>
+      <div class="carousel-row">
+        {''.join(card_html(g, '', eager=False, order=i) for i, g in enumerate(newest))}
+      </div>
+    </section>
+
+    <section class="portal-section" id="all-games" aria-labelledby="h-all">
+      <div class="section-head">
+        <h2 id="h-all">All Games (<span id="visible-games-count">{len(GAMES)}</span> / {len(GAMES)})</h2>
+        <div class="library-controls">
+          <label for="all-games-sort" class="sr-only">Sort games</label>
+          <select id="all-games-sort" class="sort-select">
+            <option value="default">Sort: Featured</option>
+            <option value="az">Name: A &rarr; Z</option>
+            <option value="za">Name: Z &rarr; A</option>
+            <option value="diff">Difficulty: Easy &rarr; Hard</option>
+          </select>
+        </div>
+      </div>
+      <div class="filter-pills" id="all-games-filters" role="group" aria-label="Filter by category">
+        {filter_pills}
+      </div>
+      <div class="cards-grid" id="all-games-grid">
+        {all_cards}
+      </div>
+    </section>
 
     <section class="seo-about-box" aria-labelledby="h-about">
-      <h1 id="h-about">Free Online HTML5 Games on NEON ARCADE</h1>
-      <p>NEON ARCADE brings together {len(GAMES)} original HTML5 mini-games built for instant play in any modern browser. Explore <a href="categories/arcade/index.html">Arcade</a>, <a href="categories/action/index.html">Action</a>, <a href="categories/puzzle/index.html">Puzzle</a>, <a href="categories/racing/index.html">Racing</a>, <a href="categories/strategy/index.html">Strategy</a>, <a href="categories/adventure/index.html">Adventure</a>, and <a href="categories/casual/index.html">Casual</a> games with zero downloads, responsive touch and keyboard controls, and local high-score saving.</p>
+      <h2 id="h-about">About NEON ARCADE — Free Online HTML5 Games</h2>
+      <p>NEON ARCADE lets you play {len(GAMES)} original HTML5 browser games instantly on desktop, tablet, and mobile with zero downloads. Browse <a href="categories/arcade/index.html">Arcade</a>, <a href="categories/action/index.html">Action</a>, <a href="categories/puzzle/index.html">Puzzle</a>, <a href="categories/racing/index.html">Racing</a>, <a href="categories/strategy/index.html">Strategy</a>, <a href="categories/adventure/index.html">Adventure</a>, and <a href="categories/casual/index.html">Casual</a> titles with responsive controls and local high-score saving.</p>
     </section>
 {chrome_end('')}
 </body>
@@ -264,7 +324,7 @@ def build_homepage():
 
 def build_categories():
     dir_cards = '\n'.join(
-        f'<a class="game-tile" href="{slug}/index.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center;"><span style="font-size:2rem;">{icon}</span><span style="font-weight:800;margin-top:6px;">{name}</span><span style="font-size:0.75rem;color:var(--muted);">{sum(1 for g in GAMES if g["category"].lower() == slug)} Games</span></a>'
+        f'<a class="cat-tile" href="{slug}/index.html"><span class="cat-tile-icon" aria-hidden="true">{icon}</span><div><span class="cat-tile-name">{name} Games</span><span class="cat-tile-count">{sum(1 for g in GAMES if g["category"].lower() == slug)} Games</span></div></a>'
         for slug, name, icon, _ in CAT_META
     )
     dir_doc = f'''<!DOCTYPE html>
@@ -274,7 +334,7 @@ def build_categories():
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <link rel="preconnect" href="https://www.googletagmanager.com">
 {GTM_HEAD}
-  <meta name="theme-color" content="#050816">
+  <meta name="theme-color" content="#080B14">
   <title>Game Categories – Play Free Online HTML5 Games | NEON ARCADE</title>
   <meta name="description" content="Browse all 7 game categories on NEON ARCADE with {len(GAMES)} free HTML5 browser games across Arcade, Action, Puzzle, Adventure, Racing, Strategy, and Casual.">
   <link rel="canonical" href="{DOMAIN}/categories/">
@@ -284,15 +344,16 @@ def build_categories():
   <meta property="og:url" content="{DOMAIN}/categories/">
   <meta property="og:image" content="{DOMAIN}/assets/images/neon-drop.webp">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
-  <link rel="stylesheet" href="../css/portal.css?v=20261221b">
+  <link rel="stylesheet" href="../css/portal.css?v=20261221c">
 </head>
 <body>
 {GTM_BODY}
 {chrome_start('../', 'categories')}
-    <div class="dense-grid" id="main-mosaic-grid">
-      <div class="cat-banner-tile"><h1>All Game Categories</h1><p style="color:var(--muted);font-size:0.86rem;">Pick a genre from our {len(GAMES)} free HTML5 browser games.</p></div>
-      {dir_cards}
-    </div>
+    <section class="content-card" style="margin-top:0;margin-bottom:24px;">
+      <h1>Game Categories</h1>
+      <p>Browse all {len(GAMES)} free HTML5 browser games organized across 7 genres.</p>
+    </section>
+    <div class="cat-cards-grid">{dir_cards}</div>
 {chrome_end('../')}
 </body>
 </html>
@@ -303,7 +364,7 @@ def build_categories():
 
     for slug, name, icon, desc in CAT_META:
         c_games = [g for g in GAMES if g['category'].lower() == slug]
-        tiles = '\n'.join(tile_html(g, '../../', eager=(i < 4), is_big=(i == 0 and len(c_games) >= 6)) for i, g in enumerate(c_games))
+        cards = '\n'.join(card_html(g, '../../', eager=(i < 4), order=i) for i, g in enumerate(c_games))
         doc = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -311,7 +372,7 @@ def build_categories():
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <link rel="preconnect" href="https://www.googletagmanager.com">
 {GTM_HEAD}
-  <meta name="theme-color" content="#050816">
+  <meta name="theme-color" content="#080B14">
   <title>{name} Games – Play Free Online | NEON ARCADE</title>
   <meta name="description" content="{html.escape(desc)}">
   <link rel="canonical" href="{DOMAIN}/categories/{slug}/">
@@ -321,7 +382,7 @@ def build_categories():
   <meta property="og:url" content="{DOMAIN}/categories/{slug}/">
   <meta property="og:image" content="{DOMAIN}/assets/images/neon-drop.webp">
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg">
-  <link rel="stylesheet" href="../../css/portal.css?v=20261221b">
+  <link rel="stylesheet" href="../../css/portal.css?v=20261221c">
   <script type="application/ld+json">
   {{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{{"@type":"ListItem","position":1,"name":"Home","item":"{DOMAIN}/"}},{{"@type":"ListItem","position":2,"name":"Categories","item":"{DOMAIN}/categories/"}},{{"@type":"ListItem","position":3,"name":"{name} Games","item":"{DOMAIN}/categories/{slug}/"}}]}}
   </script>
@@ -329,18 +390,12 @@ def build_categories():
 <body>
 {GTM_BODY}
 {chrome_start('../../', slug)}
-    <div class="dense-grid" id="main-mosaic-grid">
-      <div class="cat-banner-tile">
-        <p style="font-size:0.75rem;color:var(--cyan);font-weight:700;"><a href="../../index.html">Home</a> &rsaquo; <a href="../index.html">Categories</a> &rsaquo; {name}</p>
-        <h1>{icon} {name} Games ({len(c_games)})</h1>
-      </div>
-      {tiles}
-      <a class="game-tile is-pad-tile" id="grid-pad-tile" href="../index.html" hidden>All Categories &rarr;</a>
-    </div>
-    <section class="seo-about-box">
-      <h2 style="font-size:1.15rem;margin-bottom:6px;">About {name} Games on NEON ARCADE</h2>
+    <section class="content-card" style="margin-top:0;margin-bottom:24px;">
+      <p style="font-size:0.78rem;color:var(--accent);font-weight:600;margin-bottom:6px;"><a href="../../index.html">Home</a> &rsaquo; <a href="../index.html">Categories</a> &rsaquo; {name}</p>
+      <h1>{icon} {name} Games ({len(c_games)})</h1>
       <p>{html.escape(desc)}</p>
     </section>
+    <div class="cards-grid">{cards}</div>
 {chrome_end('../../')}
 </body>
 </html>
@@ -374,7 +429,7 @@ def main():
     build_homepage()
     build_categories()
     build_sitemap()
-    print(f'v2 Poki-style build complete for {len(GAMES)} games!')
+    print(f'Minimalist build complete for {len(GAMES)} games!')
 
 
 if __name__ == '__main__':

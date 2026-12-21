@@ -3,6 +3,7 @@
 
   const searchWrap = document.getElementById('header-search-wrap');
   const searchInput = document.getElementById('header-search-input');
+  const heroSearch = document.getElementById('hero-search-input');
   const searchPop = document.getElementById('search-results-pop');
   const btnMobileSearch = document.getElementById('btn-mobile-search');
   const btnMobileMenu = document.getElementById('btn-mobile-menu');
@@ -10,12 +11,17 @@
   const leftRail = document.getElementById('left-rail');
   const mobileDrawer = document.getElementById('mobile-drawer');
   const btnRandom = document.getElementById('btn-random-game');
-  const mainGrid = document.getElementById('main-mosaic-grid');
-  const padTile = document.getElementById('grid-pad-tile');
+  const allGrid = document.getElementById('all-games-grid');
+  const countEl = document.getElementById('visible-games-count');
+  const sortSel = document.getElementById('all-games-sort');
+  const filterBar = document.getElementById('all-games-filters');
+
+  let activeCat = 'All';
+  let activeQuery = '';
 
   const uniqueGames = [];
   const seen = new Set();
-  document.querySelectorAll('.game-tile[data-game-id]').forEach((el) => {
+  document.querySelectorAll('#all-games-grid .game-card[data-game-id], .cards-grid .game-card[data-game-id]').forEach((el) => {
     const id = el.dataset.gameId;
     if (seen.has(id)) return;
     seen.add(id);
@@ -29,33 +35,10 @@
     });
   });
 
-  function balanceDenseGrid() {
-    if (!mainGrid || !padTile) return;
-    const cols = getComputedStyle(mainGrid).gridTemplateColumns.split(' ').length;
-    if (!cols || cols < 1) return;
-    let totalCells = 0;
-    const banner = mainGrid.querySelector('.cat-banner-tile');
-    if (banner) {
-      totalCells += Math.min(cols, parseInt(getComputedStyle(banner).gridColumnEnd.replace('span ', ''), 10) || 4);
-    }
-    mainGrid.querySelectorAll('.game-tile:not([hidden]):not(.is-pad-tile)').forEach((el) => {
-      totalCells += el.classList.contains('is-big') ? 4 : 1;
-    });
-    const rem = totalCells % cols;
-    if (rem === 0) {
-      padTile.hidden = true;
-    } else {
-      const need = cols - rem;
-      padTile.hidden = false;
-      padTile.style.gridColumn = `span ${need}`;
-    }
-  }
-
   if (btnRailToggle && leftRail) {
     btnRailToggle.addEventListener('click', () => {
       const collapsed = leftRail.classList.toggle('is-collapsed');
       btnRailToggle.setAttribute('aria-expanded', String(!collapsed));
-      setTimeout(balanceDenseGrid, 200);
     });
   }
 
@@ -87,40 +70,72 @@
     });
   }
 
-  let selectedIdx = -1;
-  function runSearch(raw) {
-    const q = String(raw || '').trim().toLowerCase();
-    if (mainGrid) {
-      mainGrid.querySelectorAll('.game-tile:not(.is-pad-tile)').forEach((tile) => {
-        const hay = `${tile.dataset.title || ''} ${tile.dataset.category || ''}`.toLowerCase();
-        tile.hidden = Boolean(q && !hay.includes(q));
-      });
-      balanceDenseGrid();
-    }
+  function applyLibraryFilters() {
+    if (!allGrid) return;
+    const q = activeQuery.trim().toLowerCase();
+    let visible = 0;
+    allGrid.querySelectorAll('.game-card').forEach((card) => {
+      const cat = card.dataset.category || '';
+      const title = (card.dataset.title || '').toLowerCase();
+      const matchCat = activeCat === 'All' || cat.toLowerCase() === activeCat.toLowerCase();
+      const matchQ = !q || title.includes(q) || cat.toLowerCase().includes(q);
+      const show = matchCat && matchQ;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    if (countEl) countEl.textContent = String(visible);
+  }
 
-    if (searchPop) {
+  if (filterBar) {
+    filterBar.querySelectorAll('.filter-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat || 'All';
+        filterBar.querySelectorAll('.filter-pill').forEach((b) => b.classList.toggle('is-active', b === btn));
+        applyLibraryFilters();
+      });
+    });
+  }
+
+  if (sortSel && allGrid) {
+    sortSel.addEventListener('change', () => {
+      const cards = Array.from(allGrid.querySelectorAll('.game-card'));
+      const mode = sortSel.value;
+      const diffRank = { easy: 1, medium: 2, hard: 3 };
+      cards.sort((a, b) => {
+        if (mode === 'az') return (a.dataset.title || '').localeCompare(b.dataset.title || '');
+        if (mode === 'za') return (b.dataset.title || '').localeCompare(a.dataset.title || '');
+        if (mode === 'diff') return (diffRank[(a.dataset.diff || '').toLowerCase()] || 2) - (diffRank[(b.dataset.diff || '').toLowerCase()] || 2);
+        return Number(a.dataset.order || 0) - Number(b.dataset.order || 0);
+      });
+      cards.forEach((c) => allGrid.appendChild(c));
+    });
+  }
+
+  let selectedIdx = -1;
+  function handleSearchInput(raw, showDropdown) {
+    activeQuery = String(raw || '');
+    if (searchInput && searchInput.value !== activeQuery) searchInput.value = activeQuery;
+    if (heroSearch && heroSearch.value !== activeQuery) heroSearch.value = activeQuery;
+    applyLibraryFilters();
+
+    if (searchPop && showDropdown) {
       selectedIdx = -1;
+      const q = activeQuery.trim().toLowerCase();
       if (!q) {
         searchPop.hidden = true;
         searchPop.innerHTML = '';
         return;
       }
-      const hits = uniqueGames
-        .filter((g) => g.title.toLowerCase().includes(q) || g.category.toLowerCase().includes(q))
-        .slice(0, 8);
-      if (hits.length === 0) {
-        searchPop.innerHTML = '<div class="search-pop-item"><span>No matching games found</span></div>';
-      } else {
-        searchPop.innerHTML = hits
-          .map((g) => `<a class="search-pop-item" href="${g.href}"><img src="${g.thumb}" alt="${g.title}" width="44" height="44" loading="lazy"><div><strong>${g.title}</strong><div style="font-size:0.72rem;color:#94a3b8;">${g.category}</div></div></a>`)
-          .join('');
-      }
+      const hits = uniqueGames.filter((g) => g.title.toLowerCase().includes(q) || g.category.toLowerCase().includes(q)).slice(0, 7);
+      searchPop.innerHTML = hits.length
+        ? hits.map((g) => `<a class="search-pop-item" href="${g.href}"><img src="${g.thumb}" alt="${g.title}" width="56" height="32" loading="lazy"><div><strong>${g.title}</strong><div style="font-size:0.72rem;color:#98A2B3;">${g.category}</div></div></a>`).join('')
+        : '<div class="search-pop-item"><span>No matching games found</span></div>';
       searchPop.hidden = false;
     }
   }
 
   if (searchInput) {
-    searchInput.addEventListener('input', (e) => runSearch(e.target.value), { passive: true });
+    searchInput.addEventListener('input', (e) => handleSearchInput(e.target.value, true), { passive: true });
     searchInput.addEventListener('keydown', (e) => {
       if (!searchPop || searchPop.hidden) return;
       const items = searchPop.querySelectorAll('a.search-pop-item');
@@ -135,29 +150,17 @@
         e.preventDefault();
         items[selectedIdx].click();
         return;
-      } else {
-        return;
-      }
+      } else return;
       items.forEach((el, idx) => el.classList.toggle('is-selected', idx === selectedIdx));
     });
-    const urlQ = new URLSearchParams(window.location.search).get('q');
-    if (urlQ) {
-      searchInput.value = urlQ;
-      runSearch(urlQ);
-    }
   }
 
-  document.querySelectorAll('[data-carousel-dir]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = document.getElementById(btn.dataset.carouselTarget);
-      if (!target) return;
-      const dir = Number(btn.dataset.carouselDir) || 1;
-      target.scrollBy({ left: dir * 460, behavior: 'smooth' });
-    });
-  });
+  if (heroSearch) {
+    heroSearch.addEventListener('input', (e) => handleSearchInput(e.target.value, false), { passive: true });
+  }
 
-  window.addEventListener('resize', balanceDenseGrid, { passive: true });
-  balanceDenseGrid();
+  const urlQ = new URLSearchParams(window.location.search).get('q');
+  if (urlQ) handleSearchInput(urlQ, false);
 
   document.addEventListener('click', (e) => {
     if (searchPop && searchWrap && !searchWrap.contains(e.target) && e.target !== btnMobileSearch) {
