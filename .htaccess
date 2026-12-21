@@ -3,6 +3,9 @@ RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://playneonarcade.in%{REQUEST_URI} [L,R=301]
 
+Redirect 301 /games/orb-link/ https://playneonarcade.in/
+Redirect 301 /games/neon-hill-racer/ https://playneonarcade.in/
+
 ErrorDocument 404 /404.html
 
 # Security Headers (HSTS)

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-WHTCGV25');</script>
+  <!-- End Google Tag Manager -->
+  <title>Neon Hangman – Reactor Word Puzzle | Play Free on Neon Arcade</title>
+  <meta name="description" content="Play Neon Hangman free on Neon Arcade! Stabilize the neon reactor core by guessing words across 420+ words, 7 categories, Daily, 2-Player, and Timed Streak modes." />
+  <link rel="canonical" href="https://playneonarcade.in/games/neon-hangman/" />
+  <meta property="og:title" content="Neon Hangman – Reactor Word Puzzle | Neon Arcade" />
+  <meta property="og:description" content="Guess the secret word before all 6 neon reactor shields fail! 420+ words across 7 categories." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://playneonarcade.in/games/neon-hangman/" />
+  <meta property="og:image" content="https://playneonarcade.in/assets/images/neon-hangman.webp" />
+  <meta name="theme-color" content="#050816" />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Neon Hangman",
+    "url": "https://playneonarcade.in/games/neon-hangman/",
+    "genre": "Puzzle",
+    "gamePlatform": "Web Browser",
+    "applicationCategory": "Game",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "publisher": {
+      "@type": "Organization",
+      "name": "Neon Arcade",
+      "url": "https://playneonarcade.in/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WHTCGV25"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-group">
+        <a href="../../index.html" class="back-link" aria-label="Back to Neon Arcade">← Arcade</a>
+        <div class="title-wrap">
+          <h1>NEON HANGMAN</h1>
+          <span class="subtitle" id="mode-badge">REACTOR WORD PUZZLE</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btn-modes" class="icon-btn" type="button">Modes</button>
+        <button id="btn-sound" class="icon-btn" type="button" aria-pressed="true">🔊 Sound</button>
+        <button id="btn-pause" class="icon-btn" type="button">⏸ Pause</button>
+        <button id="btn-restart" class="icon-btn" type="button" title="New Word">↻</button>
+      </div>
+    </header>
+
+    <section class="hud-strip" aria-label="Game Status">
+      <div class="hud-card">
+        <span class="hud-label">SCORE</span>
+        <strong class="hud-value" id="hud-score">0</strong>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">STREAK</span>
+        <strong class="hud-value" id="hud-streak">0</strong>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">SHIELDS</span>
+        <strong class="hud-value" id="hud-shields">6 / 6</strong>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label" id="hud-fourth-label">BEST</span>
+        <strong class="hud-value" id="hud-fourth">0</strong>
+      </div>
+    </section>
+
+    <main class="stage-wrap">
+      <div class="reactor-row">
+        <canvas id="reactor-canvas" width="220" height="220" aria-label="Neon Reactor Core Stability"></canvas>
+        <div class="word-panel">
+          <div class="word-meta">
+            <span class="cat-badge" id="cat-badge">ANIMALS</span>
+            <span class="diff-badge" id="diff-badge">MEDIUM</span>
+          </div>
+          <div id="word-slots" class="word-slots" aria-label="Secret Word"></div>
+          <p id="hint-banner" class="hint-banner"></p>
+          <div class="word-actions">
+            <button id="btn-hint" class="secondary-btn small-btn" type="button">💡 Hint (<span id="hint-count">2</span>)</button>
+            <button id="btn-new-word" class="primary-btn small-btn" type="button">New Word</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="keyboard" class="keyboard" aria-label="Letter Keyboard"></div>
+
+      <!-- Menu Overlay -->
+      <div id="overlay-menu" class="overlay active" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+        <div class="overlay-card">
+          <span class="pill-tag">WORD DEDUCTION</span>
+          <h2 id="menu-title">NEON HANGMAN</h2>
+          <p class="overlay-desc">Stabilize the 6-ring Neon Reactor Core by solving words across 7 categories before shields fail.</p>
+
+          <div class="selectors-grid">
+            <div>
+              <label for="sel-category">Category</label>
+              <select id="sel-category"></select>
+            </div>
+            <div>
+              <label for="sel-diff">Difficulty</label>
+              <select id="sel-diff">
+                <option value="All">Mixed</option>
+                <option value="Easy">Easy (4–5)</option>
+                <option value="Medium">Medium (6–7)</option>
+                <option value="Hard">Hard (8+)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mode-buttons">
+            <button id="btn-mode-single" class="primary-btn" type="button">Single Player</button>
+            <button id="btn-mode-daily" class="secondary-btn" type="button">Daily Challenge</button>
+            <button id="btn-mode-streak" class="secondary-btn" type="button">Timed Streak (90s)</button>
+            <button id="btn-mode-2p" class="secondary-btn" type="button">2-Player Pass & Play</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2P Setup Overlay -->
+      <div id="overlay-2p" class="overlay" role="dialog" aria-modal="true" aria-labelledby="p2-title">
+        <div class="overlay-card">
+          <h2 id="p2-title">2-PLAYER SECRET WORD</h2>
+          <p class="overlay-desc">Player 1: Enter a secret word (A–Z only) and an optional clue, then pass to Player 2.</p>
+          <form id="form-2p" class="form-2p" autocomplete="off">
+            <input id="input-2p-word" type="password" placeholder="Secret word (3–14 letters)" minlength="3" maxlength="14" required />
+            <input id="input-2p-hint" type="text" placeholder="Optional clue (e.g. Animal)" maxlength="32" />
+            <button class="primary-btn" type="submit">Start Round</button>
+            <button id="btn-2p-cancel" class="secondary-btn" type="button">Cancel</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="overlay-pause" class="overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+        <div class="overlay-card">
+          <h2 id="pause-title">PAUSED</h2>
+          <p class="overlay-desc">Reactor core containment on hold.</p>
+          <div class="mode-buttons">
+            <button id="btn-resume" class="primary-btn" type="button">Resume</button>
+            <button id="btn-pause-menu" class="secondary-btn" type="button">Main Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Overlay -->
+      <div id="overlay-result" class="overlay" role="dialog" aria-modal="true" aria-labelledby="result-title">
+        <div class="overlay-card">
+          <span id="result-tag" class="pill-tag success">CORE STABILIZED</span>
+          <h2 id="result-title">YOU SOLVED IT!</h2>
+          <p id="result-summary" class="overlay-desc">The word was GALAXY.</p>
+          <div class="mode-buttons">
+            <button id="btn-next-round" class="primary-btn" type="button">Next Word →</button>
+            <button id="btn-result-menu" class="secondary-btn" type="button">Main Menu</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="words.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

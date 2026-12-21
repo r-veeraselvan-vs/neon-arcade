@@ -394,5 +394,159 @@
     "path": "games/flappy-bird/index.html",
     "featured": true,
     "status": "available"
+  },
+  {
+    "id": "go-go-blast",
+    "title": "Go Go Blast",
+    "description": "Blast connected neon cube clusters, craft Row Blasters, Bombs, and Color Novas, and trigger chain reactions.",
+    "category": "Puzzle",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/go-go-blast.webp",
+    "path": "games/go-go-blast/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "jewel-mash",
+    "title": "Jewel Mash",
+    "description": "Swap glowing neon gems, forge Line, Blast, and Prism Gems, and conquer 30 levels, Endless 90s rush, and Daily Challenges.",
+    "category": "Puzzle",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/jewel-mash.webp",
+    "path": "games/jewel-mash/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-carrom",
+    "title": "Neon Carrom",
+    "description": "Flick the neon striker, pocket cyan and magenta coins, cover the Queen, and outplay Easy/Medium/Hard AI or friends.",
+    "category": "Strategy",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-carrom.webp",
+    "path": "games/neon-carrom/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-zone-grab",
+    "title": "Neon Zone Grab",
+    "description": "Trace glowing neon trails, close loops to flood-fill arena territory, sever bot trails, and dominate the 120x120 grid.",
+    "category": "Action",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-zone-grab.webp",
+    "path": "games/neon-zone-grab/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-sudoku",
+    "title": "Neon Sudoku",
+    "description": "Solve unique-solution 9x9 Neon Sudoku puzzles across Easy, Medium, Hard, and Expert difficulties plus Daily Puzzles.",
+    "category": "Puzzle",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-sudoku.webp",
+    "path": "games/neon-sudoku/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "alien-invasion",
+    "title": "Alien Invasion",
+    "description": "Command a neon starfighter, blast 30 waves of alien formations and bosses, grab 7 power-ups, and defend Earth.",
+    "category": "Action",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/alien-invasion.webp",
+    "path": "games/alien-invasion/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "gravity-flip",
+    "title": "Gravity Flip",
+    "description": "Flip gravity between floor and ceiling, dodge neon spikes, saws, and lasers, and conquer 20 levels or Endless mode.",
+    "category": "Arcade",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/gravity-flip.webp",
+    "path": "games/gravity-flip/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "trap-tower",
+    "title": "Trap Tower",
+    "description": "Outsmart 30 neon trick-platformer stages packed with vanishing floors, pop-up spikes, fake exits, and moving doors.",
+    "category": "Adventure",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/trap-tower.webp",
+    "path": "games/trap-tower/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "orbit-drive",
+    "title": "Orbit Drive",
+    "description": "Tap to drift around glowing neon corners across 40 escalating tracks and Daily challenges without flying off the road.",
+    "category": "Arcade",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/orbit-drive.webp",
+    "path": "games/orbit-drive/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "bolt-sort",
+    "title": "Bolt Sort",
+    "description": "Unscrew glowing neon bolts from layered plates, fill matching collector boxes, and solve 60 solver-verified puzzle levels.",
+    "category": "Puzzle",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/bolt-sort.webp",
+    "path": "games/bolt-sort/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "top-answers",
+    "title": "Top Answers",
+    "description": "Guess the most popular ranked survey answers across 160 original prompts in 10 categories with Solo, Daily, and 2-Player modes.",
+    "category": "Casual",
+    "difficulty": "Easy",
+    "thumbnail": "assets/images/top-answers.webp",
+    "path": "games/top-answers/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-hangman",
+    "title": "Neon Hangman",
+    "description": "Stabilize the 6-ring Neon Reactor Core by deducing secret words across 420+ words, 7 categories, Daily, 2-Player, and Timed Streak modes.",
+    "category": "Puzzle",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-hangman.webp",
+    "path": "games/neon-hangman/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "neon-tank-duel",
+    "title": "Neon Tank Duel",
+    "description": "Turn-based neon artillery duel on destructible terrain with wind physics, 8 weapons, 15-battle campaign, AI, and local 2-player mode.",
+    "category": "Strategy",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-tank-duel.webp",
+    "path": "games/neon-tank-duel/index.html",
+    "featured": true,
+    "status": "available"
+  },
+  {
+    "id": "shadow-sniper",
+    "title": "Shadow Sniper",
+    "description": "Slow-motion ricochet trajectory shooter across 40 stages in 4 neon worlds with mirror bounces, reactive traps, and Daily Challenge.",
+    "category": "Action",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/shadow-sniper.webp",
+    "path": "games/shadow-sniper/index.html",
+    "featured": true,
+    "status": "available"
   }
 ]

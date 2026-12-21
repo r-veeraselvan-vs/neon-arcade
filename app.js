@@ -55,6 +55,9 @@
     heroTotalGames: document.getElementById("hero-total-games"),
     heroAvailableGames: document.getElementById("hero-available-games"),
     featuredGrid: document.getElementById("featured-grid"),
+    popularGrid: document.getElementById("popular-grid"),
+    popularPrev: document.getElementById("popular-prev"),
+    popularNext: document.getElementById("popular-next"),
     gamesGrid: document.getElementById("games-grid"),
     gamesCountPill: document.getElementById("games-count-pill"),
     filterBar: document.getElementById("filter-bar"),
@@ -64,6 +67,7 @@
     resetFiltersBtn: document.getElementById("reset-filters-btn"),
     headerSearchForm: document.getElementById("header-search-form"),
     headerSearchInput: document.getElementById("header-search-input"),
+    headerSearchResults: document.getElementById("header-search-results"),
     mobileSearchForm: document.getElementById("mobile-search-form"),
     mobileSearchInput: document.getElementById("mobile-search-input"),
     librarySearchInput: document.getElementById("library-search-input"),
@@ -243,6 +247,44 @@
     els.featuredGrid.innerHTML = list.map(buildGameCard).join("");
   }
 
+  function renderPopularGames() {
+    if (!els.popularGrid) return;
+    const featured = state.games.filter((g) => g.featured && g.status === "available").slice(0, 10);
+    const list = featured.length > 0 ? featured : state.games.slice(0, 10);
+    els.popularGrid.innerHTML = list.map(buildGameCard).join("");
+  }
+
+  function renderHeaderSearchDropdown(query) {
+    if (!els.headerSearchResults) return;
+    const q = String(query || "").trim().toLowerCase();
+    if (!q) {
+      els.headerSearchResults.hidden = true;
+      els.headerSearchResults.innerHTML = "";
+      return;
+    }
+    const matches = state.games
+      .filter((g) => g.title.toLowerCase().includes(q) || g.category.toLowerCase().includes(q))
+      .slice(0, 6);
+    if (matches.length === 0) {
+      els.headerSearchResults.innerHTML = `<div class="search-hit"><span class="search-hit-meta"><strong>No games found</strong><span>Try another keyword</span></span></div>`;
+      els.headerSearchResults.hidden = false;
+      return;
+    }
+    els.headerSearchResults.innerHTML = matches
+      .map(
+        (g) => `
+        <a href="${escapeHtml(g.path)}" class="search-hit" role="option">
+          <img src="${escapeHtml(g.thumbnail || PLACEHOLDER_THUMB)}" alt="${escapeHtml(g.title)}" width="56" height="32" loading="lazy">
+          <div class="search-hit-meta">
+            <strong>${escapeHtml(g.title)}</strong>
+            <span>${escapeHtml(g.category)} &bull; ${escapeHtml(g.difficulty)}</span>
+          </div>
+        </a>`
+      )
+      .join("");
+    els.headerSearchResults.hidden = false;
+  }
+
   function renderFilterBar() {
     if (!els.filterBar) return;
     const counts = { All: state.games.length };
@@ -282,12 +324,13 @@
         (g) => g.category.toLowerCase() === cat.name.toLowerCase()
       ).length;
       const label = count === 1 ? "1 Game" : `${count} Games`;
+      const slug = cat.name.toLowerCase();
       return `
-        <button type="button" class="category-card" data-category-jump="${escapeHtml(cat.name)}">
+        <a href="categories/${escapeHtml(slug)}/index.html" class="category-card" data-category-jump="${escapeHtml(cat.name)}">
           <span class="category-icon" aria-hidden="true">${cat.icon}</span>
           <span class="category-name">${escapeHtml(cat.name)}</span>
           <span class="category-count">${label}</span>
-        </button>
+        </a>
       `;
     }).join("");
   }
@@ -375,6 +418,7 @@
     if (els.librarySearchInput && els.librarySearchInput.value !== value) {
       els.librarySearchInput.value = value;
     }
+    renderHeaderSearchDropdown(value);
     renderAllGames();
   }
 
@@ -428,8 +472,26 @@
       form.addEventListener("submit", (e) => {
         e.preventDefault();
         toggleMobileMenu(false);
+        if (els.headerSearchResults) els.headerSearchResults.hidden = true;
         document.getElementById("all-games")?.scrollIntoView({ behavior: "smooth" });
       });
+    });
+
+    if (els.popularPrev && els.popularGrid) {
+      els.popularPrev.addEventListener("click", () => {
+        els.popularGrid.scrollBy({ left: -560, behavior: "smooth" });
+      });
+    }
+    if (els.popularNext && els.popularGrid) {
+      els.popularNext.addEventListener("click", () => {
+        els.popularGrid.scrollBy({ left: 560, behavior: "smooth" });
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      if (els.headerSearchResults && els.headerSearchForm && !els.headerSearchForm.contains(e.target)) {
+        els.headerSearchResults.hidden = true;
+      }
     });
 
     if (els.sortSelect) {
@@ -513,6 +575,9 @@
       const normalized = Array.isArray(data) ? data.map(normalizeGame) : [];
       state.recentGames = normalized.slice(-6).reverse();
       state.games = shuffleArray(normalized);
+      document.querySelectorAll("[data-games-count]").forEach((el) => {
+        el.textContent = String(state.games.length);
+      });
     } catch (err) {
       console.error("Failed to load games.json:", err);
       state.games = [];
@@ -528,6 +593,7 @@
 
     renderHeroShowcase();
     renderNewlyArrivedGames();
+    renderPopularGames();
     renderFilterBar();
     renderCategoriesSection();
     renderAllGames();

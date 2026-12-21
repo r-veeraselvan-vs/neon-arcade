@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-WHTCGV25');</script>
+  <!-- End Google Tag Manager -->
+  <title>Top Answers – Neon Survey Trivia | Play Free on Neon Arcade</title>
+  <meta name="description" content="Play Top Answers free on Neon Arcade! Guess the top ranked survey answers across 160 original prompts in 10 categories, Solo, Daily, and 2-Player modes." />
+  <link rel="canonical" href="https://playneonarcade.in/games/top-answers/" />
+  <meta property="og:title" content="Top Answers – Neon Survey Trivia | Neon Arcade" />
+  <meta property="og:description" content="Guess the most popular ranked answers across 160 prompts and 10 categories before 3 strikes!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://playneonarcade.in/games/top-answers/" />
+  <meta property="og:image" content="https://playneonarcade.in/assets/images/top-answers.webp" />
+  <meta name="theme-color" content="#050816" />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Top Answers",
+    "url": "https://playneonarcade.in/games/top-answers/",
+    "genre": "Casual",
+    "gamePlatform": "Web Browser",
+    "applicationCategory": "Game",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "publisher": {
+      "@type": "Organization",
+      "name": "Neon Arcade",
+      "url": "https://playneonarcade.in/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WHTCGV25"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-group">
+        <a href="../../index.html" class="back-link" aria-label="Back to Neon Arcade">← Arcade</a>
+        <div class="title-wrap">
+          <h1>TOP ANSWERS</h1>
+          <span class="subtitle" id="mode-badge">CLASSIC · 5 ROUNDS</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btn-menu" class="icon-btn" type="button">Modes</button>
+        <button id="btn-sound" class="icon-btn" type="button" aria-pressed="true">🔊 Sound</button>
+        <button id="btn-pause" class="icon-btn" type="button">⏸ Pause</button>
+        <button id="btn-restart" class="icon-btn" type="button" title="Restart">↻</button>
+      </div>
+    </header>
+
+    <section class="hud-strip" aria-label="Scoreboard">
+      <div class="hud-card">
+        <span class="hud-label" id="p1-label">SCORE</span>
+        <strong class="hud-value" id="hud-score">0</strong>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label" id="p2-label">BEST</span>
+        <strong class="hud-value" id="hud-best">0</strong>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">ROUND</span>
+        <strong class="hud-value" id="hud-round">1 / 5</strong>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">STRIKES</span>
+        <strong class="hud-value strikes" id="hud-strikes">✕ 0 / 3</strong>
+      </div>
+    </section>
+
+    <main class="board-wrap">
+      <div class="prompt-card">
+        <div class="prompt-meta">
+          <span class="cat-badge" id="cat-badge">CATEGORY</span>
+          <span class="turn-badge" id="turn-badge" hidden>PLAYER 1 TURN</span>
+        </div>
+        <h2 id="prompt-text">Press Play to start a survey round!</h2>
+      </div>
+
+      <div id="answers-grid" class="answers-grid" aria-label="Ranked Answers Board"></div>
+
+      <form id="guess-form" class="guess-form" autocomplete="off">
+        <input id="guess-input" type="text" placeholder="Type an answer and press Enter..." maxlength="48" aria-label="Type your answer" />
+        <button id="btn-submit" class="primary-btn submit-btn" type="submit">Guess</button>
+      </form>
+
+      <div class="action-row">
+        <button id="btn-hint" class="secondary-btn small-btn" type="button">💡 Hint (<span id="hint-count">3</span>)</button>
+        <button id="btn-next-q" class="primary-btn small-btn" type="button" hidden>Next Question →</button>
+        <span id="feedback-msg" class="feedback-msg" aria-live="polite"></span>
+      </div>
+
+      <!-- Menu Overlay -->
+      <div id="overlay-menu" class="overlay active" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+        <div class="overlay-card">
+          <span class="pill-tag">SURVEY TRIVIA</span>
+          <h2 id="menu-title">TOP ANSWERS</h2>
+          <p class="overlay-desc">Name the top ranked answers across 160 original survey questions before hitting 3 strikes!</p>
+          <div class="mode-grid">
+            <button id="btn-mode-classic" class="primary-btn" type="button">Classic (5 Rounds)</button>
+            <button id="btn-mode-daily" class="secondary-btn" type="button">Daily Challenge</button>
+            <button id="btn-mode-2p" class="secondary-btn" type="button">2-Player Pass & Play</button>
+          </div>
+          <div class="cat-picker">
+            <label for="cat-select">Or Play By Category:</label>
+            <div class="cat-row">
+              <select id="cat-select"></select>
+              <button id="btn-mode-cat" class="secondary-btn" type="button">Play Category</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="overlay-pause" class="overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+        <div class="overlay-card">
+          <h2 id="pause-title">PAUSED</h2>
+          <p class="overlay-desc">Ready when you are.</p>
+          <div class="mode-grid">
+            <button id="btn-resume" class="primary-btn" type="button">Resume</button>
+            <button id="btn-pause-menu" class="secondary-btn" type="button">Main Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div id="overlay-end" class="overlay" role="dialog" aria-modal="true" aria-labelledby="end-title">
+        <div class="overlay-card">
+          <span class="pill-tag success">MATCH COMPLETE</span>
+          <h2 id="end-title">FINAL SCORE</h2>
+          <p id="end-summary" class="overlay-desc">You scored 0 points!</p>
+          <div class="mode-grid">
+            <button id="btn-play-again" class="primary-btn" type="button">Play Again</button>
+            <button id="btn-end-menu" class="secondary-btn" type="button">Main Menu</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

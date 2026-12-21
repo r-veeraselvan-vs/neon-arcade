@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-WHTCGV25');</script>
+  <!-- End Google Tag Manager -->
+  <title>Bolt Sort – Neon Puzzle | Play Free on Neon Arcade</title>
+  <meta name="description" content="Play Bolt Sort free on Neon Arcade! Unscrew glowing neon bolts from layered plates, fill matching collector boxes, and solve 60+ handcrafted puzzle levels." />
+  <link rel="canonical" href="https://playneonarcade.in/games/bolt-sort/" />
+  <meta property="og:title" content="Bolt Sort – Neon Plate Puzzle | Neon Arcade" />
+  <meta property="og:description" content="Unscrew neon bolts in order, free layered plates, and fill matching boxes across 60 levels and Daily challenges." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://playneonarcade.in/games/bolt-sort/" />
+  <meta property="og:image" content="https://playneonarcade.in/assets/images/bolt-sort.webp" />
+  <meta name="theme-color" content="#050816" />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Bolt Sort",
+    "url": "https://playneonarcade.in/games/bolt-sort/",
+    "genre": "Puzzle",
+    "gamePlatform": "Web Browser",
+    "applicationCategory": "Game",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "publisher": {
+      "@type": "Organization",
+      "name": "Neon Arcade",
+      "url": "https://playneonarcade.in/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WHTCGV25"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-group">
+        <a href="../../index.html" class="back-link" aria-label="Back to Neon Arcade">← Arcade</a>
+        <div class="title-wrap">
+          <h1>BOLT SORT</h1>
+          <span class="subtitle" id="mode-badge">LEVEL 1 / 60</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btn-levels" class="icon-btn" type="button" title="Select Level">Levels</button>
+        <button id="btn-daily" class="icon-btn" type="button" title="Daily Challenge">Daily</button>
+        <button id="btn-sound" class="icon-btn" type="button" aria-pressed="true" title="Toggle Sound">🔊 Sound</button>
+        <button id="btn-pause" class="icon-btn" type="button" title="Pause Game">⏸ Pause</button>
+        <button id="btn-restart" class="icon-btn" type="button" title="Restart Level">↻</button>
+      </div>
+    </header>
+
+    <section class="hud-strip" aria-label="Game Status">
+      <div class="hud-card">
+        <span class="hud-label">LEVEL</span>
+        <strong class="hud-value" id="hud-level">1</strong>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">BOLTS LEFT</span>
+        <strong class="hud-value" id="hud-bolts">0</strong>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">MOVES</span>
+        <strong class="hud-value" id="hud-moves">0</strong>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">STARS</span>
+        <strong class="hud-value" id="hud-stars">★ 0</strong>
+      </div>
+    </section>
+
+    <main class="stage-wrap">
+      <div class="canvas-frame">
+        <canvas id="game-canvas" width="520" height="640" aria-label="Bolt Sort Puzzle Board"></canvas>
+
+        <!-- Start / Menu Overlay -->
+        <div id="overlay-menu" class="overlay active" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+          <div class="overlay-card">
+            <span class="pill-tag">NEON PUZZLE</span>
+            <h2 id="menu-title">BOLT SORT</h2>
+            <p class="overlay-desc">Unscrew glowing bolts from layered neon plates, fill matching collector boxes, and keep your holding tray from overflowing.</p>
+            <div class="menu-stats">
+              <div><span>Unlocked</span><strong id="menu-unlocked">Level 1 / 60</strong></div>
+              <div><span>Total Stars</span><strong id="menu-stars">★ 0</strong></div>
+            </div>
+            <div class="overlay-buttons">
+              <button id="btn-play" class="primary-btn" type="button">Play Level <span id="play-lvl-num">1</span></button>
+              <button id="btn-menu-daily" class="secondary-btn" type="button">Daily Challenge</button>
+              <button id="btn-menu-levels" class="secondary-btn" type="button">All 60 Levels</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Level Select Overlay -->
+        <div id="overlay-levels" class="overlay" role="dialog" aria-modal="true" aria-labelledby="levels-title">
+          <div class="overlay-card wide">
+            <div class="overlay-head">
+              <h2 id="levels-title">SELECT LEVEL (1–60)</h2>
+              <button id="btn-close-levels" class="icon-btn" type="button">✕</button>
+            </div>
+            <div id="levels-grid" class="levels-grid"></div>
+          </div>
+        </div>
+
+        <!-- Pause Overlay -->
+        <div id="overlay-pause" class="overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+          <div class="overlay-card">
+            <h2 id="pause-title">PAUSED</h2>
+            <p class="overlay-desc">Take a breather. Your current puzzle progress is waiting.</p>
+            <div class="overlay-buttons">
+              <button id="btn-resume" class="primary-btn" type="button">Resume</button>
+              <button id="btn-pause-restart" class="secondary-btn" type="button">Restart Level</button>
+              <button id="btn-pause-menu" class="secondary-btn" type="button">Main Menu</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Win Overlay -->
+        <div id="overlay-win" class="overlay" role="dialog" aria-modal="true" aria-labelledby="win-title">
+          <div class="overlay-card">
+            <span class="pill-tag success">BOARD CLEARED!</span>
+            <h2 id="win-title">LEVEL COMPLETE</h2>
+            <div id="win-stars" class="win-stars" aria-label="Stars earned">★★★</div>
+            <p id="win-summary" class="overlay-desc">Cleared in 12 moves.</p>
+            <div class="overlay-buttons">
+              <button id="btn-next-level" class="primary-btn" type="button">Next Level →</button>
+              <button id="btn-replay-level" class="secondary-btn" type="button">Replay</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lose Overlay -->
+        <div id="overlay-lose" class="overlay" role="dialog" aria-modal="true" aria-labelledby="lose-title">
+          <div class="overlay-card">
+            <span class="pill-tag danger">TRAY FULL!</span>
+            <h2 id="lose-title">OUT OF SLOTS</h2>
+            <p class="overlay-desc">All holding tray slots filled up before matching boxes were completed.</p>
+            <div class="overlay-buttons">
+              <button id="btn-lose-undo" class="primary-btn" type="button">Undo Last Move</button>
+              <button id="btn-lose-retry" class="secondary-btn" type="button">Retry Level</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="powerup-bar" aria-label="Power-ups">
+        <button id="btn-undo" class="power-btn" type="button">
+          <span class="p-icon">↩</span>
+          <span class="p-label">Undo</span>
+          <span class="p-count" id="count-undo">3</span>
+        </button>
+        <button id="btn-extra-slot" class="power-btn" type="button">
+          <span class="p-icon">＋</span>
+          <span class="p-label">Extra Slot</span>
+          <span class="p-count" id="count-extra">2</span>
+        </button>
+        <button id="btn-shuffle" class="power-btn" type="button">
+          <span class="p-icon">🔀</span>
+          <span class="p-label">Shuffle</span>
+          <span class="p-count" id="count-shuffle">2</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
