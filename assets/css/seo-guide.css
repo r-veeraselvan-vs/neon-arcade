@@ -4,8 +4,10 @@
   max-width: 1120px;
   margin: 24px auto 0;
   padding: 28px 20px 44px;
-  color: #cbd5e1;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #476775;
+  background: #83F5DF;
+  border-radius: 20px 20px 0 0;
+  font-family: 'Nunito', 'Inter', system-ui, -apple-system, sans-serif;
   line-height: 1.65;
 }
 
@@ -15,12 +17,13 @@
   align-items: center;
   gap: 8px;
   font-size: 0.85rem;
-  color: #94a3b8;
+  color: #476775;
   margin-bottom: 14px;
 }
 
 .neon-seo-breadcrumb a {
-  color: #35D6E8;
+  color: #007FA3;
+  font-weight: 700;
   text-decoration: none;
 }
 
@@ -29,9 +32,10 @@
 }
 
 .neon-seo-hero {
-  background: #111827;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
+  background: #FFFFFF;
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0, 59, 80, 0.10);
   padding: 24px;
   margin-bottom: 20px;
 }
@@ -39,14 +43,14 @@
 .neon-seo-hero h1 {
   margin: 0 0 10px;
   font-size: clamp(1.45rem, 2.8vw, 2rem);
-  color: #F5F7FA;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #003B50;
+  font-family: 'Nunito', 'Inter', sans-serif;
 }
 
 .neon-seo-hero p {
   margin: 0;
   font-size: 0.98rem;
-  color: #cbd5e1;
+  color: #476775;
 }
 
 .neon-seo-grid {
@@ -57,7 +61,9 @@
 }
 
 .neon-seo-card {
-  background: #111827;
+  background: #FFFFFF;
+  color: #476775;
+  box-shadow: 0 6px 18px rgba(0, 59, 80, 0.10);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 14px;
   padding: 18px 20px;
