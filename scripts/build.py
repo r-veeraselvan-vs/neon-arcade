@@ -150,7 +150,7 @@ def chrome_end(prefix):
     <span>Play. Compete. Repeat.</span>
   </div>
 </footer>
-<script defer src="{prefix}js/portal.js?v=20261221d"></script>'''
+<script defer src="{prefix}js/portal.js?v=20261221e"></script>'''
 
 
 def build_homepage():
@@ -201,7 +201,7 @@ def build_homepage():
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <link rel="preconnect" href="https://www.googletagmanager.com">
 {GTM_HEAD}
-  <meta name="theme-color" content="#83F5DF">
+  <meta name="theme-color" content="#050816">
   <title>NEON ARCADE — Play {len(GAMES)} Free Online HTML5 Browser Games</title>
   <meta name="description" content="Play {len(GAMES)} free online HTML5 browser games on NEON ARCADE! Instant Action, Puzzle, Racing, Strategy, and Arcade games on desktop and mobile with zero downloads.">
   <link rel="canonical" href="{DOMAIN}/">
@@ -212,7 +212,7 @@ def build_homepage():
   <meta property="og:site_name" content="Play Neon Arcade">
   <meta property="og:image" content="{DOMAIN}/assets/images/neon-drop.webp">
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
-  <link rel="stylesheet" href="css/portal.css?v=20261221d">
+  <link rel="stylesheet" href="css/portal.css?v=20261221e">
   <script type="application/ld+json">
   {{
     "@context": "https://schema.org",
@@ -290,7 +290,7 @@ def build_categories():
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <link rel="preconnect" href="https://www.googletagmanager.com">
 {GTM_HEAD}
-  <meta name="theme-color" content="#83F5DF">
+  <meta name="theme-color" content="#050816">
   <title>Game Categories – Play Free Online HTML5 Games | NEON ARCADE</title>
   <meta name="description" content="Browse all 7 game categories on NEON ARCADE with {len(GAMES)} free HTML5 browser games across Arcade, Action, Puzzle, Adventure, Racing, Strategy, and Casual.">
   <link rel="canonical" href="{DOMAIN}/categories/">
@@ -300,7 +300,7 @@ def build_categories():
   <meta property="og:url" content="{DOMAIN}/categories/">
   <meta property="og:image" content="{DOMAIN}/assets/images/neon-drop.webp">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
-  <link rel="stylesheet" href="../css/portal.css?v=20261221d">
+  <link rel="stylesheet" href="../css/portal.css?v=20261221e">
 </head>
 <body>
 {GTM_BODY}
@@ -328,7 +328,7 @@ def build_categories():
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <link rel="preconnect" href="https://www.googletagmanager.com">
 {GTM_HEAD}
-  <meta name="theme-color" content="#83F5DF">
+  <meta name="theme-color" content="#050816">
   <title>{name} Games – Play Free Online | NEON ARCADE</title>
   <meta name="description" content="{html.escape(desc)}">
   <link rel="canonical" href="{DOMAIN}/categories/{slug}/">
@@ -338,7 +338,7 @@ def build_categories():
   <meta property="og:url" content="{DOMAIN}/categories/{slug}/">
   <meta property="og:image" content="{DOMAIN}/assets/images/neon-drop.webp">
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg">
-  <link rel="stylesheet" href="../../css/portal.css?v=20261221d">
+  <link rel="stylesheet" href="../../css/portal.css?v=20261221e">
   <script type="application/ld+json">
   {{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{{"@type":"ListItem","position":1,"name":"Home","item":"{DOMAIN}/"}},{{"@type":"ListItem","position":2,"name":"Categories","item":"{DOMAIN}/categories/"}},{{"@type":"ListItem","position":3,"name":"{name} Games","item":"{DOMAIN}/categories/{slug}/"}}]}}
   </script>

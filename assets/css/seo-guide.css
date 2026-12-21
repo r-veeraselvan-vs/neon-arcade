@@ -4,9 +4,8 @@
   max-width: 1120px;
   margin: 24px auto 0;
   padding: 28px 20px 44px;
-  color: #476775;
-  background: #83F5DF;
-  border-radius: 20px 20px 0 0;
+  color: #cbd5e1;
+  background: transparent;
   font-family: 'Nunito', 'Inter', system-ui, -apple-system, sans-serif;
   line-height: 1.65;
 }
@@ -17,12 +16,12 @@
   align-items: center;
   gap: 8px;
   font-size: 0.85rem;
-  color: #476775;
+  color: #94a3b8;
   margin-bottom: 14px;
 }
 
 .neon-seo-breadcrumb a {
-  color: #007FA3;
+  color: #00f3ff;
   font-weight: 700;
   text-decoration: none;
 }
@@ -32,10 +31,10 @@
 }
 
 .neon-seo-hero {
-  background: #FFFFFF;
-  border: none;
+  background: rgba(11, 17, 42, 0.88);
+  border: 1px solid rgba(0, 243, 255, 0.25);
   border-radius: 16px;
-  box-shadow: 0 6px 18px rgba(0, 59, 80, 0.10);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   padding: 24px;
   margin-bottom: 20px;
 }
@@ -43,14 +42,14 @@
 .neon-seo-hero h1 {
   margin: 0 0 10px;
   font-size: clamp(1.45rem, 2.8vw, 2rem);
-  color: #003B50;
+  color: #f8fafc;
   font-family: 'Nunito', 'Inter', sans-serif;
 }
 
 .neon-seo-hero p {
   margin: 0;
   font-size: 0.98rem;
-  color: #476775;
+  color: #cbd5e1;
 }
 
 .neon-seo-grid {
@@ -61,9 +60,9 @@
 }
 
 .neon-seo-card {
-  background: #FFFFFF;
-  color: #476775;
-  box-shadow: 0 6px 18px rgba(0, 59, 80, 0.10);
+  background: rgba(11, 17, 42, 0.82);
+  color: #cbd5e1;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 14px;
   padding: 18px 20px;
@@ -72,7 +71,7 @@
 .neon-seo-card h2 {
   margin: 0 0 10px;
   font-size: 1.08rem;
-  color: #007FA3;
+  color: #00f3ff;
 }
 
 .neon-seo-card ul {
@@ -81,13 +80,13 @@
   display: grid;
   gap: 6px;
   font-size: 0.92rem;
-  color: #476775;
+  color: #cbd5e1;
 }
 
 .neon-seo-faq {
-  background: #FFFFFF;
-  box-shadow: 0 6px 18px rgba(0, 59, 80, 0.10);
-  border: none;
+  background: rgba(11, 17, 42, 0.82);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 14px;
   padding: 18px 20px;
   margin-bottom: 20px;
@@ -96,11 +95,11 @@
 .neon-seo-faq h2 {
   margin: 0 0 12px;
   font-size: 1.12rem;
-  color: #007FA3;
+  color: #00f3ff;
 }
 
 .neon-seo-faq-item {
-  border-top: 1px solid #E2F7F2;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding: 10px 0;
 }
 
@@ -111,19 +110,19 @@
 .neon-seo-faq-item h3 {
   margin: 0 0 4px;
   font-size: 0.96rem;
-  color: #003B50;
+  color: #f8fafc;
 }
 
 .neon-seo-faq-item p {
   margin: 0;
   font-size: 0.9rem;
-  color: #476775;
+  color: #94a3b8;
 }
 
 .neon-seo-related h2 {
   margin: 0 0 12px;
   font-size: 1.12rem;
-  color: #003B50;
+  color: #00f3ff;
 }
 
 .neon-seo-related-grid {
@@ -138,16 +137,16 @@
   gap: 12px;
   padding: 10px 12px;
   border-radius: 14px;
-  background: #FFFFFF;
-  box-shadow: 0 4px 12px rgba(0, 59, 80, 0.10);
-  border: none;
-  color: #003B50;
+  background: rgba(11, 17, 42, 0.88);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(0, 243, 255, 0.22);
+  color: #f8fafc;
   text-decoration: none;
-  transition: box-shadow 0.15s ease, transform 0.15s ease;
+  transition: border-color 0.15s ease, transform 0.15s ease;
 }
 
 .neon-seo-rel-link:hover {
-  box-shadow: 0 10px 22px rgba(0, 59, 80, 0.18);
+  border-color: #00f3ff;
   transform: translateY(-2px);
 }
 
@@ -162,10 +161,10 @@
 .neon-seo-rel-meta strong {
   display: block;
   font-size: 0.9rem;
-  color: #003B50;
+  color: #f8fafc;
 }
 
 .neon-seo-rel-meta span {
   font-size: 0.78rem;
-  color: #476775;
+  color: #94a3b8;
 }

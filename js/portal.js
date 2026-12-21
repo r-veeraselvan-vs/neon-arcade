@@ -113,7 +113,7 @@
         ? hits
             .map(
               (g) =>
-                `<a class="search-pop-item" href="${g.href}"><img src="${g.thumb}" alt="${g.title}" width="46" height="46" loading="lazy"><div><strong style="color:#003B50;">${g.title}</strong><div style="font-size:0.72rem;color:#476775;">${g.category}</div></div></a>`
+                `<a class="search-pop-item" href="${g.href}"><img src="${g.thumb}" alt="${g.title}" width="46" height="46" loading="lazy"><div><strong style="color:#f1f5f9;">${g.title}</strong><div style="font-size:0.72rem;color:#94a3b8;">${g.category}</div></div></a>`
             )
             .join('')
         : '<div class="search-pop-item"><span>No games matched your search.</span></div>';
