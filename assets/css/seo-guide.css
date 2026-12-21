@@ -72,7 +72,7 @@
 .neon-seo-card h2 {
   margin: 0 0 10px;
   font-size: 1.08rem;
-  color: #00f3ff;
+  color: #007FA3;
 }
 
 .neon-seo-card ul {
@@ -81,11 +81,13 @@
   display: grid;
   gap: 6px;
   font-size: 0.92rem;
+  color: #476775;
 }
 
 .neon-seo-faq {
-  background: rgba(11, 17, 42, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(0, 59, 80, 0.10);
+  border: none;
   border-radius: 14px;
   padding: 18px 20px;
   margin-bottom: 20px;
@@ -94,11 +96,11 @@
 .neon-seo-faq h2 {
   margin: 0 0 12px;
   font-size: 1.12rem;
-  color: #00f3ff;
+  color: #007FA3;
 }
 
 .neon-seo-faq-item {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid #E2F7F2;
   padding: 10px 0;
 }
 
@@ -109,19 +111,19 @@
 .neon-seo-faq-item h3 {
   margin: 0 0 4px;
   font-size: 0.96rem;
-  color: #f8fafc;
+  color: #003B50;
 }
 
 .neon-seo-faq-item p {
   margin: 0;
   font-size: 0.9rem;
-  color: #94a3b8;
+  color: #476775;
 }
 
 .neon-seo-related h2 {
   margin: 0 0 12px;
   font-size: 1.12rem;
-  color: #00f3ff;
+  color: #003B50;
 }
 
 .neon-seo-related-grid {
@@ -135,16 +137,17 @@
   align-items: center;
   gap: 12px;
   padding: 10px 12px;
-  border-radius: 12px;
-  background: rgba(11, 17, 42, 0.88);
-  border: 1px solid rgba(0, 243, 255, 0.22);
-  color: #f8fafc;
+  border-radius: 14px;
+  background: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(0, 59, 80, 0.10);
+  border: none;
+  color: #003B50;
   text-decoration: none;
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
 }
 
 .neon-seo-rel-link:hover {
-  border-color: #00f3ff;
+  box-shadow: 0 10px 22px rgba(0, 59, 80, 0.18);
   transform: translateY(-2px);
 }
 
@@ -152,16 +155,17 @@
   width: 72px;
   height: 41px;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: 8px;
   flex-shrink: 0;
 }
 
 .neon-seo-rel-meta strong {
   display: block;
   font-size: 0.9rem;
+  color: #003B50;
 }
 
 .neon-seo-rel-meta span {
   font-size: 0.78rem;
-  color: #94a3b8;
+  color: #476775;
 }
