@@ -286,8 +286,18 @@
       starsMap = safeJsonParse(localStorage.getItem(STORAGE_KEYS.stars), {});
       const h = parseInt(localStorage.getItem(STORAGE_KEYS.hints) || '3', 10);
       if (!Number.isNaN(h) && h >= 0) hintsLeft = h;
+      const migrated = localStorage.getItem('neonArrowEscape_themeMigratedV2');
       const t = localStorage.getItem(STORAGE_KEYS.theme);
-      if (t && THEMES[t]) themeKey = t;
+      if (!migrated) {
+        localStorage.setItem('neonArrowEscape_themeMigratedV2', '1');
+        if (t === 'classic') {
+          localStorage.setItem(STORAGE_KEYS.theme, 'neon');
+        } else if (t && THEMES[t]) {
+          themeKey = t;
+        }
+      } else if (t && THEMES[t]) {
+        themeKey = t;
+      }
     } catch (_) {}
 
     function saveData() {
