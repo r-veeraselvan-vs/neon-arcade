@@ -83,6 +83,7 @@ html, body {
 }
 
 .nae-phone-shell.is-dark-shell {
+  --col-bg: #0B112B;
   background: #0B112B;
   color: #F8FAFC;
   --pill-bg: #162044;
@@ -288,6 +289,7 @@ html, body {
 .nae-stack { display: flex; flex-direction: column; gap: 8px; }
 .nae-cta {
   min-height: 44px;
+  padding: 0 18px;
   border-radius: 999px;
   border: none;
   background: var(--blue);
@@ -298,6 +300,7 @@ html, body {
 }
 .nae-cta-sec {
   min-height: 42px;
+  padding: 0 18px;
   border-radius: 999px;
   border: none;
   background: var(--pill-bg);

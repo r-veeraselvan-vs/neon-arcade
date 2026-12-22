@@ -469,11 +469,14 @@
       els.hintCnt.textContent = String(hintsLeft);
       els.hintBtn.disabled = state.screen !== 'playing' || hintsLeft <= 0;
 
-      const arrows = els.livesRow.querySelectorAll('.nae-life-arrow');
-      arrows.forEach((a, idx) => {
-        a.classList.toggle('is-lost', state.mode !== 'relax' && idx >= state.lives);
-      });
-      els.livesRow.style.opacity = state.mode === 'relax' ? '0.45' : '1';
+      if (state.mode === 'relax') {
+        els.livesRow.innerHTML = '<span class="nae-life-arrow" style="color:var(--blue);font-size:1.05rem;">&infin;</span>';
+      } else {
+        els.livesRow.innerHTML = [0, 1, 2]
+          .map((idx) => `<span class="nae-life-arrow${idx >= state.lives ? ' is-lost' : ''}">&#9650;</span>`)
+          .join('');
+      }
+      els.livesRow.style.opacity = '1';
     }
 
     function startLevel(num, mode) {
