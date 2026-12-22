@@ -1,9 +1,9 @@
 :root {
   --page-bg: #050816;
-  --col-bg: #FFFFFF;
-  --pill-bg: #F1F5F9;
-  --col-text: #111827;
-  --col-muted: #64748B;
+  --col-bg: #0B112B;
+  --pill-bg: #162044;
+  --col-text: #F8FAFC;
+  --col-muted: #94A3B8;
   --green: #22C55E;
   --orange: #F97316;
   --red: #EF4444;
@@ -89,6 +89,17 @@ html, body {
   --pill-bg: #162044;
   --col-text: #F8FAFC;
   --col-muted: #94A3B8;
+  border: 1px solid rgba(0, 243, 255, 0.16);
+}
+
+.nae-phone-shell.is-light-shell {
+  --col-bg: #FFFFFF;
+  background: #FFFFFF;
+  color: #111827;
+  --pill-bg: #F1F5F9;
+  --col-text: #111827;
+  --col-muted: #64748B;
+  border: 1px solid rgba(15, 23, 42, 0.08);
 }
 
 /* Top HUD Row of Small Rounded Pills */
@@ -259,7 +270,7 @@ html, body {
 .nae-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(248, 250, 252, 0.92);
+  background: rgba(5, 8, 22, 0.9);
   backdrop-filter: blur(6px);
   display: none;
   align-items: center;
@@ -268,8 +279,8 @@ html, body {
   z-index: 15;
   overflow-y: auto;
 }
-.nae-phone-shell.is-dark-shell .nae-overlay {
-  background: rgba(5, 8, 22, 0.9);
+.nae-phone-shell.is-light-shell .nae-overlay {
+  background: rgba(248, 250, 252, 0.92);
 }
 .nae-overlay.active { display: flex; }
 

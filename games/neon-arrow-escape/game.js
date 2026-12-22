@@ -132,12 +132,16 @@
 
       let placed = false;
       for (const [dr, dc] of dirOrder) {
+        const br = hr - dr;
+        const bc = hc - dc;
+        const bk = `${br},${bc}`;
+        if (!validSet.has(bk) || occupied.has(bk)) continue;
         const desiredLen = 2 + Math.floor(rng() * Math.max(1, maxLen - 1));
-        const path = [[hr, hc]];
-        const pathSet = new Set([`${hr},${hc}`]);
-        let cr = hr;
-        let cc = hc;
-        for (let step = 0; step < desiredLen - 1; step++) {
+        const path = [[hr, hc], [br, bc]];
+        const pathSet = new Set([`${hr},${hc}`, bk]);
+        let cr = br;
+        let cc = bc;
+        for (let step = 0; step < desiredLen - 2; step++) {
           const nbrs = [];
           for (const [ndr, ndc] of DIRS) {
             const nr = cr + ndr;
@@ -275,7 +279,7 @@
     let unlocked = 1;
     let starsMap = {};
     let hintsLeft = 3;
-    let themeKey = 'classic';
+    let themeKey = 'neon';
     try {
       const u = parseInt(localStorage.getItem(STORAGE_KEYS.unlocked) || '1', 10);
       if (!Number.isNaN(u) && u >= 1 && u <= 200) unlocked = u;
@@ -439,8 +443,9 @@
     };
 
     function applyShellTheme() {
-      const th = THEMES[themeKey] || THEMES.classic;
+      const th = THEMES[themeKey] || THEMES.neon;
       shell.classList.toggle('is-dark-shell', Boolean(th.dark));
+      shell.classList.toggle('is-light-shell', !th.dark);
     }
 
     function showOverlay(ov) {
@@ -670,7 +675,7 @@
       }
 
       const W = 480;
-      const th = THEMES[themeKey] || THEMES.classic;
+      const th = THEMES[themeKey] || THEMES.neon;
       ctx.save();
       ctx.scale(targetW / W, targetH / W);
       ctx.fillStyle = th.bg;
@@ -698,9 +703,9 @@
         }
       }
 
-      // Thin crisp lines (~2-3px scaled with grid), sharp 90-deg corners
-      const strokeW = Math.max(1.5, Math.min(3.5, cellPx * 0.16));
-      const headSize = Math.max(4, strokeW * 2.3);
+      // Crisp neon lines scaled with grid, sharp 90-deg corners, coaxial intact arrowheads
+      const strokeW = Math.max(1.8, Math.min(3.5, cellPx * 0.16));
+      const headSize = Math.max(4.5, strokeW * 2.25);
 
       state.lines.forEach((ln, idx) => {
         if (ln.removed) return;
@@ -716,38 +721,41 @@
         ctx.strokeStyle = col;
         ctx.fillStyle = col;
         ctx.lineWidth = strokeW;
-        ctx.lineCap = 'butt';
+        ctx.lineCap = 'round';
         ctx.lineJoin = 'miter';
         if (th.glow) {
           ctx.shadowColor = col;
           ctx.shadowBlur = 10;
         }
 
-        ctx.beginPath();
-        pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
-        ctx.stroke();
-
-        // Compact solid triangle arrowhead
         const tip = pts[pts.length - 1];
         const [dr, dc] = ln.dir;
+        const prevPt = pts.length >= 2 ? pts[pts.length - 2] : null;
+        const segLen = prevPt ? Math.hypot(tip.x - prevPt.x, tip.y - prevPt.y) : 0;
+        const trim = segLen > headSize * 0.5 ? headSize * 0.3 : 0;
+
         ctx.beginPath();
-        if (dc === 1) {
-          ctx.moveTo(tip.x + headSize, tip.y);
-          ctx.lineTo(tip.x - headSize * 0.35, tip.y - headSize * 0.65);
-          ctx.lineTo(tip.x - headSize * 0.35, tip.y + headSize * 0.65);
-        } else if (dc === -1) {
-          ctx.moveTo(tip.x - headSize, tip.y);
-          ctx.lineTo(tip.x + headSize * 0.35, tip.y - headSize * 0.65);
-          ctx.lineTo(tip.x + headSize * 0.35, tip.y + headSize * 0.65);
-        } else if (dr === 1) {
-          ctx.moveTo(tip.x, tip.y + headSize);
-          ctx.lineTo(tip.x - headSize * 0.65, tip.y - headSize * 0.35);
-          ctx.lineTo(tip.x + headSize * 0.65, tip.y - headSize * 0.35);
-        } else {
-          ctx.moveTo(tip.x, tip.y - headSize);
-          ctx.lineTo(tip.x - headSize * 0.65, tip.y + headSize * 0.35);
-          ctx.lineTo(tip.x + headSize * 0.65, tip.y + headSize * 0.35);
-        }
+        pts.forEach((p, i) => {
+          if (i === 0) {
+            ctx.moveTo(p.x, p.y);
+          } else if (i === pts.length - 1 && trim > 0) {
+            ctx.lineTo(p.x - dc * trim, p.y - dr * trim);
+          } else {
+            ctx.lineTo(p.x, p.y);
+          }
+        });
+        ctx.stroke();
+
+        // Coaxial symmetric triangle arrowhead joined cleanly to the final segment
+        const tipX = tip.x + dc * (headSize * 0.72);
+        const tipY = tip.y + dr * (headSize * 0.72);
+        const baseX = tip.x - dc * (headSize * 0.42);
+        const baseY = tip.y - dr * (headSize * 0.42);
+        const wing = headSize * 0.62;
+        ctx.beginPath();
+        ctx.moveTo(tipX, tipY);
+        ctx.lineTo(baseX - dr * wing, baseY + dc * wing);
+        ctx.lineTo(baseX + dr * wing, baseY - dc * wing);
         ctx.closePath();
         ctx.fill();
 
