@@ -10,16 +10,16 @@
     dailyDone: 'neonArrowEscape_dailyDone',
   };
 
-  const SHAPES = ['square', 'heart', 'star', 'house', 'tree', 'cat'];
+  const SHAPES = ['square', 'rect', 'tree', 'heart', 'house', 'cat', 'star', 'blocks'];
   const DIRS = [[-1, 0], [1, 0], [0, -1], [0, 1]];
   const FIXED_DT = 1 / 60;
 
   const THEMES = {
-    cyan: { name: 'Neon Cyan', bg: '#050816', dot: 'rgba(0,243,255,0.18)', palette: ['#00f3ff', '#38bdf8', '#a855f7', '#ec4899', '#7dff6a'] },
-    magenta: { name: 'Magenta Pulse', bg: '#0c0518', dot: 'rgba(255,42,133,0.2)', palette: ['#ff2a85', '#f472b6', '#c084fc', '#00f3ff', '#ffd23f'] },
-    lime: { name: 'Reactor Lime', bg: '#04120c', dot: 'rgba(125,255,106,0.18)', palette: ['#7dff6a', '#22c55e', '#00f3ff', '#a3e635', '#ffd23f'] },
-    gold: { name: 'Solar Gold', bg: '#120d04', dot: 'rgba(255,210,63,0.18)', palette: ['#ffd23f', '#f59e0b', '#fb7185', '#00f3ff', '#c084fc'] },
-    classic: { name: 'Classic Light', bg: '#f8fafc', dot: 'rgba(15,23,42,0.16)', palette: ['#0f172a', '#2563eb', '#db2777', '#059669', '#d97706'] },
+    classic: { name: 'Classic', dark: false, bg: '#FFFFFF', dot: 'rgba(26,31,54,0.16)', line: '#111827', red: '#EF4444', glow: false },
+    neon: { name: 'Neon', dark: true, bg: '#050816', dot: 'rgba(0,243,255,0.18)', line: '#00F3FF', red: '#FF2A85', glow: true },
+    blue: { name: 'Blue', dark: false, bg: '#EFF6FF', dot: 'rgba(37,99,235,0.18)', line: '#1E3A8A', red: '#EF4444', glow: false },
+    green: { name: 'Green', dark: false, bg: '#ECFDF5', dot: 'rgba(5,150,105,0.18)', line: '#065F46', red: '#EF4444', glow: false },
+    dark: { name: 'Dark', dark: true, bg: '#0F172A', dot: 'rgba(148,163,184,0.2)', line: '#F8FAFC', red: '#FB7185', glow: false },
   };
 
   function createRng(seed) {
@@ -48,48 +48,54 @@
     if (shape === 'square') return true;
     const nx = ((c + 0.5) / size) * 2 - 1;
     const ny = ((r + 0.5) / size) * 2 - 1;
+    if (shape === 'rect') return Math.abs(ny) <= 0.72;
     if (shape === 'heart') {
-      const x = nx * 1.15;
-      const y = -ny * 1.15 + 0.1;
-      return Math.pow(x * x + y * y - 0.72, 3) - x * x * Math.pow(y, 3) <= 0;
+      const x = nx * 1.12;
+      const y = -ny * 1.12 + 0.08;
+      return Math.pow(x * x + y * y - 0.74, 3) - x * x * Math.pow(y, 3) <= 0;
     }
     if (shape === 'star') {
       const ang = Math.atan2(ny, nx) + Math.PI / 2;
-      const rad = Math.hypot(nx, ny);
-      return rad <= 0.52 + 0.42 * Math.cos(5 * ang);
+      return Math.hypot(nx, ny) <= 0.54 + 0.4 * Math.cos(5 * ang);
     }
     if (shape === 'house') {
       if (ny < -0.1) return Math.abs(nx) <= (ny + 0.95) * 1.05;
       return Math.abs(nx) <= 0.76 && ny <= 0.88;
     }
     if (shape === 'tree') {
-      if (ny > 0.48) return Math.abs(nx) <= 0.22;
-      if (ny > 0.0) return Math.abs(nx) <= 0.85 * ((ny + 0.35) / 0.85);
+      if (ny > 0.52) return Math.abs(nx) <= 0.22;
+      if (ny > 0) return Math.abs(nx) <= 0.86 * ((ny + 0.35) / 0.85);
       return Math.abs(nx) <= 0.65 * ((ny + 0.95) / 0.95);
     }
     if (shape === 'cat') {
-      if (Math.hypot(nx, ny + 0.25) <= 0.52) return true;
+      if (Math.hypot(nx, ny + 0.24) <= 0.52) return true;
       if (ny >= -0.88 && ny <= -0.35 && (Math.abs(nx + 0.35) <= 0.22 || Math.abs(nx - 0.35) <= 0.22)) return true;
       return Math.abs(nx) <= 0.58 && ny >= 0.12 && ny <= 0.86;
     }
-    return true;
-  }
-
-  function isRayClear(hr, hc, dr, dc, size, occupiedSet, ownSet) {
-    let r = hr + dr;
-    let c = hc + dc;
-    while (r >= 0 && r < size && c >= 0 && c < size) {
-      const key = `${r},${c}`;
-      if (ownSet.has(key) || occupiedSet.has(key)) return false;
-      r += dr;
-      c += dc;
+    if (shape === 'blocks') {
+      const mid = Math.floor(size / 2);
+      return r !== mid && c !== mid;
     }
     return true;
   }
 
+  function distanceToBlocker(hr, hc, dr, dc, size, occupiedSet, ownSet) {
+    let r = hr + dr;
+    let c = hc + dc;
+    let dist = 1;
+    while (r >= 0 && r < size && c >= 0 && c < size) {
+      const k = `${r},${c}`;
+      if (ownSet.has(k) || occupiedSet.has(k)) return dist;
+      r += dr;
+      c += dc;
+      dist++;
+    }
+    return Infinity;
+  }
+
   function generateArrowLevel(levelNum, customSeed) {
-    const size = Math.min(20, 6 + Math.floor((levelNum - 1) / 10));
-    let shape = levelNum <= 5 ? 'square' : SHAPES[(levelNum - 1) % SHAPES.length];
+    const size = Math.min(30, 6 + Math.floor(((levelNum - 1) / 199) * 24));
+    let shape = levelNum <= 3 ? 'square' : SHAPES[(levelNum - 1) % SHAPES.length];
     const seed = customSeed !== undefined ? customSeed >>> 0 : Math.imul(levelNum, 2654435761) >>> 0;
     const rng = createRng(seed);
 
@@ -99,7 +105,7 @@
         if (isInShape(r, c, size, shape)) validCells.push([r, c]);
       }
     }
-    if (validCells.length < 16) {
+    if (validCells.length < 20) {
       shape = 'square';
       validCells = [];
       for (let r = 0; r < size; r++) {
@@ -107,14 +113,12 @@
       }
     }
     const validSet = new Set(validCells.map(([r, c]) => `${r},${c}`));
-    const targetLines = Math.min(Math.floor(validCells.length / 3), 5 + Math.floor(levelNum / 3));
-    const maxLen = Math.min(30, 4 + Math.floor(levelNum / 8));
+    const maxLen = Math.min(30, 5 + Math.floor(levelNum / 6));
     const occupied = new Set();
     const linesRev = [];
 
-    let attempts = 0;
-    while (linesRev.length < targetLines && attempts < targetLines * 30) {
-      attempts++;
+    let stagnant = 0;
+    while (occupied.size < validCells.length && stagnant < validCells.length * 6) {
       const free = validCells.filter(([r, c]) => !occupied.has(`${r},${c}`));
       if (free.length < 2) break;
       const [hr, hc] = free[Math.floor(rng() * free.length)];
@@ -126,6 +130,7 @@
         dirOrder[j] = tmp;
       }
 
+      let placed = false;
       for (const [dr, dc] of dirOrder) {
         const desiredLen = 2 + Math.floor(rng() * Math.max(1, maxLen - 1));
         const path = [[hr, hc]];
@@ -139,9 +144,7 @@
             const nc = cc + ndc;
             const k = `${nr},${nc}`;
             if (!validSet.has(k) || occupied.has(k) || pathSet.has(k)) continue;
-            let onRay = false;
-            if (dr !== 0 && nc === hc && (nr - hr) * dr > 0) onRay = true;
-            if (dc !== 0 && nr === hr && (nc - hc) * dc > 0) onRay = true;
+            const onRay = (dr !== 0 && nc === hc && (nr - hr) * dr > 0) || (dc !== 0 && nr === hr && (nc - hc) * dc > 0);
             if (!onRay) nbrs.push([nr, nc]);
           }
           if (!nbrs.length) break;
@@ -151,18 +154,21 @@
           cr = nr;
           cc = nc;
         }
-        if (path.length >= 2 && isRayClear(hr, hc, dr, dc, size, occupied, pathSet)) {
+        if (path.length >= 2 && distanceToBlocker(hr, hc, dr, dc, size, occupied, pathSet) === Infinity) {
           linesRev.push({ cells: path.slice().reverse(), dir: [dr, dc] });
           pathSet.forEach((k) => occupied.add(k));
+          placed = true;
+          stagnant = 0;
           break;
         }
       }
+      if (!placed) stagnant++;
     }
 
     return { level: levelNum, seed, size, shape, lines: linesRev.slice().reverse() };
   }
 
-  function isLineClear(line, allLines, size) {
+  function blockerDistForLine(line, allLines, size) {
     const ownSet = new Set(line.cells.map(([r, c]) => `${r},${c}`));
     const occSet = new Set();
     for (const ln of allLines) {
@@ -171,7 +177,11 @@
     }
     const [hr, hc] = line.cells[line.cells.length - 1];
     const [dr, dc] = line.dir;
-    return isRayClear(hr, hc, dr, dc, size, occSet, ownSet);
+    return distanceToBlocker(hr, hc, dr, dc, size, occSet, ownSet);
+  }
+
+  function isLineClear(line, allLines, size) {
+    return blockerDistForLine(line, allLines, size) === Infinity;
   }
 
   function solveArrowLevel(lvl) {
@@ -228,10 +238,10 @@
       const now = c.currentTime;
       const osc = c.createOscillator();
       const gain = c.createGain();
-      osc.type = type || 'triangle';
+      osc.type = type || 'sine';
       osc.frequency.setValueAtTime(freq, now);
       if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + dur);
-      gain.gain.setValueAtTime(vol || 0.08, now);
+      gain.gain.setValueAtTime(vol || 0.06, now);
       gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
       osc.connect(gain);
       gain.connect(c.destination);
@@ -248,18 +258,12 @@
         } catch (_) {}
         return enabled;
       },
-      tap: () => tone(520, 0.05, 'sine', 0.06),
-      slide: () => tone(420, 0.14, 'triangle', 0.08, 760),
-      whoosh: () => tone(780, 0.18, 'sine', 0.07, 1180),
-      bump: () => tone(170, 0.16, 'sawtooth', 0.08, 95),
-      lifeLost: () => tone(240, 0.22, 'sawtooth', 0.09, 110),
-      hint: () => tone(660, 0.16, 'sine', 0.08, 880),
-      click: () => tone(460, 0.04, 'triangle', 0.05),
-      win: () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => tone(f, 0.16, 'triangle', 0.09), i * 75)),
-      lose: () => {
-        tone(280, 0.2, 'sawtooth', 0.08, 150);
-        setTimeout(() => tone(160, 0.28, 'sawtooth', 0.08, 90), 140);
-      },
+      tap: () => tone(520, 0.05, 'sine', 0.05),
+      whoosh: () => tone(440, 0.16, 'triangle', 0.06, 920),
+      bump: () => tone(170, 0.15, 'sawtooth', 0.07, 95),
+      lifeLost: () => tone(230, 0.2, 'sawtooth', 0.08, 105),
+      win: () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => tone(f, 0.15, 'triangle', 0.08), i * 70)),
+      lose: () => tone(210, 0.25, 'sawtooth', 0.07, 95),
     };
   }
 
@@ -271,10 +275,10 @@
     let unlocked = 1;
     let starsMap = {};
     let hintsLeft = 3;
-    let themeKey = 'cyan';
+    let themeKey = 'classic';
     try {
       const u = parseInt(localStorage.getItem(STORAGE_KEYS.unlocked) || '1', 10);
-      if (!Number.isNaN(u) && u >= 1 && u <= 150) unlocked = u;
+      if (!Number.isNaN(u) && u >= 1 && u <= 200) unlocked = u;
       starsMap = safeJsonParse(localStorage.getItem(STORAGE_KEYS.stars), {});
       const h = parseInt(localStorage.getItem(STORAGE_KEYS.hints) || '3', 10);
       if (!Number.isNaN(h) && h >= 0) hintsLeft = h;
@@ -292,131 +296,127 @@
     }
 
     container.innerHTML = `
-      <div class="nae-shell">
-        <div class="nae-topbar">
-          <div class="nae-title">
-            <h2>NEON ARROW ESCAPE</h2>
-            <span class="nae-sub" id="nae-mode-lbl">LEVEL 1 / 150</span>
+      <div class="nae-phone-shell" id="nae-shell">
+        <div class="nae-hud-row">
+          <button type="button" class="nae-circle-btn" id="nae-btn-back" aria-label="Back to Menu">&lsaquo;</button>
+          <div class="nae-pill" id="nae-level-pill" role="button" tabindex="0" title="Select Level">
+            <span class="nae-pill-lbl" id="nae-mode-tag">Level</span>
+            <span class="nae-pill-val" id="nae-lvl-val">1</span>
           </div>
-          <div class="nae-actions">
-            <button type="button" class="nae-btn" id="nae-btn-levels">150 Levels</button>
-            <button type="button" class="nae-btn" id="nae-btn-fit" title="Fit board to screen">Fit</button>
-            <button type="button" class="nae-btn" id="nae-btn-sound" aria-pressed="true">🔊 Sound</button>
-            <button type="button" class="nae-btn" id="nae-btn-pause">⏸ Pause</button>
-            <button type="button" class="nae-btn" id="nae-btn-restart">↻</button>
-            <button type="button" class="nae-btn" id="nae-btn-exit">Exit</button>
+          <div class="nae-pill">
+            <div class="nae-lives-row" id="nae-lives-row" aria-label="Lives">
+              <span class="nae-life-arrow">&#9650;</span>
+              <span class="nae-life-arrow">&#9650;</span>
+              <span class="nae-life-arrow">&#9650;</span>
+            </div>
           </div>
+          <div class="nae-pill nae-prog-pill">
+            <div class="nae-prog-top"><span>Clear</span><span id="nae-prog-pct">0%</span></div>
+            <div class="nae-prog-track"><div class="nae-prog-fill" id="nae-prog-fill"></div></div>
+          </div>
+          <button type="button" class="nae-circle-btn" id="nae-btn-restart" aria-label="Restart Level">&#8635;</button>
         </div>
-        <div class="nae-hud">
-          <div class="nae-hud-card"><span class="nae-hud-lbl">LEVEL</span><span class="nae-hud-val" id="nae-lvl">1</span></div>
-          <div class="nae-hud-card"><span class="nae-hud-lbl">LIVES</span><span class="nae-hud-val" id="nae-lives">➤➤➤</span></div>
-          <div class="nae-hud-card"><span class="nae-hud-lbl">PROGRESS</span><span class="nae-hud-val" id="nae-prog">0%</span></div>
-          <div class="nae-hud-card"><span class="nae-hud-lbl">STARS</span><span class="nae-hud-val" id="nae-stars">★ 0</span></div>
-        </div>
-        <div class="nae-progress-bar"><div class="nae-progress-fill" id="nae-prog-fill"></div></div>
+
         <div class="nae-stage">
-          <canvas class="nae-canvas" id="nae-canvas" width="640" height="640" aria-label="Neon Arrow Escape Board"></canvas>
-          <div class="nae-overlay active" id="nae-ov-menu">
+          <canvas class="nae-canvas" id="nae-canvas" width="480" height="480" aria-label="Arrow Maze Board"></canvas>
+          <button type="button" class="nae-fit-btn" id="nae-btn-fit" hidden>Fit</button>
+
+          <div class="nae-overlay" id="nae-ov-menu">
             <div class="nae-card">
-              <h3>NEON ARROW ESCAPE</h3>
-              <p>Tap arrow-lines to slide them out of the maze without colliding into other lines across 150 shaped puzzles.</p>
+              <h3>Neon Arrow Escape</h3>
+              <p>Tap any arrow-line to slide it off the board. Avoid collisions across 200 dense mazes.</p>
               <div class="nae-stack">
-                <button type="button" class="nae-btn primary" id="nae-play">Play Level ${unlocked}</button>
-                <button type="button" class="nae-btn" id="nae-daily">Daily Puzzle (${getTodayKey()})</button>
-                <button type="button" class="nae-btn" id="nae-relax">Relax Mode (No Lives)</button>
-                <button type="button" class="nae-btn" id="nae-menu-levels">All 150 Levels</button>
+                <button type="button" class="nae-cta" id="nae-play">Play Level ${unlocked}</button>
+                <button type="button" class="nae-cta-sec" id="nae-daily">Daily Puzzle (${getTodayKey()})</button>
+                <button type="button" class="nae-cta-sec" id="nae-relax">Relax Mode (No Lives)</button>
+                <button type="button" class="nae-cta-sec" id="nae-open-levels">All 200 Levels</button>
+                <button type="button" class="nae-cta-sec" id="nae-btn-sound" aria-pressed="true">🔊 Sound: On</button>
               </div>
             </div>
           </div>
+
           <div class="nae-overlay" id="nae-ov-levels">
             <div class="nae-card">
-              <h3>SELECT LEVEL (1–150)</h3>
+              <h3>Select Level (1–200)</h3>
               <div class="nae-levels-grid" id="nae-levels-grid"></div>
-              <button type="button" class="nae-btn primary" id="nae-close-levels">Back</button>
+              <button type="button" class="nae-cta-sec" id="nae-close-levels">Back</button>
             </div>
           </div>
-          <div class="nae-overlay" id="nae-ov-pause">
+
+          <div class="nae-overlay" id="nae-ov-theme">
             <div class="nae-card">
-              <h3>PAUSED</h3>
-              <p>Take a breath—your grid is waiting.</p>
-              <div class="nae-stack">
-                <button type="button" class="nae-btn primary" id="nae-resume">Resume</button>
-                <button type="button" class="nae-btn" id="nae-pause-menu">Main Menu</button>
-              </div>
+              <h3>Board Theme</h3>
+              <div class="nae-theme-grid" id="nae-theme-grid"></div>
+              <button type="button" class="nae-cta-sec" id="nae-close-theme">Done</button>
             </div>
           </div>
+
           <div class="nae-overlay" id="nae-ov-win">
             <div class="nae-card">
-              <h3>MAZE CLEARED!</h3>
-              <div class="nae-stars" id="nae-win-stars">★★★</div>
-              <p id="nae-win-msg">All lines escaped cleanly!</p>
+              <h3>Level Complete</h3>
+              <div class="nae-stars" id="nae-win-stars">&#9733;&#9733;&#9733;</div>
+              <p id="nae-win-msg">Well done! Board 100% cleared.</p>
               <div class="nae-stack">
-                <button type="button" class="nae-btn primary" id="nae-next-lvl">Next Level →</button>
-                <button type="button" class="nae-btn" id="nae-win-replay">Replay</button>
+                <button type="button" class="nae-cta" id="nae-next-lvl">Next Level</button>
+                <button type="button" class="nae-cta-sec" id="nae-win-replay">Replay</button>
               </div>
             </div>
           </div>
+
           <div class="nae-overlay" id="nae-ov-lose">
             <div class="nae-card">
-              <h3>OUT OF LIVES</h3>
-              <p>Too many blocked collisions! Study the outer arrows and try again.</p>
+              <h3>Out of Lives</h3>
+              <p>A blocked arrow bounced back and cost your last life.</p>
               <div class="nae-stack">
-                <button type="button" class="nae-btn primary" id="nae-retry">Retry Level</button>
-                <button type="button" class="nae-btn" id="nae-lose-menu">Main Menu</button>
+                <button type="button" class="nae-cta" id="nae-retry">Retry</button>
+                <button type="button" class="nae-cta-sec" id="nae-lose-menu">Levels</button>
               </div>
             </div>
           </div>
         </div>
-        <div class="nae-bottom-bar">
-          <button type="button" class="nae-btn" id="nae-btn-hint">💡 Hint (<span id="nae-hint-cnt">${hintsLeft}</span>)</button>
-          <label style="font-size:0.8rem;font-weight:700;color:var(--muted);">Theme:
-            <select id="nae-theme-sel">
-              <option value="cyan">Neon Cyan</option>
-              <option value="magenta">Magenta Pulse</option>
-              <option value="lime">Reactor Lime</option>
-              <option value="gold">Solar Gold</option>
-              <option value="classic">Classic Light</option>
-            </select>
-          </label>
+
+        <div class="nae-bottom-dock">
+          <button type="button" class="nae-dock-btn" id="nae-btn-palette" aria-label="Change Theme">&#127912;</button>
+          <button type="button" class="nae-dock-btn" id="nae-btn-hint" aria-label="Hint">&#128161;<span class="nae-hint-badge" id="nae-hint-cnt">${hintsLeft}</span></button>
         </div>
       </div>
     `;
 
+    const shell = container.querySelector('#nae-shell');
     const canvas = container.querySelector('#nae-canvas');
     const ctx = canvas.getContext('2d');
     const els = {
-      modeLbl: container.querySelector('#nae-mode-lbl'),
-      lvl: container.querySelector('#nae-lvl'),
-      lives: container.querySelector('#nae-lives'),
-      prog: container.querySelector('#nae-prog'),
+      modeTag: container.querySelector('#nae-mode-tag'),
+      lvlVal: container.querySelector('#nae-lvl-val'),
+      livesRow: container.querySelector('#nae-lives-row'),
+      progPct: container.querySelector('#nae-prog-pct'),
       progFill: container.querySelector('#nae-prog-fill'),
-      stars: container.querySelector('#nae-stars'),
-      hintCnt: container.querySelector('#nae-hint-cnt'),
+      fitBtn: container.querySelector('#nae-btn-fit'),
       hintBtn: container.querySelector('#nae-btn-hint'),
-      themeSel: container.querySelector('#nae-theme-sel'),
+      hintCnt: container.querySelector('#nae-hint-cnt'),
       soundBtn: container.querySelector('#nae-btn-sound'),
       levelsGrid: container.querySelector('#nae-levels-grid'),
+      themeGrid: container.querySelector('#nae-theme-grid'),
       winStars: container.querySelector('#nae-win-stars'),
       winMsg: container.querySelector('#nae-win-msg'),
       nextBtn: container.querySelector('#nae-next-lvl'),
       ovMenu: container.querySelector('#nae-ov-menu'),
       ovLevels: container.querySelector('#nae-ov-levels'),
-      ovPause: container.querySelector('#nae-ov-pause'),
+      ovTheme: container.querySelector('#nae-ov-theme'),
       ovWin: container.querySelector('#nae-ov-win'),
       ovLose: container.querySelector('#nae-ov-lose'),
     };
-    els.themeSel.value = themeKey;
 
     let cachedLevels = null;
     fetch('levels.json')
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
-        if (Array.isArray(data) && data.length >= 150) cachedLevels = data;
+        if (Array.isArray(data) && data.length >= 200) cachedLevels = data;
       })
       .catch(() => {});
 
     let state = {
-      screen: 'menu', // menu | playing | paused | win | lose
+      screen: 'playing', // menu | playing | paused | win | lose
       mode: 'levels', // levels | daily | relax
       levelNum: unlocked,
       size: 6,
@@ -426,51 +426,54 @@
       clearedCells: 0,
       lives: 3,
       hintLineIdx: -1,
+      hintTimer: 0,
+      tutorialIdx: -1,
       focusLineIdx: -1,
       zoom: 1,
       panX: 0,
       panY: 0,
       shake: 0,
-      particles: [],
       confetti: [],
+      pulseT: 0,
       destroyed: false,
     };
 
+    function applyShellTheme() {
+      const th = THEMES[themeKey] || THEMES.classic;
+      shell.classList.toggle('is-dark-shell', Boolean(th.dark));
+    }
+
     function showOverlay(ov) {
-      [els.ovMenu, els.ovLevels, els.ovPause, els.ovWin, els.ovLose].forEach((el) => el.classList.toggle('active', el === ov));
+      [els.ovMenu, els.ovLevels, els.ovTheme, els.ovWin, els.ovLose].forEach((el) => el.classList.toggle('active', el === ov));
     }
 
     function syncSoundBtn() {
       const on = audio.isEnabled();
       els.soundBtn.setAttribute('aria-pressed', String(on));
-      els.soundBtn.textContent = on ? '🔊 Sound' : '🔇 Muted';
-    }
-
-    function totalStars() {
-      return Object.values(starsMap).reduce((s, v) => s + (Number(v) || 0), 0);
+      els.soundBtn.textContent = on ? '🔊 Sound: On' : '🔇 Sound: Muted';
     }
 
     function fitBoard() {
       state.zoom = 1;
       state.panX = 0;
       state.panY = 0;
+      els.fitBtn.hidden = true;
     }
 
     function updateHud() {
       const pct = state.totalCells > 0 ? Math.round((state.clearedCells / state.totalCells) * 100) : 0;
-      els.lvl.textContent = state.mode === 'daily' ? 'DAILY' : String(state.levelNum);
-      els.lives.textContent = state.mode === 'relax' ? '∞' : '➤'.repeat(Math.max(0, state.lives)) || '✕';
-      els.prog.textContent = `${pct}%`;
+      els.modeTag.textContent = state.mode === 'daily' ? 'Daily' : state.mode === 'relax' ? 'Relax' : 'Level';
+      els.lvlVal.textContent = String(state.levelNum);
+      els.progPct.textContent = `${pct}%`;
       els.progFill.style.width = `${pct}%`;
-      els.stars.textContent = `★ ${totalStars()}`;
       els.hintCnt.textContent = String(hintsLeft);
       els.hintBtn.disabled = state.screen !== 'playing' || hintsLeft <= 0;
-      els.modeLbl.textContent =
-        state.mode === 'daily'
-          ? `DAILY · ${state.shape.toUpperCase()}`
-          : state.mode === 'relax'
-          ? `RELAX · STAGE ${state.levelNum} (${state.size}×${state.size})`
-          : `LEVEL ${state.levelNum} / 150 · ${state.shape.toUpperCase()}`;
+
+      const arrows = els.livesRow.querySelectorAll('.nae-life-arrow');
+      arrows.forEach((a, idx) => {
+        a.classList.toggle('is-lost', state.mode !== 'relax' && idx >= state.lives);
+      });
+      els.livesRow.style.opacity = state.mode === 'relax' ? '0.45' : '1';
     }
 
     function startLevel(num, mode) {
@@ -478,34 +481,37 @@
       state.levelNum = num;
       let lvlData;
       if (state.mode === 'daily') {
-        lvlData = generateArrowLevel(18, dailySeedFromDate(getTodayKey()));
+        lvlData = generateArrowLevel(24, dailySeedFromDate(getTodayKey()));
       } else if (state.mode === 'levels' && cachedLevels && cachedLevels[num - 1]) {
         lvlData = cachedLevels[num - 1];
       } else {
         lvlData = generateArrowLevel(num);
       }
 
-      const pal = THEMES[themeKey].palette;
       state.size = lvlData.size;
       state.shape = lvlData.shape;
       state.lines = lvlData.lines.map((ln, idx) => ({
         id: idx,
         cells: ln.cells.map(([r, c]) => [r, c]),
         dir: ln.dir.slice(),
-        color: pal[idx % pal.length],
         removed: false,
         exiting: false,
-        exitProgress: 0,
-        bumpTimer: 0,
+        exitDist: 0,
+        bumpPhase: 0,
+        bumpMax: 0,
       }));
       state.totalCells = state.lines.reduce((s, ln) => s + ln.cells.length, 0);
       state.clearedCells = 0;
       state.lives = 3;
       state.hintLineIdx = -1;
+      state.hintTimer = 0;
       state.focusLineIdx = -1;
-      state.particles = [];
       state.confetti = [];
       state.screen = 'playing';
+      // Level 1 tutorial hand pointer on first free line
+      state.tutorialIdx = num === 1 && state.mode === 'levels'
+        ? state.lines.findIndex((ln) => isLineClear(ln, state.lines, state.size))
+        : -1;
       fitBoard();
       showOverlay(null);
       updateHud();
@@ -514,17 +520,21 @@
     function triggerLine(idx) {
       if (state.screen !== 'playing') return;
       const ln = state.lines[idx];
-      if (!ln || ln.removed || ln.exiting) return;
+      if (!ln || ln.removed || ln.exiting || ln.bumpPhase > 0) return;
 
       audio.tap();
-      if (isLineClear(ln, state.lines, state.size)) {
+      state.tutorialIdx = -1;
+      const blocker = blockerDistForLine(ln, state.lines, state.size);
+
+      if (blocker === Infinity) {
         ln.exiting = true;
-        ln.exitProgress = 0;
+        ln.exitDist = 0;
         state.hintLineIdx = -1;
-        audio.slide();
-        setTimeout(() => audio.whoosh(), 90);
+        state.hintTimer = 0;
+        audio.whoosh();
       } else {
-        ln.bumpTimer = 1;
+        ln.bumpPhase = 1;
+        ln.bumpMax = Math.max(0.35, blocker - 0.35);
         state.shake = 1;
         audio.bump();
         if (state.mode !== 'relax') {
@@ -547,7 +557,7 @@
       const stars = state.mode === 'relax' ? 3 : state.lives === 3 ? 3 : state.lives === 2 ? 2 : 1;
       if (state.mode === 'levels') {
         if ((starsMap[state.levelNum] || 0) < stars) starsMap[state.levelNum] = stars;
-        if (state.levelNum === unlocked && unlocked < 150) unlocked++;
+        if (state.levelNum === unlocked && unlocked < 200) unlocked++;
         if (state.levelNum % 3 === 0) hintsLeft = Math.min(9, hintsLeft + 1);
         saveData();
       } else if (state.mode === 'daily') {
@@ -555,202 +565,213 @@
           localStorage.setItem(STORAGE_KEYS.dailyDone, getTodayKey());
         } catch (_) {}
       }
-      const pal = THEMES[themeKey].palette;
       if (!reducedMotion) {
-        for (let i = 0; i < 42; i++) {
+        const cols = ['#EF4444', '#F59E0B', '#22C55E', '#2563EB', '#A855F7'];
+        for (let i = 0; i < 40; i++) {
           state.confetti.push({
-            x: 320 + (Math.random() - 0.5) * 240,
-            y: 260,
-            vx: (Math.random() - 0.5) * 320,
-            vy: -140 - Math.random() * 200,
-            color: pal[i % pal.length],
-            life: 1.5,
+            x: 240 + (Math.random() - 0.5) * 180,
+            y: 220,
+            vx: (Math.random() - 0.5) * 260,
+            vy: -130 - Math.random() * 180,
+            color: cols[i % cols.length],
+            life: 1.4,
           });
         }
       }
       els.winStars.textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
-      els.winMsg.textContent = state.mode === 'relax' ? 'Relax stage cleared!' : `Cleared with ${state.lives} lives left!`;
-      els.nextBtn.textContent = state.mode === 'daily' ? 'Play Endless →' : 'Next Level →';
+      els.winMsg.textContent = state.mode === 'relax' ? 'Relax stage cleared!' : `Board 100% cleared with ${state.lives} lives left!`;
+      els.nextBtn.textContent = state.mode === 'daily' ? 'Play Endless' : `Level ${Math.min(200, state.levelNum + 1)}`;
       if (opts.onGameOver) opts.onGameOver({ won: true, level: state.levelNum, stars });
-      if (opts.onScoreChange) opts.onScoreChange(totalStars());
+      if (opts.onScoreChange) opts.onScoreChange(state.levelNum);
       updateHud();
       showOverlay(els.ovWin);
     }
 
     function update(dt) {
-      if (state.shake > 0) state.shake = Math.max(0, state.shake - dt * 4);
-      let newlyCompleted = false;
+      state.pulseT += dt * 4;
+      if (state.shake > 0) state.shake = Math.max(0, state.shake - dt * 4.5);
+      if (state.hintTimer > 0) {
+        state.hintTimer -= dt;
+        if (state.hintTimer <= 0) state.hintLineIdx = -1;
+      }
+
+      let newlyWon = false;
       for (const ln of state.lines) {
-        if (ln.bumpTimer > 0) ln.bumpTimer = Math.max(0, ln.bumpTimer - dt * 4.5);
+        if (ln.bumpPhase > 0) {
+          ln.bumpPhase = Math.max(0, ln.bumpPhase - dt * 3.8);
+        }
         if (ln.exiting && !ln.removed) {
-          ln.exitProgress += dt * (reducedMotion ? 8 : 3.2);
-          if (ln.exitProgress >= 1) {
+          const speedCellsPerSec = Math.max(18, (ln.cells.length + state.size) * 2.6);
+          ln.exitDist += dt * speedCellsPerSec;
+          if (ln.exitDist >= ln.cells.length + state.size + 1) {
             ln.removed = true;
             ln.exiting = false;
             state.clearedCells += ln.cells.length;
-            const [hr, hc] = ln.cells[ln.cells.length - 1];
-            const pad = 34;
-            const cellPx = (640 - pad * 2) / state.size;
-            const ex = pad + (hc + 0.5) * cellPx;
-            const ey = pad + (hr + 0.5) * cellPx;
-            if (!reducedMotion) {
-              for (let k = 0; k < 8; k++) {
-                state.particles.push({ x: ex, y: ey, vx: (Math.random() - 0.5) * 180, vy: (Math.random() - 0.5) * 180, life: 0.7, color: ln.color });
-              }
-            }
             updateHud();
-            if (state.lines.every((x) => x.removed)) newlyCompleted = true;
+            if (state.lines.every((x) => x.removed)) newlyWon = true;
           }
         }
       }
-      if (newlyCompleted && state.screen === 'playing') handleWin();
+      if (newlyWon && state.screen === 'playing') handleWin();
 
-      for (let i = state.particles.length - 1; i >= 0; i--) {
-        const pt = state.particles[i];
-        pt.x += pt.vx * dt;
-        pt.y += pt.vy * dt;
-        pt.life -= dt;
-        if (pt.life <= 0) state.particles.splice(i, 1);
-      }
       for (let i = state.confetti.length - 1; i >= 0; i--) {
         const cf = state.confetti[i];
         cf.x += cf.vx * dt;
         cf.y += cf.vy * dt;
-        cf.vy += 380 * dt;
+        cf.vy += 360 * dt;
         cf.life -= dt;
         if (cf.life <= 0) state.confetti.splice(i, 1);
       }
     }
 
-    function gridToPx(r, c, cellPx, pad) {
-      return { x: pad + (c + 0.5) * cellPx, y: pad + (r + 0.5) * cellPx };
+    // Build snake-like points along the line's own path + exit ray
+    function getSnakePoints(ln, advanceCells, cellPx, pad) {
+      const cells = ln.cells;
+      const k = cells.length;
+      const [dr, dc] = ln.dir;
+      const whole = Math.floor(advanceCells);
+      const frac = advanceCells - whole;
+
+      function posAt(idx) {
+        if (idx < k) {
+          const [r, c] = cells[idx];
+          return { x: pad + (c + 0.5) * cellPx, y: pad + (r + 0.5) * cellPx };
+        }
+        const extra = idx - (k - 1);
+        const [hr, hc] = cells[k - 1];
+        return { x: pad + (hc + extra * dc + 0.5) * cellPx, y: pad + (hr + extra * dr + 0.5) * cellPx };
+      }
+
+      const pts = [];
+      // Tail interpolated point
+      const tA = posAt(whole);
+      const tB = posAt(whole + 1);
+      pts.push({ x: tA.x + (tB.x - tA.x) * frac, y: tA.y + (tB.y - tA.y) * frac });
+      for (let i = whole + 1; i <= whole + k - 1; i++) {
+        pts.push(posAt(i));
+      }
+      const hA = posAt(whole + k - 1);
+      const hB = posAt(whole + k);
+      pts.push({ x: hA.x + (hB.x - hA.x) * frac, y: hA.y + (hB.y - hA.y) * frac });
+      return pts;
     }
 
     function draw() {
-      const th = THEMES[themeKey] || THEMES.cyan;
-      ctx.fillStyle = th.bg;
-      ctx.fillRect(0, 0, 640, 640);
-
-      ctx.save();
-      ctx.translate(320 + state.panX, 320 + state.panY);
-      ctx.scale(state.zoom, state.zoom);
-      ctx.translate(-320, -320);
-
-      if (state.shake > 0 && !reducedMotion) {
-        ctx.translate((Math.random() - 0.5) * 8 * state.shake, (Math.random() - 0.5) * 6 * state.shake);
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const rect = canvas.getBoundingClientRect();
+      const targetW = Math.max(300, Math.round(rect.width * dpr));
+      const targetH = Math.max(300, Math.round(rect.height * dpr));
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
       }
 
-      const pad = 34;
-      const cellPx = (640 - pad * 2) / state.size;
+      const W = 480;
+      const th = THEMES[themeKey] || THEMES.classic;
+      ctx.save();
+      ctx.scale(targetW / W, targetH / W);
+      ctx.fillStyle = th.bg;
+      ctx.fillRect(0, 0, W, W);
 
-      // Grid dots inside shape
+      ctx.translate(W / 2 + state.panX, W / 2 + state.panY);
+      ctx.scale(state.zoom, state.zoom);
+      ctx.translate(-W / 2, -W / 2);
+
+      if (state.shake > 0 && !reducedMotion) {
+        ctx.translate((Math.random() - 0.5) * 6 * state.shake, (Math.random() - 0.5) * 5 * state.shake);
+      }
+
+      const pad = 20;
+      const cellPx = (W - pad * 2) / state.size;
+
+      // Subtle light gray-blue dot grid
       ctx.fillStyle = th.dot;
       for (let r = 0; r < state.size; r++) {
         for (let c = 0; c < state.size; c++) {
           if (!isInShape(r, c, state.size, state.shape)) continue;
-          const pt = gridToPx(r, c, cellPx, pad);
           ctx.beginPath();
-          ctx.arc(pt.x, pt.y, Math.max(1.5, cellPx * 0.08), 0, Math.PI * 2);
+          ctx.arc(pad + (c + 0.5) * cellPx, pad + (r + 0.5) * cellPx, Math.max(1, cellPx * 0.06), 0, Math.PI * 2);
           ctx.fill();
         }
       }
 
-      // Draw each arrow-line
+      // Thin crisp lines (~2-3px scaled with grid), sharp 90-deg corners
+      const strokeW = Math.max(1.5, Math.min(3.5, cellPx * 0.16));
+      const headSize = Math.max(4, strokeW * 2.3);
+
       state.lines.forEach((ln, idx) => {
         if (ln.removed) return;
-        const pts = ln.cells.map(([r, c]) => gridToPx(r, c, cellPx, pad));
-        const [dr, dc] = ln.dir;
-        const shift = ln.exiting ? ln.exitProgress * (state.size * cellPx * 1.1) : ln.bumpTimer > 0 ? Math.sin(ln.bumpTimer * Math.PI) * cellPx * 0.35 : 0;
+        const adv = ln.exiting ? ln.exitDist : ln.bumpPhase > 0 ? Math.sin(ln.bumpPhase * Math.PI) * ln.bumpMax : 0;
+        const pts = adv > 0
+          ? getSnakePoints(ln, adv, cellPx, pad)
+          : ln.cells.map(([r, c]) => ({ x: pad + (c + 0.5) * cellPx, y: pad + (r + 0.5) * cellPx }));
+
+        const isRed = ln.exiting || ln.bumpPhase > 0 || idx === state.hintLineIdx;
+        const col = isRed ? th.red : th.line;
 
         ctx.save();
-        // Snake-like slide along its own path + exit ray
-        let drawPts = pts;
-        if (ln.exiting && pts.length >= 2) {
-          const stepsMoved = ln.exitProgress * (pts.length + state.size * 0.8);
-          const whole = Math.floor(stepsMoved);
-          const frac = stepsMoved - whole;
-          const headPt = pts[pts.length - 1];
-          drawPts = [];
-          for (let i = Math.min(pts.length - 1, whole); i < pts.length; i++) {
-            drawPts.push(pts[i]);
-          }
-          // Extend head forward along dir
-          const ext = stepsMoved * cellPx;
-          drawPts.push({ x: headPt.x + dc * ext, y: headPt.y + dr * ext });
-          if (drawPts.length < 2) {
-            drawPts = [
-              { x: headPt.x + dc * (ext - cellPx), y: headPt.y + dr * (ext - cellPx) },
-              { x: headPt.x + dc * ext, y: headPt.y + dr * ext },
-            ];
-          }
-          void frac;
-        } else if (shift !== 0) {
-          drawPts = pts.map((p) => ({ x: p.x + dc * shift, y: p.y + dr * shift }));
-        }
-
-        const isFlashRed = ln.bumpTimer > 0.2;
-        const isHint = idx === state.hintLineIdx || idx === state.focusLineIdx;
-        const strokeCol = isFlashRed ? '#ef4444' : ln.color;
-        ctx.strokeStyle = strokeCol;
-        ctx.fillStyle = strokeCol;
-        ctx.lineWidth = Math.max(4, cellPx * 0.34);
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        if (themeKey !== 'classic') {
-          ctx.shadowColor = strokeCol;
-          ctx.shadowBlur = isHint ? 18 : 8;
+        ctx.strokeStyle = col;
+        ctx.fillStyle = col;
+        ctx.lineWidth = strokeW;
+        ctx.lineCap = 'butt';
+        ctx.lineJoin = 'miter';
+        if (th.glow) {
+          ctx.shadowColor = col;
+          ctx.shadowBlur = 10;
         }
 
         ctx.beginPath();
-        drawPts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+        pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
         ctx.stroke();
 
-        // Arrowhead at head
-        const tip = drawPts[drawPts.length - 1];
-        const headSize = Math.max(6, cellPx * 0.32);
+        // Compact solid triangle arrowhead
+        const tip = pts[pts.length - 1];
+        const [dr, dc] = ln.dir;
         ctx.beginPath();
         if (dc === 1) {
           ctx.moveTo(tip.x + headSize, tip.y);
-          ctx.lineTo(tip.x - headSize * 0.4, tip.y - headSize * 0.75);
-          ctx.lineTo(tip.x - headSize * 0.4, tip.y + headSize * 0.75);
+          ctx.lineTo(tip.x - headSize * 0.35, tip.y - headSize * 0.65);
+          ctx.lineTo(tip.x - headSize * 0.35, tip.y + headSize * 0.65);
         } else if (dc === -1) {
           ctx.moveTo(tip.x - headSize, tip.y);
-          ctx.lineTo(tip.x + headSize * 0.4, tip.y - headSize * 0.75);
-          ctx.lineTo(tip.x + headSize * 0.4, tip.y + headSize * 0.75);
+          ctx.lineTo(tip.x + headSize * 0.35, tip.y - headSize * 0.65);
+          ctx.lineTo(tip.x + headSize * 0.35, tip.y + headSize * 0.65);
         } else if (dr === 1) {
           ctx.moveTo(tip.x, tip.y + headSize);
-          ctx.lineTo(tip.x - headSize * 0.75, tip.y - headSize * 0.4);
-          ctx.lineTo(tip.x + headSize * 0.75, tip.y - headSize * 0.4);
+          ctx.lineTo(tip.x - headSize * 0.65, tip.y - headSize * 0.35);
+          ctx.lineTo(tip.x + headSize * 0.65, tip.y - headSize * 0.35);
         } else {
           ctx.moveTo(tip.x, tip.y - headSize);
-          ctx.lineTo(tip.x - headSize * 0.75, tip.y + headSize * 0.4);
-          ctx.lineTo(tip.x + headSize * 0.75, tip.y + headSize * 0.4);
+          ctx.lineTo(tip.x - headSize * 0.65, tip.y + headSize * 0.35);
+          ctx.lineTo(tip.x + headSize * 0.65, tip.y + headSize * 0.35);
         }
         ctx.closePath();
         ctx.fill();
 
-        if (isHint) {
-          ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 2;
+        if (idx === state.focusLineIdx) {
+          ctx.strokeStyle = th.red;
+          ctx.lineWidth = 1.5;
           ctx.beginPath();
-          ctx.arc(tip.x, tip.y, headSize * 1.45, 0, Math.PI * 2);
+          ctx.arc(tip.x, tip.y, headSize * 1.4, 0, Math.PI * 2);
           ctx.stroke();
         }
         ctx.restore();
       });
 
-      state.particles.forEach((pt) => {
-        ctx.globalAlpha = Math.max(0, pt.life);
-        ctx.fillStyle = pt.color;
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.globalAlpha = 1;
-      });
+      // Tutorial hand pointer on Level 1 or active Hint
+      const handIdx = state.hintLineIdx !== -1 ? state.hintLineIdx : state.tutorialIdx;
+      if (handIdx !== -1 && state.lines[handIdx] && !state.lines[handIdx].removed) {
+        const [hr, hc] = state.lines[handIdx].cells[state.lines[handIdx].cells.length - 1];
+        const hx = pad + (hc + 0.5) * cellPx;
+        const hy = pad + (hr + 0.5) * cellPx + Math.sin(state.pulseT) * 5;
+        ctx.font = '24px system-ui, sans-serif';
+        ctx.fillText('👆', hx - 6, hy + 24);
+      }
+
       state.confetti.forEach((cf) => {
         ctx.globalAlpha = Math.max(0, cf.life);
         ctx.fillStyle = cf.color;
-        ctx.fillRect(cf.x, cf.y, 7, 7);
+        ctx.fillRect(cf.x, cf.y, 6, 6);
         ctx.globalAlpha = 1;
       });
       ctx.restore();
@@ -758,22 +779,22 @@
 
     function findHitLine(clientX, clientY) {
       const rect = canvas.getBoundingClientRect();
-      const cx = ((clientX - rect.left) / rect.width) * 640;
-      const cy = ((clientY - rect.top) / rect.height) * 640;
-      // Inverse transform zoom & pan
-      const bx = (cx - 320 - state.panX) / state.zoom + 320;
-      const by = (cy - 320 - state.panY) / state.zoom + 320;
-      const pad = 34;
-      const cellPx = (640 - pad * 2) / state.size;
-      const hitDist = Math.max(18, cellPx * 0.65);
+      const cx = ((clientX - rect.left) / rect.width) * 480;
+      const cy = ((clientY - rect.top) / rect.height) * 480;
+      const bx = (cx - 240 - state.panX) / state.zoom + 240;
+      const by = (cy - 240 - state.panY) / state.zoom + 240;
+      const pad = 20;
+      const cellPx = (480 - pad * 2) / state.size;
+      const hitDist = Math.max(16, cellPx * 0.68);
 
       let bestIdx = -1;
       let bestD = Infinity;
       state.lines.forEach((ln, idx) => {
         if (ln.removed || ln.exiting) return;
         for (const [r, c] of ln.cells) {
-          const pt = gridToPx(r, c, cellPx, pad);
-          const d = Math.hypot(bx - pt.x, by - pt.y);
+          const px = pad + (c + 0.5) * cellPx;
+          const py = pad + (r + 0.5) * cellPx;
+          const d = Math.hypot(bx - px, by - py);
           if (d <= hitDist && d < bestD) {
             bestD = d;
             bestIdx = idx;
@@ -783,7 +804,7 @@
       return bestIdx;
     }
 
-    // Pointer / Touch Pan & Pinch-Zoom
+    // Pointer / Pinch-Zoom / Pan
     let dragInfo = null;
     let pinchDist0 = 0;
     let pinchZoom0 = 1;
@@ -813,7 +834,8 @@
     canvas.addEventListener('wheel', (e) => {
       if (state.screen !== 'playing') return;
       e.preventDefault();
-      state.zoom = Math.max(0.85, Math.min(2.8, state.zoom + (e.deltaY < 0 ? 0.15 : -0.15)));
+      state.zoom = Math.max(0.85, Math.min(3, state.zoom + (e.deltaY < 0 ? 0.15 : -0.15)));
+      els.fitBtn.hidden = Math.abs(state.zoom - 1) < 0.05;
     }, { passive: false });
     canvas.addEventListener('touchstart', (e) => {
       if (e.touches.length === 2) {
@@ -824,13 +846,14 @@
     canvas.addEventListener('touchmove', (e) => {
       if (e.touches.length === 2 && pinchDist0 > 0) {
         const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-        state.zoom = Math.max(0.85, Math.min(2.8, pinchZoom0 * (d / pinchDist0)));
+        state.zoom = Math.max(0.85, Math.min(3, pinchZoom0 * (d / pinchDist0)));
+        els.fitBtn.hidden = Math.abs(state.zoom - 1) < 0.05;
       }
     }, { passive: true });
 
     function renderLevelsGrid() {
       els.levelsGrid.innerHTML = '';
-      for (let i = 1; i <= 150; i++) {
+      for (let i = 1; i <= 200; i++) {
         const b = document.createElement('button');
         b.type = 'button';
         const locked = i > unlocked;
@@ -843,51 +866,63 @@
       }
     }
 
+    function renderThemesGrid() {
+      els.themeGrid.innerHTML = '';
+      Object.keys(THEMES).forEach((k) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = themeKey === k ? 'nae-cta' : 'nae-cta-sec';
+        b.textContent = THEMES[k].name;
+        b.addEventListener('click', () => {
+          themeKey = k;
+          applyShellTheme();
+          saveData();
+          renderThemesGrid();
+        });
+        els.themeGrid.appendChild(b);
+      });
+    }
+
     function useHint() {
       if (state.screen !== 'playing' || hintsLeft <= 0) return;
       const idx = state.lines.findIndex((ln) => !ln.removed && !ln.exiting && isLineClear(ln, state.lines, state.size));
       if (idx === -1) return;
       hintsLeft--;
       state.hintLineIdx = idx;
-      audio.hint();
+      state.hintTimer = 2.0;
       saveData();
       updateHud();
     }
 
-    container.querySelector('#nae-play').addEventListener('click', () => { audio.click(); startLevel(unlocked, 'levels'); });
-    container.querySelector('#nae-daily').addEventListener('click', () => { audio.click(); startLevel(18, 'daily'); });
-    container.querySelector('#nae-relax').addEventListener('click', () => { audio.click(); startLevel(1, 'relax'); });
-    container.querySelector('#nae-menu-levels').addEventListener('click', () => { renderLevelsGrid(); showOverlay(els.ovLevels); });
-    container.querySelector('#nae-btn-levels').addEventListener('click', () => { renderLevelsGrid(); showOverlay(els.ovLevels); });
-    container.querySelector('#nae-close-levels').addEventListener('click', () => showOverlay(state.screen === 'playing' ? null : els.ovMenu));
-    container.querySelector('#nae-btn-fit').addEventListener('click', fitBoard);
-    els.soundBtn.addEventListener('click', () => { audio.toggle(); syncSoundBtn(); });
-    container.querySelector('#nae-btn-pause').addEventListener('click', () => {
-      if (state.screen === 'playing') { state.screen = 'paused'; showOverlay(els.ovPause); }
-      else if (state.screen === 'paused') { state.screen = 'playing'; showOverlay(null); }
+    container.querySelector('#nae-btn-back').addEventListener('click', () => {
+      state.screen = 'menu';
+      showOverlay(els.ovMenu);
     });
-    container.querySelector('#nae-resume').addEventListener('click', () => { state.screen = 'playing'; showOverlay(null); });
-    container.querySelector('#nae-pause-menu').addEventListener('click', () => { state.screen = 'menu'; showOverlay(els.ovMenu); });
+    container.querySelector('#nae-level-pill').addEventListener('click', () => {
+      renderLevelsGrid();
+      showOverlay(els.ovLevels);
+    });
     container.querySelector('#nae-btn-restart').addEventListener('click', () => startLevel(state.levelNum, state.mode));
+    container.querySelector('#nae-btn-fit').addEventListener('click', fitBoard);
+    container.querySelector('#nae-play').addEventListener('click', () => startLevel(unlocked, 'levels'));
+    container.querySelector('#nae-daily').addEventListener('click', () => startLevel(24, 'daily'));
+    container.querySelector('#nae-relax').addEventListener('click', () => startLevel(1, 'relax'));
+    container.querySelector('#nae-open-levels').addEventListener('click', () => { renderLevelsGrid(); showOverlay(els.ovLevels); });
+    container.querySelector('#nae-close-levels').addEventListener('click', () => showOverlay(state.screen === 'playing' ? null : els.ovMenu));
+    container.querySelector('#nae-btn-palette').addEventListener('click', () => { renderThemesGrid(); showOverlay(els.ovTheme); });
+    container.querySelector('#nae-close-theme').addEventListener('click', () => showOverlay(state.screen === 'playing' ? null : els.ovMenu));
+    els.soundBtn.addEventListener('click', () => { audio.toggle(); syncSoundBtn(); });
     container.querySelector('#nae-retry').addEventListener('click', () => startLevel(state.levelNum, state.mode));
-    container.querySelector('#nae-lose-menu').addEventListener('click', () => { state.screen = 'menu'; showOverlay(els.ovMenu); });
+    container.querySelector('#nae-lose-menu').addEventListener('click', () => { renderLevelsGrid(); showOverlay(els.ovLevels); });
     container.querySelector('#nae-win-replay').addEventListener('click', () => startLevel(state.levelNum, state.mode));
-    els.nextBtn.addEventListener('click', () => startLevel(state.mode === 'daily' ? 1 : Math.min(150, state.levelNum + 1), state.mode === 'daily' ? 'relax' : state.mode));
-    container.querySelector('#nae-btn-exit').addEventListener('click', () => { if (opts.onExit) opts.onExit(); });
+    els.nextBtn.addEventListener('click', () => startLevel(state.mode === 'daily' ? 1 : Math.min(200, state.levelNum + 1), state.mode === 'daily' ? 'relax' : state.mode));
     els.hintBtn.addEventListener('click', useHint);
-    els.themeSel.addEventListener('change', () => {
-      themeKey = els.themeSel.value;
-      const pal = THEMES[themeKey].palette;
-      state.lines.forEach((ln, i) => { ln.color = pal[i % pal.length]; });
-      saveData();
-    });
 
     function onKeyDown(e) {
       if (state.screen !== 'playing') return;
       const k = e.key.toLowerCase();
       if (k === 'h') useHint();
       else if (k === 'r') startLevel(state.levelNum, state.mode);
-      else if (k === 'p') container.querySelector('#nae-btn-pause').click();
       else if (k === 'm') els.soundBtn.click();
       else if (e.key === 'Tab' || e.key === 'ArrowRight' || e.key === 'ArrowDown') {
         e.preventDefault();
@@ -902,7 +937,7 @@
     }
     window.addEventListener('keydown', onKeyDown);
     function onVisChange() {
-      if (document.hidden && state.screen === 'playing') { state.screen = 'paused'; showOverlay(els.ovPause); }
+      if (document.hidden && state.screen === 'playing') { state.screen = 'paused'; showOverlay(els.ovMenu); }
     }
     document.addEventListener('visibilitychange', onVisChange);
 
@@ -923,13 +958,15 @@
       draw();
       rafId = requestAnimationFrame(loop);
     }
+
+    applyShellTheme();
     syncSoundBtn();
-    updateHud();
+    startLevel(unlocked, 'levels'); // Start directly on Level 1 (with tutorial hand) like reference
     rafId = requestAnimationFrame(loop);
 
     return {
       start: () => startLevel(unlocked, 'levels'),
-      pause: () => { if (state.screen === 'playing') { state.screen = 'paused'; showOverlay(els.ovPause); } },
+      pause: () => { if (state.screen === 'playing') { state.screen = 'paused'; showOverlay(els.ovMenu); } },
       resume: () => { if (state.screen === 'paused') { state.screen = 'playing'; showOverlay(null); } },
       restart: () => startLevel(state.levelNum, state.mode),
       destroy: () => {
