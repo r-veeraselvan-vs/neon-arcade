@@ -5,6 +5,7 @@ RewriteRule ^ https://playneonarcade.in%{REQUEST_URI} [L,R=301]
 
 Redirect 301 /games/orb-link/ https://playneonarcade.in/
 Redirect 301 /games/neon-hill-racer/ https://playneonarcade.in/
+Redirect 301 /games/bolt-sort/ https://playneonarcade.in/games/neon-arrow-escape/
 
 ErrorDocument 404 /404.html
 

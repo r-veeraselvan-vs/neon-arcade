@@ -495,17 +495,6 @@
     "status": "available"
   },
   {
-    "id": "bolt-sort",
-    "title": "Bolt Sort",
-    "description": "Unscrew glowing neon bolts from layered plates, fill matching collector boxes, and solve 60 solver-verified puzzle levels.",
-    "category": "Puzzle",
-    "difficulty": "Medium",
-    "thumbnail": "assets/images/bolt-sort.webp",
-    "path": "games/bolt-sort/index.html",
-    "featured": true,
-    "status": "available"
-  },
-  {
     "id": "top-answers",
     "title": "Top Answers",
     "description": "Guess the most popular ranked survey answers across 160 original prompts in 10 categories with Solo, Daily, and 2-Player modes.",
