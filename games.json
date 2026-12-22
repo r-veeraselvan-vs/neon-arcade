@@ -537,5 +537,16 @@
     "path": "games/shadow-sniper/index.html",
     "featured": true,
     "status": "available"
+  },
+  {
+    "id": "neon-arrow-escape",
+    "title": "Neon Arrow Escape",
+    "description": "Slide glowing arrow-lines out of 150 shaped grid mazes without colliding into other lines, plus Daily Puzzle and Relax mode.",
+    "category": "Puzzle",
+    "difficulty": "Medium",
+    "thumbnail": "assets/images/neon-arrow-escape.webp",
+    "path": "games/neon-arrow-escape/index.html",
+    "featured": true,
+    "status": "available"
   }
 ]
